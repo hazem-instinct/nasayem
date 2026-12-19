@@ -1112,6 +1112,28 @@ body {
     color: var(--ds-ink-2);
 }
 
+.deen-dua-intro {
+    margin: 0 0 4px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--ds-ink-2);
+}
+
+.deen-dua-note {
+    margin: 6px 0 0;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--ds-ink-2);
+}
+
+.deen-dua-ref {
+    margin: 6px 0 0;
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--ds-ink-2);
+    opacity: 0.85;
+}
+
 .deen-chapters {
     display: flex;
     flex-direction: column;

@@ -53,8 +53,11 @@ export default function Duas() {
                                 <ul className="deen-dua-list">
                                     {chapter.items.map((item, index) => (
                                         <li key={index}>
+                                            {item.intro ? <p className="deen-dua-intro">{item.intro}</p> : null}
                                             <p className="deen-dua-text">{item.text}</p>
+                                            {item.note ? <p className="deen-dua-note">{item.note}</p> : null}
                                             {item.repeat > 1 ? <p className="deen-dua-source">{t('تُقال')} {ar(item.repeat)} {t('مرات')}</p> : null}
+                                            {item.source ? <p className="deen-dua-ref">{item.source}</p> : null}
                                         </li>
                                     ))}
                                 </ul>
