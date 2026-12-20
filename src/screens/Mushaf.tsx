@@ -571,6 +571,10 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
     /* the page is drawn with its own page font once that font is on the device; until then it
        falls back to the Unicode face, so the page never shows empty */
     const [glyphPage, setGlyphPage] = useState(0);
+    /* bumps once the page font has actually settled: the fit is measured from the glyph widths, and
+       a measurement taken while the face is still loading comes out too small and never corrects
+       itself on a slow connection */
+    const [fontTick, setFontTick] = useState(0);
     /* the printed page is one size, not a fixed number of pixels: the widest line of this page is
        made to fill the leaf's width, and fifteen lines share its height, exactly like the print */
     const [fit, setFit] = useState<{ size: number; line: number } | null>(null);
@@ -1267,7 +1271,22 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
         container.style.fontSize = beforeSize;
         container.style.lineHeight = beforeLine;
         setFit({ size, line: step });
-    }, [page, glyphPage, fit === null]);
+    }, [page, glyphPage, fontTick, fit === null]);
+
+    useEffect(() => {
+        let alive = true;
+        const bump = () => {
+            if (alive) setFontTick((tick) => tick + 1);
+        };
+        if (typeof document !== 'undefined' && document.fonts) {
+            void document.fonts.ready.then(bump);
+            document.fonts.addEventListener?.('loadingdone', bump);
+        }
+        return () => {
+            alive = false;
+            document.fonts?.removeEventListener?.('loadingdone', bump);
+        };
+    }, [page]);
 
     const verseHtml = (s: number, a: number) => {
         const fromTajweed = tajweed?.[s - 1]?.[a - 1];

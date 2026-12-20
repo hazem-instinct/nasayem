@@ -5951,3 +5951,11 @@ body.deen-focusing .deen-shell {
     background: none !important;
     box-shadow: none !important;
 }
+
+/* the ayah medallion sits on the baseline like a letter, not "middle": vertical-align: middle
+   lifted the whole line's baseline, so lines carrying a number sat lower than the ones without
+   and page 1's gaps came out uneven */
+.deen-leaf.is-printed .deen-ayah-rosette {
+    vertical-align: -0.32em;
+    line-height: 1;
+}

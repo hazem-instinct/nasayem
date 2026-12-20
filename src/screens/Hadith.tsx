@@ -1,4 +1,5 @@
 import React from 'react';
+import { contentIsLocal } from '../lib/contentLocal';
 import { Link } from '../shim';
 import { useParams } from 'react-router-dom';
 import { Card, CardTitle, Note } from '../components/ui';
@@ -109,28 +110,32 @@ export function HadithList() {
     return (
         <>
             <Card>
-                <CardTitle hint={ready ? t('محفوظ') : `${TOTAL_MB} ${t('ميجا')}`}>{t('الأحاديث')}</CardTitle>
+                <CardTitle hint={contentIsLocal() ? t('محفوظ') : ready ? t('محفوظ') : `${TOTAL_MB} ${t('ميجا')}`}>{t('الأحاديث')}</CardTitle>
                 <p className="deen-qibla-lead">
                     {t('سبعة كتب، ٣٦ ألف حديث. كل الكتب بتنزل لوحدها أول مرة مع التفسير، وبعد كده البحث بيشتغل من غير نت خالص.')}
                 </p>
                 <p className="deen-hadith-meta">
-                    {ar(ready ? Object.values(stored).reduce((sum, item) => sum + item.count, 0) : TOTAL_COUNT)} {t('حديث')} · {TOTAL_MB} {t('ميجا')}
-                    {ready ? '' : ` · ${ar(done)} / ${ar(COLLECTIONS.length)} ${t('محفوظ')}`}
+                    {ar(ready ? Object.values(stored).reduce((sum, item) => sum + item.count, 0) : TOTAL_COUNT)} {t('حديث')}
+                    {/* inside the app nothing was downloaded, so no size and no counter is shown */}
+                    {contentIsLocal() ? null : ` · ${TOTAL_MB} ${t('ميجا')}`}
+                    {ready || contentIsLocal() ? '' : ` · ${ar(done)} / ${ar(COLLECTIONS.length)} ${t('محفوظ')}`}
                 </p>
                 {ready ? (
-                    <div className="deen-hadith-row-actions">
-                        <button
-                            type="button"
-                            className="deen-button is-quiet"
-                            onClick={async () => {
-                                await removeAll();
-                                setStored(storedMap());
-                                setHits(null);
-                            }}
-                        >
-                            {t('امسح اللي محفوظ')}
-                        </button>
-                    </div>
+                    contentIsLocal() ? null : (
+                        <div className="deen-hadith-row-actions">
+                            <button
+                                type="button"
+                                className="deen-button is-quiet"
+                                onClick={async () => {
+                                    await removeAll();
+                                    setStored(storedMap());
+                                    setHits(null);
+                                }}
+                            >
+                                {t('امسح اللي محفوظ')}
+                            </button>
+                        </div>
+                    )
                 ) : (
                     <div className="deen-hadith-row-actions">
                         <button type="button" className="deen-button" disabled={!!working} onClick={() => void start()}>

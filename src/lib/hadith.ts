@@ -6,6 +6,8 @@
  * Storage, so the app stays small and a collection he never opens costs nothing.
  */
 
+import { contentIsLocal } from './contentLocal';
+
 export type BookSource = {
     edition: string;
     pageUrl: string;
@@ -93,8 +95,15 @@ export function collectionById(id: string): Collection | undefined {
 /** Everything the reader can open, the seven collections and the single books. */
 export const READABLE: Collection[] = [...COLLECTIONS, ...TEXTS];
 
-/** Which collections are on this device right now. */
+/** Which collections are on this device right now. When the app carries the content itself,
+ *  every book is here: the file is read from the app's own assets, so there is nothing to
+ *  download and no size to count. */
 export function storedMap(): Record<string, Meta> {
+    if (contentIsLocal()) {
+        const all: Record<string, Meta> = {};
+        for (const book of READABLE) all[book.id] = { count: book.count, at: 0 };
+        return all;
+    }
     try {
         const raw = localStorage.getItem(KEY);
         const parsed = raw ? (JSON.parse(raw) as Record<string, Meta>) : {};

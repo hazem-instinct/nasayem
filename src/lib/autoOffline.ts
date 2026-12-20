@@ -8,6 +8,7 @@
 import { useEffect, useState } from 'react';
 import { READABLE, collectionById, download, storedMap } from './hadith';
 import { seedMuyassar } from './tafsir';
+import { contentIsLocal } from './contentLocal';
 
 /* everything the app can read: the seven collections and the ten single books. حازم فتح المساحة
    في ١٩ ديسمبر، فمفيش سبب يخلّي أي كتاب يستنى زر. */
@@ -59,6 +60,8 @@ export function subscribeKit(listener: () => void): () => void {
 
 export function useKit(): KitState {
     const [, force] = useState(0);
+    /* inside the app the content is already here: the bar and its counters stay off the screen */
+    if (contentIsLocal()) return { ...state, phase: 'done', done: TOTAL_UNITS, percent: 100, offline: false };
     useEffect(() => {
         const off = subscribeKit(() => force((value) => value + 1));
         return off;
@@ -189,6 +192,11 @@ export function watchConnection(resume: () => void) {
 /** Starts, or carries on with, the first download. Safe to call on every open. */
 export function startAutoOffline() {
     if (running) return;
+    /* nothing to fetch: the app already holds every book and both tafsirs */
+    if (contentIsLocal()) {
+        set({ phase: 'done', done: TOTAL_UNITS, label: '' });
+        return;
+    }
     if (finishedBefore()) {
         set({ phase: 'done', done: TOTAL_UNITS, label: '' });
         return;
