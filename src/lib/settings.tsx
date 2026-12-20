@@ -63,6 +63,7 @@ type Context = { settings: Settings; update: (patch: Partial<Settings>) => void;
 const SettingsContext = createContext<Context | null>(null);
 
 const THEME_CHOSEN = 'deen.theme.chosen.v1';
+const CITY_BACK_TO_CAIRO = 'deen.city.cairo.v1';
 
 export function SettingsProvider({ children }: { children: React.ReactNode }) {
     const [stored, setStored, saved] = useLocalState<Partial<Settings>>('deen.settings.v1', DEFAULT_SETTINGS);
@@ -74,6 +75,28 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
             if ((stored ?? {}).theme === 'light') setStored({ ...DEFAULT_SETTINGS, ...(stored ?? {}), theme: 'dark' });
         } catch {
             /* private mode: the stored settings stay as they are */
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
+    // he asked for the Cairo times, always: a position picked up earlier from the device goes back
+    // to Cairo once, so the times on screen are the printed Cairo ones until he chooses otherwise
+    React.useEffect(() => {
+        try {
+            if (window.localStorage.getItem(CITY_BACK_TO_CAIRO) === 'true') return;
+            window.localStorage.setItem(CITY_BACK_TO_CAIRO, 'true');
+            const current = stored ?? {};
+            if (current.cityId !== 'current') return;
+            setStored({
+                ...DEFAULT_SETTINGS,
+                ...current,
+                cityId: DEFAULT_CITY.id,
+                lat: DEFAULT_CITY.lat,
+                lon: DEFAULT_CITY.lon,
+                label: DEFAULT_CITY.name,
+                tz: DEFAULT_CITY.tz,
+            });
+        } catch {
+            /* private mode: nothing stored, so nothing to reset */
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);

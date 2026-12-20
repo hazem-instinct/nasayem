@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Card, CardTitle, Note, RouteTabs } from '../components/ui';
+import { Link } from '../shim';
 import { ar } from '../lib/format';
 import { ADHKAR } from '../data';
 import { t } from '../lib/i18n';
@@ -15,6 +16,8 @@ export default function Adhkar() {
         evening: ADHKAR.evening.map(() => 0),
     }));
 
+    const hour = new Date().getHours();
+    const midday = hour >= 10 && hour < 15;
     const items = part === 'morning' ? ADHKAR.morning : ADHKAR.evening;
     const current = counts[part];
     const done = items.filter((item, index) => current[index] >= item.repeat).length;
@@ -34,6 +37,30 @@ export default function Adhkar() {
                     { to: '/adhkar/duas', label: t('الأدعية') },
                 ]}
             />
+
+            {/* ذكر واحد في الشاشة: الشكل اللي حازم بعته، بيتنقل لوحده كل ٦٠ ثانية */}
+            <Link to={`/adhkar/focus/${part}`} className="deen-focus-entry">
+                <span className="deen-focus-entry-text">
+                    <span className="deen-focus-entry-title">{part === 'morning' ? t('أذكار الصباح') : t('أذكار المساء')}</span>
+                    <span className="deen-focus-entry-sub">{t('ذكر واحد في الشاشة · بيتنقل لوحده كل ٦٠ ثانية')}</span>
+                </span>
+                <span className="deen-focus-entry-arrow" aria-hidden="true">
+                    ‹
+                </span>
+            </Link>
+
+            {/* أدعية النهار: بتظهر في نص اليوم بين الصباح والمساء */}
+            {midday ? (
+                <Link to="/adhkar/focus/dua" className="deen-focus-entry is-dua">
+                    <span className="deen-focus-entry-text">
+                        <span className="deen-focus-entry-title">{t('أدعية النهار')}</span>
+                        <span className="deen-focus-entry-sub">{t('أدعية من حصن المسلم، ذكر واحد في الشاشة')}</span>
+                    </span>
+                    <span className="deen-focus-entry-arrow" aria-hidden="true">
+                        ›
+                    </span>
+                </Link>
+            ) : null}
 
             <Card>
                 <CardTitle hint={`${ar(done)} ${t('من')} ${ar(items.length)}`}>

@@ -1,4 +1,6 @@
 /** Arabic-Indic digits, the shape the rest of the app uses for dates and counters. */
+import { clockMinutes } from './prayer';
+
 const ARABIC_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
 
 export function ar(value: number | string): string {
@@ -6,7 +8,7 @@ export function ar(value: number | string): string {
 }
 
 export function clockParts(hours: number) {
-    const total = Math.round(hours * 60);
+    const total = clockMinutes(hours);
     const h24 = Math.floor(total / 60) % 24;
     const minutes = total % 60;
     const suffix = isEnglish() ? (h24 < 12 ? 'AM' : 'PM') : h24 < 12 ? 'ص' : 'م';
@@ -51,14 +53,17 @@ const gregorianFormat = () => new Intl.DateTimeFormat(isEnglish() ? 'en-GB' : 'a
 
 const toLatinDigits = (text: string) => text.replace(/[\u0660-\u0669]/g, (digit) => String(digit.charCodeAt(0) - 0x0660));
 
+/** The header dates print in Arabic-Indic digits, like the rest of the app. The Latin pass
+ *  first keeps the English wording on Latin digits when the app is in English. */
 export function hijriText(date: Date) {
     const text = toLatinDigits(hijriFormat().format(date));
     if (isEnglish()) return text.includes('AH') ? text : `${text} AH`;
-    return text.includes('هـ') ? text : `${text} هـ`;
+    return ar(text.includes('هـ') ? text : `${text} هـ`);
 }
 
 export function gregorianText(date: Date) {
-    return toLatinDigits(gregorianFormat().format(date));
+    const text = toLatinDigits(gregorianFormat().format(date));
+    return isEnglish() ? text : ar(text);
 }
 
 export function percentText(part: number, whole: number) {

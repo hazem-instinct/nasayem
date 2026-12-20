@@ -8,7 +8,11 @@ import { loadAyah } from '../lib/quranAudio';
 import { loadTafsir } from '../lib/tafsir';
 import { TOTAL_PAGES, useKhatma, useMushaf } from '../lib/store';
 import pageStarts from '../data/quranPages.json';
-import { checkRecitation, tokenize, useListen, wordsMatch, type CheckResult } from '../lib/recite';
+import SURAHS_META from '../data/surahsMeta.json';
+import QURAN_LINES_RAW from '../data/quranLines.json';
+import QURAN_CODES_RAW from '../data/quranCodes.json';
+import { ensureQcfFont, prefetchQcfFonts, qcfFamily } from '../lib/qcfFont';
+import { checkRecitation, tokenize, useListen, useMicLevel, wordsMatch, type CheckResult } from '../lib/recite';
 import { t } from '../lib/i18n';
 import { OFFLINE_TEXT, isOffline } from '../lib/net';
 
@@ -28,7 +32,110 @@ for (const surah of SURAHS) {
     });
 }
 
+
+const surahMeta = (n: number) => SURAHS_META[n - 1] ?? { n, ayahs: 0, place: 'makkah' as const };
+
+/** The band that opens a surah: where it was sent down and its number, its name, its ayah count. */
+
+/* The page a turn uncovers: the neighbouring leaf drawn from its own page font, without any of
+   the reading state, so the paper under the turning leaf is a real page and not empty. */
+function PageGhost({ n }: { n: number }) {
+    const lines = QURAN_CODES[n - 1];
+    const font = { fontFamily: `"${qcfFamily(n)}", 'KFGQPC Naskh', serif` } as React.CSSProperties;
+    if (!lines || !lines.length) return <div className="deen-ghost" style={font} aria-hidden="true" />;
+    const headKey = lines[0]?.[0]?.[1] ?? '';
+    const [headSurah, headAyah] = headKey.split(':').map(Number);
+    const opensSurah = Boolean(headSurah) && headAyah === 1;
+    return (
+        <div className="deen-ghost" style={font} aria-hidden="true">
+            {opensSurah ? <SurahHead n={headSurah} large /> : null}
+            {lines.map((line, lineIndex) => (
+                <div className="deen-pline is-glyph" key={`gh-${lineIndex}`}>
+                    {line.map(([code], wordIndex) => (
+                        <span className="qcf-word" key={`gh-${lineIndex}-${wordIndex}`}>
+                            {code}
+                        </span>
+                    ))}
+                </div>
+            ))}
+        </div>
+    );
+}
+
+function SurahHead({ n, small, large }: { n: number; small?: boolean; large?: boolean }) {
+    const surah = surahByNumber(n);
+    const meta = surahMeta(n);
+    return (
+        <div className={`deen-surah-head${small ? ' is-small' : ''}${large ? ' is-large' : ''}`}>
+            {large ? null : (
+                <span className="sh-medal">
+                    <i>{meta.place === 'makkah' ? t('مَكِّيَّة') : t('مَدَنِيَّة')}</i>
+                    <b>{arabicDigits(n)}</b>
+                </span>
+            )}
+            <span className="sh-orn" aria-hidden="true" />
+            <span className="sh-name">
+                {`${t('سُورَةُ')} ${surahLabel(surah.name)}`}
+                {large ? <b className="sh-num">{arabicDigits(n)}</b> : null}
+            </span>
+            <span className="sh-orn sh-orn-r" aria-hidden="true" />
+            {large ? null : (
+                <span className="sh-medal">
+                    <i>{t('آيَاتُهَا')}</i>
+                    <b>{arabicDigits(meta.ayahs)}</b>
+                </span>
+            )}
+        </div>
+    );
+}
+
 const AYAH_HIT_LIMIT = 60;
+
+/** The divine name inside the basmala, coloured the way the page colours it everywhere else.
+ *  The text carries its diacritics, so the name is found on a stripped copy and the marks are
+ *  mapped back to where they sit in the original. */
+function withDivineName(text: string) {
+    let plain = '';
+    const where: number[] = [];
+    for (let i = 0; i < text.length; i += 1) {
+        const ch = text[i];
+        if (/[\u064B-\u0652\u0670\u06D6-\u06ED\u0640]/.test(ch)) continue;
+        plain += /[\u0671\u0623\u0625\u0622]/.test(ch) ? '\u0627' : ch;
+        where.push(i);
+    }
+    const at = plain.indexOf('\u0627\u0644\u0644\u0647') >= 0 ? plain.indexOf('\u0627\u0644\u0644\u0647') : plain.indexOf('\u0644\u0644\u0647');
+    if (at < 0) return text;
+    const len = plain.startsWith('\u0627\u0644\u0644\u0647', at) ? 4 : 3;
+    const from = where[at];
+    const to = at + len < where.length ? where[at + len] : text.length;
+    return (
+        <>
+            {text.slice(0, from)}
+            <span className="is-allah">{text.slice(from, to)}</span>
+            {text.slice(to)}
+        </>
+    );
+}
+
+/** The leaf prints one ink. The tajweed file marks its letters with <g>/<r>, so the marks come
+ *  out here and the divine name is the only thing left coloured, as the printed mushaf has it. */
+function leafInk(html: string) {
+    const text = html.replace(/<\/?[gr]>/g, '');
+    let plain = '';
+    const where: number[] = [];
+    for (let i = 0; i < text.length; i += 1) {
+        const ch = text[i];
+        if (/[\u064B-\u0652\u0670\u06D6-\u06ED\u0640]/.test(ch)) continue;
+        plain += /[\u0671\u0623\u0625\u0622]/.test(ch) ? '\u0627' : ch;
+        where.push(i);
+    }
+    const at = plain.indexOf('\u0627\u0644\u0644\u0647') >= 0 ? plain.indexOf('\u0627\u0644\u0644\u0647') : plain.indexOf('\u0644\u0644\u0647');
+    if (at < 0) return text;
+    const len = plain.startsWith('\u0627\u0644\u0644\u0647', at) ? 4 : 3;
+    const from = where[at];
+    const to = at + len < where.length ? where[at + len] : text.length;
+    return text.slice(0, from) + '<span class="is-allah">' + text.slice(from, to) + '</span>' + text.slice(to);
+}
 
 /** The ayah as printed, with the word the reader searched for marked where it sits.
  *  The needle is normalised the same way the index is, so أ/ا and ى/ي still find the word. */
@@ -280,6 +387,76 @@ const BandOrnament = () => (
     </svg>
 );
 
+/* The printed Madinah page: 604 pages, each as its own lines, exactly where the mushaf breaks
+   them. Each line is a list of [surah, ayah, words, endsVerseHere]. Source: api.quran.com v4
+   (words with line_number), which follows the Madinah mushaf's line breaks. */
+type PageLine = [number, number, string, number][];
+const QURAN_LINES = QURAN_LINES_RAW as unknown as PageLine[][];
+/* the same pages as the page fonts draw them: [glyph code, "surah:ayah", isVerseEnd] */
+type CodeWord = [string, string, number];
+const QURAN_CODES = QURAN_CODES_RAW as unknown as CodeWord[][][];
+/* the turning leaf is drawn as vertical strips so it can bend, the way paper does */
+const CURL_STRIPS = 10;
+
+/** شريط التسميع تحت الصفحة: المايك، والموجة من صوت المايك نفسه، والحالة، وتقدّم الصفحة. */
+function ReciteBar({
+    phase,
+    stats,
+    bars,
+    hearing,
+    onStart,
+    onStop,
+    onExit,
+}: {
+    phase: 'hidden' | 'listening' | 'result';
+    stats: { total: number; ok: number; wrong: number; missed: number };
+    bars: number[];
+    hearing: boolean;
+    onStart: () => void;
+    onStop: () => void;
+    onExit: () => void;
+}) {
+    const done = stats.ok + stats.wrong + stats.missed;
+    const percent = stats.total ? Math.round((stats.ok / stats.total) * 100) : 0;
+    const listening = phase === 'listening';
+    const status = listening
+        ? hearing
+            ? t('أسمعك')
+            : t('مستني صوتك…')
+        : phase === 'result'
+          ? `${ar(stats.ok)} ${t('من')} ${ar(stats.total)} ${t('كلمة صح')} · ${ar(percent)}٪`
+          : t('دوس على المايك واقرأ من الصفحة');
+    return (
+        <div className={`deen-recite${listening ? ' is-live' : ''}`}>
+            <button
+                type="button"
+                className="deen-recite-mic"
+                onClick={listening ? onStop : onStart}
+                aria-label={listening ? t('وقّف التسميع') : t('ابدأ التسميع')}
+            >
+                <ToolIcon name={listening ? 'stop' : 'mic'} />
+            </button>
+            <div className="deen-recite-mid">
+                <div className="deen-recite-wave" aria-hidden="true">
+                    {bars.map((value, index) => (
+                        <span key={index} style={{ transform: `scaleY(${Math.max(0.12, Math.min(1, value))})` }} />
+                    ))}
+                </div>
+                <p className="deen-recite-status" role="status">{status}</p>
+            </div>
+            <div className="deen-recite-side">
+                <span className="deen-recite-count">{`${ar(done)} / ${ar(stats.total)}`}</span>
+                <button type="button" className="deen-recite-exit" onClick={onExit} aria-label={t('رجّع الكلام')}>
+                    ×
+                </button>
+            </div>
+            <span className="deen-recite-progress" aria-hidden="true">
+                <span style={{ width: `${stats.total ? Math.min(100, (done / stats.total) * 100) : 0}%` }} />
+            </span>
+        </div>
+    );
+}
+
 export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) {
     const { value, update } = useMushaf();
     const [page, setPage] = useState(() => {
@@ -329,6 +506,9 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
     const [hifzNote, setHifzNote] = useState<string | null>(null);
     const [rules, setRules] = useState<{ h: number; y: number } | null>(null);
     const [turn, setTurn] = useState<'next' | 'prev' | null>(null);
+    /* the printed leaf turning in 3D: t is how far the page has swung (0..1) */
+    const [flip, setFlip] = useState<null | { dir: 'next' | 'prev'; t: number; anim: boolean }>(null);
+    const dragRef = useRef<null | { x: number; y: number; active: boolean }>(null);
     const [marker, setMarker] = useState(false);
     const [bar, setBar] = useState(mode === 'khatma');
     const khatma = useKhatma();
@@ -343,6 +523,9 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
     const frame = useRef<HTMLDivElement | null>(null);
     const body = useRef<HTMLDivElement | null>(null);
     const gesture = useRef<{ x: number; y: number; t: number; verse: { s: number; a: number } | null; timer: number | null } | null>(null);
+    /* the page is drawn with its own page font once that font is on the device; until then it
+       falls back to the Unicode face, so the page never shows empty */
+    const [glyphPage, setGlyphPage] = useState(0);
 
     const reciter = reciterById(value.reciter);
     const verses = useMemo(() => versesOfPage(page), [page]);
@@ -356,6 +539,18 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
         document.body.classList.add('deen-reading');
         return () => document.body.classList.remove('deen-reading');
     }, []);
+
+    useEffect(() => {
+        let alive = true;
+        void ensureQcfFont(page).then((ok) => {
+            if (!alive || !ok) return;
+            setGlyphPage(page);
+            prefetchQcfFonts(page);
+        });
+        return () => {
+            alive = false;
+        };
+    }, [page]);
 
     useEffect(() => {
         let alive = true;
@@ -402,7 +597,112 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
         const leaf = frame.current;
         const text = body.current;
         if (!leaf || !text) return;
+        /* The printed page sizes itself: the biggest type where the longest printed line still
+           fits the width, and fifteen lines still fit the height. The line breaks themselves are
+           never recomputed — only the type size moves. */
         let alive = true;
+        if (!hifz) {
+            const printed = Array.from(text.querySelectorAll('.deen-pline')) as HTMLElement[];
+            if (!printed.length) return;
+            const run = () => {
+                if (!alive || !leaf.isConnected) return;
+                text.style.fontSize = '';
+                const base = parseFloat(getComputedStyle(text).fontSize) || 16;
+                const holder = (text.querySelector('.deen-plines') as HTMLElement | null) ?? text;
+                const pad = getComputedStyle(holder);
+                const availW = holder.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight);
+                /* the room the bands leave on the page, taken from the page itself: a band at the
+                   head and one at the foot are not part of the lines' share. A few pixels of air
+                   stay at the foot, because the page fonts carry ink past the line box. */
+                const bands = (Array.from(text.children) as HTMLElement[]).filter(
+                    (el) => !el.classList.contains('deen-plines'),
+                );
+                const bandsH = bands.reduce((sum, el) => {
+                    const cs = getComputedStyle(el);
+                    return (
+                        sum +
+                        el.getBoundingClientRect().height +
+                        (parseFloat(cs.marginTop) || 0) +
+                        (parseFloat(cs.marginBottom) || 0)
+                    );
+                }, 0);
+                const availH = text.clientHeight - bandsH - 8;
+                /* one rule, the printed one: every line runs from edge to edge, and the type is
+                   as large as the page allows. Grow the size until a line no longer fits the
+                   width or the lines no longer fit the height, then step back one notch. */
+                /* the font's own line box, measured once for this face: the printed leaf keeps one
+                   line height for every page, so the height arithmetic and the drawing use the same
+                   number and lines can never ride into each other */
+                const probe = document.createElement('span');
+                probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;line-height:normal;font-size:100px;padding:0;margin:0';
+                probe.textContent = '\u0628\u0650\u0633\u0652\u0645\u0650';
+                holder.appendChild(probe);
+                const ratio = probe.getBoundingClientRect().height / 100 || 1.6;
+                holder.removeChild(probe);
+                /* one line's own width, with nothing stretching it */
+                const naturalWidth = (line: HTMLElement) => {
+                    line.style.transform = 'none';
+                    line.style.width = 'max-content';
+                    line.style.marginLeft = 'auto';
+                    line.style.marginRight = '0';
+                    return line.getBoundingClientRect().width;
+                };
+                /* one measuring size, then one multiplication: the widest printed line has to fit
+                   the width, and every line at its own line height has to fit the height */
+                const REF = 20;
+                text.style.fontSize = `${REF}px`;
+                const naturals = printed.map((line) => naturalWidth(line));
+                const widest = Math.max(...naturals);
+                const byWidth = widest > 0 ? REF * (availW / widest) : REF;
+                /* the surah's band and the basmala take their own share of the height: measured at
+                   the same size, so the whole page is one arithmetic */
+                const extras = (Array.from(holder.children) as HTMLElement[]).filter(
+                    (el) => !el.classList.contains('deen-pline'),
+                );
+                const outer = (el: HTMLElement) => {
+                    const cs = getComputedStyle(el);
+                    return (
+                        el.getBoundingClientRect().height +
+                        (parseFloat(cs.marginTop) || 0) +
+                        (parseFloat(cs.marginBottom) || 0)
+                    );
+                };
+                const extraUnits = extras.reduce((sum, el) => sum + outer(el) / REF, 0);
+                const byHeight = availH / (printed.length * ratio + extraUnits);
+                let size = Math.max(8, Math.min(60, Math.floor(Math.min(byWidth, byHeight) * 4) / 4));
+                text.style.fontSize = `${size}px`;
+                /* the same line height on every line of every page: nothing is stretched, so a
+                   long line or a short one only moves the size of the whole page */
+                printed.forEach((line) => {
+                    line.style.letterSpacing = '0px';
+                    line.style.textAlign = 'right';
+                    line.style.textAlignLast = 'right';
+                    line.style.lineHeight = `${ratio}`;
+                    line.style.transform = 'none';
+                });
+                /* the arithmetic above is the plan; this makes sure the plan fits, in case a band,
+                   a basmala or a rounding leaves the page a hair too tall */
+                /* the plan above is arithmetic; this is the geometry: if the last line still runs
+                   past the foot of the text area, the page comes down until it does not */
+                const footBand = text.querySelector('.deen-leaf-foot') as HTMLElement | null;
+                const footLimit = footBand
+                    ? footBand.getBoundingClientRect().top - 4
+                    : text.getBoundingClientRect().bottom - (parseFloat(getComputedStyle(text).paddingBottom) || 0);
+                for (let pass = 0; pass < 10; pass += 1) {
+                    const last = holder.lastElementChild as HTMLElement | null;
+                    const spill = last ? last.getBoundingClientRect().bottom - footLimit : 0;
+                    if (spill <= 0.5) break;
+                    size = Math.max(8, Math.floor((size - Math.max(0.5, size * 0.04)) * 4) / 4);
+                    text.style.fontSize = `${size}px`;
+                }
+            };
+            run();
+            const later = window.setTimeout(run, 220);
+            return () => {
+                alive = false;
+                window.clearTimeout(later);
+            };
+        }
         const fit = () => {
             if (!alive || !leaf.isConnected) return;
             const box = getComputedStyle(text);
@@ -471,7 +771,7 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
         return () => {
             alive = false;
         };
-    }, [page, verses.length, tajweed, hifz?.phase]);
+    }, [page, verses.length, tajweed, hifz?.phase, glyphPage]);
 
     // turning the page moves the reading position with it, so the surah name in the bar and
     // the saved position describe the page actually on screen
@@ -486,11 +786,148 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [page, verses]);
 
+    /* the page a turn uncovers has to be drawn in its own page font, so the neighbours' fonts are
+       warmed while the reader is still reading this page */
+    React.useEffect(() => {
+        const id = window.setTimeout(() => {
+            if (page < TOTAL_PAGES) void ensureQcfFont(page + 1);
+            if (page > 1) void ensureQcfFont(page - 1);
+        }, 1100);
+        return () => window.clearTimeout(id);
+    }, [page]);
+
+    /* the frame's 9-slice sizes itself from the leaf, so the width is published as a css length */
+    React.useEffect(() => {
+        const el = frame.current;
+        if (!el) return;
+        const publish = () => el.style.setProperty('--fw', `${el.getBoundingClientRect().width}px`);
+        publish();
+        if (typeof ResizeObserver === 'undefined') return;
+        const ro = new ResizeObserver(publish);
+        ro.observe(el);
+        return () => ro.disconnect();
+    }, []);
+
+    /* the leaf is photographed once into a canvas when a turn starts, and the turn is drawn on that
+       picture: twenty slices of a bitmap cost nothing, twenty copies of the page's DOM do not */
+    const curlSnap = useRef<HTMLCanvasElement | null>(null);
+    const curlDpr = Math.min(2, typeof window === 'undefined' ? 1 : window.devicePixelRatio || 1);
+    const curlCanvas = useRef<HTMLCanvasElement | null>(null);
+    const [curlSize, setCurlSize] = useState({ w: 0, h: 0 });
+
+    const captureLeaf = () => {
+        const leaf = frame.current;
+        if (!leaf) return;
+        const box = leaf.getBoundingClientRect();
+        if (!box.width || !box.height) return;
+        const canvas = curlSnap.current ?? document.createElement('canvas');
+        canvas.width = Math.round(box.width * curlDpr);
+        canvas.height = Math.round(box.height * curlDpr);
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        ctx.setTransform(curlDpr, 0, 0, curlDpr, 0, 0);
+        ctx.fillStyle = '#f9f4e4';
+        ctx.fillRect(0, 0, box.width, box.height);
+        const parts = leaf.querySelectorAll<HTMLElement>('.qcf-word, .deen-pline:not(.is-glyph), .deen-leaf-basmala, .deen-surah-head');
+        parts.forEach((el) => {
+            const style = window.getComputedStyle(el);
+            const r = el.getBoundingClientRect();
+            if (!r.width || !r.height) return;
+            ctx.fillStyle = style.color;
+            ctx.textBaseline = 'alphabetic';
+            const size = parseFloat(style.fontSize) || 16;
+            ctx.font = `${size}px ${style.fontFamily}`;
+            const text = el.textContent ?? '';
+            if (!text.trim()) return;
+            /* the word is placed by its own box, so the picture lands exactly where the text was */
+            const family = style.fontFamily;
+            ctx.font = `${size}px ${family}`;
+            ctx.save();
+            ctx.direction = 'rtl';
+            ctx.textAlign = 'right';
+            /* the word is anchored on its own right edge, the way the line draws it */
+            ctx.translate(r.right - box.left, r.top - box.top + r.height * 0.82);
+            const measured = ctx.measureText(text).width;
+            if (measured > 0.5 && Math.abs(measured - r.width) > 0.5) ctx.scale(r.width / measured, 1);
+            ctx.fillText(text, 0, 0);
+            ctx.restore();
+        });
+        curlSnap.current = canvas;
+        setCurlSize({ w: canvas.width, h: canvas.height });
+    };
+
+    /* the leaf is drawn as vertical strips. Each strip is the page's own pixels, foreshortened only
+       across its width, so the text keeps its height; the free edge lags behind the hinge, which is
+       what makes the sheet read as paper instead of a board, and the lag dies out by the end */
+    const drawCurl = (t: number, dir: 'next' | 'prev') => {
+        const canvas = curlCanvas.current;
+        const snap = curlSnap.current;
+        if (!canvas || !snap) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        const W = canvas.width;
+        const H = canvas.height;
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, W, H);
+        const strips = 18;
+        const sw = W / strips;
+        const maxAngle = 1.50; /* the leaf stops just short of edge-on */
+        const lag = Math.pow(1 - t, 1.15) * 0.65; /* how far the free edge trails the hinge */
+        let px = dir === 'next' ? W : 0;
+        let near = px;
+        let far = px;
+        for (let step = 0; step < strips; step += 1) {
+            const i = dir === 'next' ? strips - 1 - step : step;
+            const f = (strips - 1 - i) / (strips - 1); /* 0 at the hinge, 1 at the free edge */
+            const angle = Math.min(1.50, t * maxAngle + lag * f * f);
+            const dx = Math.max(0.8, sw * Math.cos(angle));
+            const x = dir === 'next' ? px - dx : px;
+            ctx.drawImage(snap, i * sw, 0, sw, snap.height, x, 0, dx + 0.7, H);
+            near = Math.min(near, x);
+            far = Math.max(far, x + dx);
+            px = dir === 'next' ? px - dx : px + dx;
+        }
+        /* one continuous shade across the bent sheet, deepest where the paper folds away from the light */
+        const turned = Math.sin(t * maxAngle);
+        const hingeX = dir === 'next' ? far : near;
+        const freeX = dir === 'next' ? near : far;
+        const g = ctx.createLinearGradient(hingeX, 0, freeX, 0);
+        g.addColorStop(0, `rgba(44, 30, 10, ${0.44 * turned})`);
+        g.addColorStop(0.30, `rgba(44, 30, 10, ${0.16 * turned})`);
+        g.addColorStop(0.72, `rgba(255, 252, 240, ${0.07 * turned})`);
+        g.addColorStop(0.94, `rgba(255, 252, 240, ${0.34 * turned})`);
+        g.addColorStop(1, `rgba(255, 253, 246, ${0.52 * turned})`);
+        ctx.fillStyle = g;
+        ctx.fillRect(near, 0, far - near, H);
+        /* the sheet throws its shadow onto the page it uncovers */
+        const side = dir === 'next' ? -1 : 1;
+        const sh = ctx.createLinearGradient(freeX, 0, freeX + side * W * 0.09, 0);
+        sh.addColorStop(0, `rgba(40, 28, 8, ${0.20 * t})`);
+        sh.addColorStop(1, 'rgba(40, 28, 8, 0)');
+        ctx.fillStyle = sh;
+        ctx.fillRect(dir === 'next' ? freeX - W * 0.09 : freeX, 0, W * 0.09, H);
+    };
+
+    React.useEffect(() => {
+        if (!flip) return;
+        drawCurl(flip.t, flip.dir);
+    }, [flip]);
+
+    const flipTimer = useRef<number | null>(null);
     const goToPage = (target: number) => {
         if (target < 1 || target > TOTAL_PAGES) return;
-        setTurn(target > page ? 'next' : 'prev');
-        setPage(target);
-        window.setTimeout(() => setTurn(null), 460);
+        const dir: 'next' | 'prev' = target > page ? 'next' : 'prev';
+        void ensureQcfFont(target);
+        captureLeaf();
+        if (flipTimer.current) window.clearTimeout(flipTimer.current);
+        setFlip({ dir, t: 0, anim: true });
+        window.requestAnimationFrame(() => {
+            window.requestAnimationFrame(() => setFlip({ dir, t: 1, anim: true }));
+        });
+        flipTimer.current = window.setTimeout(() => {
+            setPage(target);
+            setFlip(null);
+        }, 300);
     };
 
     const playVerse = async (s: number, a: number, reciterId: string) => {
@@ -608,7 +1045,9 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
     const onPointerDown = (event: React.PointerEvent) => {
         const box = frame.current?.getBoundingClientRect();
         const target = event.target as HTMLElement | null;
-        const holder = target?.closest?.('.deen-leaf-ayah') as HTMLElement | null;
+        /* the printed page is drawn word by word from the page font, so the word carries the
+           ayah link; the plain leaf carries it on the whole ayah span */
+        const holder = target?.closest?.('.deen-leaf-ayah, .qcf-word') as HTMLElement | null;
         const parts = holder?.dataset.verse?.split(':');
         const verse = parts && parts.length === 2 ? { s: Number(parts[0]), a: Number(parts[1]) } : null;
         const x = event.clientX;
@@ -630,9 +1069,33 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
               }, 520)
             : null;
         gesture.current = { x, y, t: Date.now(), verse, timer };
+        dragRef.current = { x, y, active: false };
     };
 
     const onPointerMove = (event: React.PointerEvent) => {
+        const drag = dragRef.current;
+        if (drag && !hifz && !menu && !tafsir) {
+            const dx = event.clientX - drag.x;
+            const dy = event.clientY - drag.y;
+            if (!drag.active && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.1) {
+                drag.active = true;
+                void ensureQcfFont(dx > 0 ? Math.min(TOTAL_PAGES, page + 1) : Math.max(1, page - 1));
+                captureLeaf();
+                const start = gesture.current;
+                if (start?.timer) {
+                    window.clearTimeout(start.timer);
+                    start.timer = null;
+                }
+            }
+            if (drag.active) {
+                const dir: 'next' | 'prev' = dx > 0 ? 'next' : 'prev';
+                if ((dir === 'next' && page >= TOTAL_PAGES) || (dir === 'prev' && page <= 1)) return;
+                const width = frame.current?.getBoundingClientRect().width || 320;
+                const t = Math.min(1, Math.abs(dx) / (width * 0.62));
+                setFlip({ dir, t, anim: false });
+                return;
+            }
+        }
         const start = gesture.current;
         if (!start || start.timer === null) return;
         if (Math.abs(event.clientX - start.x) > 12 || Math.abs(event.clientY - start.y) > 12) {
@@ -642,6 +1105,27 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
     };
 
     const onPointerUp = (event: React.PointerEvent) => {
+        const drag = dragRef.current;
+        dragRef.current = null;
+        if (drag?.active) {
+            const dx = event.clientX - drag.x;
+            const width = frame.current?.getBoundingClientRect().width || 320;
+            const t = Math.min(1, Math.abs(dx) / (width * 0.62));
+            const dir: 'next' | 'prev' = dx > 0 ? 'next' : 'prev';
+            gesture.current = null;
+            if (flipTimer.current) window.clearTimeout(flipTimer.current);
+            if (t > 0.3) {
+                setFlip({ dir, t: 1, anim: true });
+                flipTimer.current = window.setTimeout(() => {
+                    setPage(dir === 'next' ? page + 1 : page - 1);
+                    setFlip(null);
+                }, 280);
+            } else {
+                setFlip({ dir, t: 0, anim: true });
+                flipTimer.current = window.setTimeout(() => setFlip(null), 240);
+            }
+            return;
+        }
         const start = gesture.current;
         gesture.current = null;
         if (!start) return;
@@ -677,8 +1161,7 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
 
     const verseHtml = (s: number, a: number) => {
         const fromTajweed = tajweed?.[s - 1]?.[a - 1];
-        if (fromTajweed) return fromTajweed;
-        return plainVerse(s, a);
+        return leafInk(fromTajweed || plainVerse(s, a));
     };
 
     // the listening session ends: compare what he recited with the ayat on this page
@@ -727,26 +1210,176 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
         const spoken = tokenize(text).map((word) => word.key);
         const perVerse = verses.map((verse) => tokenize(plainVerse(verse.s, verse.a)));
         const flat = perVerse.reduce<{ text: string; key: string }[]>((all, words) => all.concat(words), []);
-        const states: ('ok' | 'wrong' | 'missed' | 'pending')[] = flat.map(() => 'pending');
+        type LiveState = 'ok' | 'wrong' | 'missed' | 'pending' | 'next';
+        const states: LiveState[] = flat.map(() => 'pending');
         let expected = 0;
         let said = 0;
+        /* three words of slack: a word he skipped or said early must not turn the rest of the page red */
+        const LOOKAHEAD = 3;
         while (expected < flat.length && said < spoken.length) {
             if (wordsMatch(flat[expected].key, spoken[said])) {
                 states[expected] = 'ok';
                 expected += 1;
                 said += 1;
-            } else if (expected + 1 < flat.length && wordsMatch(flat[expected + 1].key, spoken[said])) {
-                states[expected] = 'missed';
-                expected += 1;
+                continue;
+            }
+            let jump = -1;
+            for (let ahead = 1; ahead <= LOOKAHEAD && expected + ahead < flat.length; ahead += 1) {
+                if (wordsMatch(flat[expected + ahead].key, spoken[said])) {
+                    jump = ahead;
+                    break;
+                }
+            }
+            if (jump > 0) {
+                for (let index = 0; index < jump; index += 1) states[expected + index] = 'missed';
+                expected += jump;
             } else {
                 states[expected] = 'wrong';
                 expected += 1;
                 said += 1;
             }
         }
+        /* the word he is on: the first one not spoken yet, drawn with the waiting outline */
+        const waiting = states.indexOf('pending');
+        if (waiting >= 0) states[waiting] = 'next';
         let cursor = 0;
         return perVerse.map((words) => words.map((word) => ({ text: word.text, state: states[cursor++] })));
     }, [hifz, verses, listen.state]);
+
+    const reciteStats = useMemo(() => {
+        const total = verses.reduce((count, verse) => count + tokenize(plainVerse(verse.s, verse.a)).length, 0);
+        if (hifz?.phase === 'result') {
+            return { total, ok: hifz.result.correct, wrong: hifz.result.wrong, missed: hifz.result.missed };
+        }
+        let ok = 0;
+        let wrong = 0;
+        let missed = 0;
+        if (liveByVerse) {
+            for (const words of liveByVerse) {
+                for (const word of words) {
+                    if (word.state === 'ok') ok += 1;
+                    else if (word.state === 'wrong') wrong += 1;
+                    else if (word.state === 'missed') missed += 1;
+                }
+            }
+        }
+        return { total, ok, wrong, missed };
+    }, [verses, liveByVerse, hifz]);
+
+    /* the page is done: stop listening and show the score instead of listening to an empty page */
+    useEffect(() => {
+        if (hifz?.phase !== 'listening') return;
+        const done = reciteStats.ok + reciteStats.wrong + reciteStats.missed;
+        if (reciteStats.total > 0 && done >= reciteStats.total) listen.stop();
+    }, [hifz, reciteStats, listen]);
+
+    /* the bar's wave and its «أسمعك» come from the microphone itself */
+    const mic = useMicLevel(hifz?.phase === 'listening');
+    const hearing = hifz?.phase === 'listening' && (mic.level > 0.03 || (listen.state.status === 'listening' && `${listen.state.heard}${listen.state.interim}`.trim().length > 0));
+
+    /* the printed page: 604 pages of 15 lines, the words split where the mushaf splits them */
+    const pageLines = QURAN_LINES[page - 1] ?? [];
+    const startsSurah = pageLines[0]?.[0]?.[1] === 1;
+    const pageSurah = pageLines[0]?.[0]?.[0] ?? 1;
+    const lineItems: React.ReactNode[] = [];
+    const printedLines: React.ReactNode[] = [];
+    /* With the page font on the device the leaf is drawn the way the print draws it: this page's
+       own glyph codes in this page's own font, word by word, so a tap still knows its ayah. */
+    const coded = glyphPage === page ? QURAN_CODES[page - 1] : undefined;
+    if (coded) {
+        /* the Fatiha page draws its basmala small inside the page font, so it is set here at the
+           page's own size with its own marker, and its glyph line is skipped */
+        const fatihaBasmala = coded[0]?.length && coded[0].every(([, key]) => key === '1:1');
+        if (fatihaBasmala) {
+            printedLines.push(
+                <p className="deen-leaf-basmala is-fatiha" key="b-1" data-verse="1:1">
+                    <span className="deen-ayah-rosette is-head">{arabicDigits(1)}</span>
+                    <span className="qcf-word">{withDivineName(surahByNumber(1).ayahs[0])}</span>
+                </p>,
+            );
+        }
+        coded.forEach((line, lineIndex) => {
+            if (fatihaBasmala && lineIndex === 0) return;
+            /* a surah that opens in the middle of the page takes its name and its basmala with it,
+               on their own lines, the way the printed leaf does */
+            const firstKey = line[0]?.[1] ?? '';
+            const [headSurah, headAyah] = firstKey.split(':').map(Number);
+            if (headAyah === 1 && headSurah && headSurah !== 1 && lineIndex === 0) {
+                const surah = surahByNumber(headSurah);
+                if (surah.basmala && headSurah !== 9) {
+                    printedLines.push(
+                        <p className="deen-leaf-basmala" key={`b-head-${headSurah}`}>
+                            {withDivineName(surah.basmala)}
+                        </p>,
+                    );
+                }
+            }
+            if (headAyah === 1 && headSurah && headSurah !== 1 && lineIndex > 0) {
+                const surah = surahByNumber(headSurah);
+                printedLines.push(<SurahHead n={headSurah} small key={`cart-${headSurah}-${lineIndex}`} />);
+                if (surah.basmala && headSurah !== 9) {
+                    printedLines.push(
+                        <p className="deen-leaf-basmala" key={`b-${headSurah}-${lineIndex}`}>
+                            {surah.basmala}
+                        </p>,
+                    );
+                }
+            }
+            printedLines.push(
+                <div className="deen-pline is-glyph" key={`g-${lineIndex}`}>
+                    {line.map(([code, verseKey, isEnd, isAllah], wordIndex) => {
+                        const [gs, ga] = verseKey.split(':').map(Number);
+                        const current = spot.s === gs && spot.a === ga;
+                        return (
+                            <span
+                                key={`g-${lineIndex}-${wordIndex}`}
+                                className={`qcf-word${isEnd ? ' is-end' : ''}${isAllah ? ' is-allah' : ''}${current ? ' is-current' : ''}`}
+                                data-verse={verseKey}
+                            >
+                                {code}
+                            </span>
+                        );
+                    })}
+                </div>,
+            );
+        });
+    }
+    if (!coded)
+        pageLines.forEach((line, lineIndex) => {
+        printedLines.push(
+            <div className="deen-pline" key={`l-${lineIndex}`}>
+                {line.map(([s, a, text, ends], segIndex) => {
+                    const current = spot.s === s && spot.a === a;
+                    return (
+                        <React.Fragment key={`${s}-${a}-${segIndex}`}>
+                            <span className={`deen-leaf-ayah${current ? ' is-current' : ''}`} data-verse={`${s}:${a}`}>
+                                {text}
+                            </span>
+                            {ends ? (
+                                <span
+                                    className={`deen-ayah-rosette${hifz && current ? ' is-current' : ''}`}
+                                    onClick={hifz ? () => void playOne(s, a) : undefined}
+                                    role={hifz ? 'button' : undefined}
+                                    aria-label={hifz ? `${t('اسمع الآية')} ${ar(a)}` : undefined}
+                                >
+                                    {arabicDigits(a)}
+                                </span>
+                            ) : null}
+                        </React.Fragment>
+                    );
+                })}
+            </div>,
+        );
+    });
+    lineItems.push(
+        <div
+            className={`deen-plines${coded ? ' is-glyph' : ''}`}
+            key="plines"
+            style={coded ? { fontFamily: `"${qcfFamily(page)}", 'KFGQPC Naskh', serif` } : undefined}
+        >
+            {printedLines}
+        </div>,
+    );
 
     const leafItems: React.ReactNode[] = [];
     let shownSurah = 0;
@@ -888,6 +1521,8 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
                 setHifz({ phase: 'hidden' });
                 setHifzNote(null);
                 setSheet(null);
+                setMarker(false);
+                setBar(false);
                 stop();
             },
         });
@@ -921,7 +1556,7 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
             </div>
 
             <div
-                className={`deen-leaf${hifz ? ' is-hifz-mode' : ''}${hifz && hifz.phase === 'hidden' ? ' is-hifz' : ''}`}
+                className={`deen-leaf${flip ? ' is-flipping' : ''}${hifz ? ' is-hifz-mode' : ''}${hifz && hifz.phase === 'hidden' ? ' is-hifz' : ''}${!hifz && startsSurah ? ' is-surah-start' : ''}${!hifz ? ' is-printed' : ''}`}
                 ref={frame}
                 onPointerDown={onPointerDown}
                 onPointerMove={onPointerMove}
@@ -930,7 +1565,33 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
                 aria-label={`${t('صفحة')} ${page} ${t('من')} ${TOTAL_PAGES}`}
                 style={{ filter: `brightness(${light}%)` }}
             >
-                <div className={`deen-leaf-body${turn ? ` is-turn-${turn}` : ''}`} data-turn={turn ?? 'none'} ref={body} key={page}>
+                <span className="deen-print-frame" aria-hidden="true" />
+                {flip ? (
+                    <canvas
+                        ref={curlCanvas}
+                        className="deen-curl-canvas"
+                        width={curlSize.w}
+                        height={curlSize.h}
+                        style={{ width: `${curlSize.w / curlDpr}px`, height: `${curlSize.h / curlDpr}px` }}
+                        aria-hidden="true"
+                    />
+                ) : null}
+                {flip ? (
+                    <div
+                        className={`deen-flip-under is-flip-${flip.dir}${flip.anim ? ' is-flip-anim' : ''}`}
+                        style={{ '--t': flip.t } as React.CSSProperties}
+                        aria-hidden="true"
+                    >
+                        <PageGhost n={flip.dir === 'next' ? Math.min(TOTAL_PAGES, page + 1) : Math.max(1, page - 1)} />
+                    </div>
+                ) : null}
+                <div
+                    className={`deen-leaf-body${turn ? ` is-turn-${turn}` : ''}${flip ? ` is-flip is-flip-${flip.dir}${flip.anim ? ' is-flip-anim' : ''}` : ''}`}
+                    data-turn={turn ?? 'none'}
+                    style={flip ? ({ '--t': flip.t } as React.CSSProperties) : undefined}
+                    ref={body}
+                    key={page}
+                >
                     {hifz && hifz.phase !== 'result' && rules ? (
                         <div
                             className="deen-leaf-rules"
@@ -941,7 +1602,15 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
                             }}
                         />
                     ) : null}
-                    {leafItems}
+                    {!hifz && startsSurah ? <SurahHead n={pageSurah} large key={`head-${page}`} /> : null}
+                    {hifz ? leafItems : lineItems}
+                    {!hifz && startsSurah ? (
+                        <div className="deen-leaf-foot" key={`foot-${page}`}>
+                            <span className="orn" aria-hidden="true" />
+                            <span className="txt">وَإِنَّهُۥ لَتَنزِيلُ رَبِّ ٱلْعَٰلَمِينَ</span>
+                            <span className="orn orn-r" aria-hidden="true" />
+                        </div>
+                    ) : null}
                     {menu ? (
                         <div
                             className={`deen-ayah-menu is-${menu.step}`}
@@ -1073,6 +1742,26 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
                         </button>
                     ))}
                 </div>
+            ) : null}
+
+            {hifz ? (
+                <ReciteBar
+                    phase={hifz.phase}
+                    stats={reciteStats}
+                    bars={mic.bars}
+                    hearing={hearing}
+                    onStart={() => {
+                        setHifzNote(null);
+                        setHifz({ phase: 'listening' });
+                        listen.start();
+                    }}
+                    onStop={() => listen.stop()}
+                    onExit={() => {
+                        setHifz(null);
+                        setHifzNote(null);
+                        setSheet(null);
+                    }}
+                />
             ) : null}
 
             <div className="deen-bottom" hidden={!bar}>
@@ -1221,6 +1910,7 @@ function ToolIcon({ name }: { name: string }) {
         hifz: <><path d="M4 6h16M4 12h10M4 18h7" /><path d="M17 13v6M17 13l3 1.5-3 1.5" /></>,
         mic: <><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6" /></>,
         check: <path d="M5 13l4 4L19 7" />,
+        stop: <rect x="7" y="7" width="10" height="10" rx="2" />,
         khatma: <><path d="M4 5h7a3 3 0 0 1 3 3v11a3 3 0 0 0-3-3H4z" /><path d="M20 5h-3a3 3 0 0 0-3 3v11a3 3 0 0 1 3-3h3z" /></>,
     };
     return (

@@ -147,6 +147,14 @@ export function prayerHours(date: Date, coords: Coords, methodId: string, asrFac
     return { fajr, sunrise, dhuhr, asr, maghrib: sunset, isha };
 }
 
+/** Minutes past midnight for a wall-clock hour value. Seconds are dropped, with a 15-second
+ *  grace: the printed calendars of the Egyptian Survey Authority round their own seconds that
+ *  way, and this is what makes the app's minute agree with the printed page. */
+export function clockMinutes(hours: number): number {
+    if (!Number.isFinite(hours)) return NaN;
+    return Math.floor((hours * 3600 + 15) / 60);
+}
+
 export type NextPrayer = { key: PrayerKey; at: Date; previousAt: Date; previousKey: PrayerKey; progress: number };
 
 /** The next of the five prayers from `now`, rolling to tomorrow's fajr after isha. */

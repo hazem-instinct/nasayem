@@ -17,6 +17,26 @@
 <link rel="preload" href="./mushaf.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face {
+    /* KFGQPC Hafs V30: the printed-Madinah typeface. Served unmodified, with its licence
+       next to it at ./KFGQPC-HAFS-LICENSE.txt */
+    font-family: 'KFGQPC Hafs';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('./assets/fonts/KFGQPC-Hafs-V30.ttf') format('truetype');
+}
+
+@font-face {
+    /* KFGQPC Uthman Taha Naskh v2.0: the naskh hand of the Madinah mushaf's scribe. Served
+       unmodified, with its licence next to it at ./KFGQPC-NASKH-LICENSE.txt */
+    font-family: 'KFGQPC Naskh';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('./assets/fonts/KFGQPC-UthmanTahaNaskh.ttf') format('truetype');
+}
+
+@font-face {
     font-family: 'Amiri Quran';
     font-style: normal;
     font-weight: 400;
@@ -76,10 +96,10 @@
     setTimeout(panel, 7000);
 })();
 </script>
-<link rel="stylesheet" href="./main.css?v=227">
+<link rel="stylesheet" href="./main.css?v=228">
 </head>
 <body>
 <div id="root"></div>
-<script type="module" src="./main.js?v=227" onerror="window.__nasayemBoot && window.__nasayemBoot()"></script>
+<script type="module" src="./main.js?v=228" onerror="window.__nasayemBoot && window.__nasayemBoot()"></script>
 </body>
 </html>

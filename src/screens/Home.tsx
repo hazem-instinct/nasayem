@@ -2,9 +2,10 @@ import React from 'react';
 import { Link } from '../shim';
 import { Card, CardTitle, Bar } from '../components/ui';
 import { ar, clockText, durationText, percentText } from '../lib/format';
-import { FIVE, PRAYER_NAMES, nextPrayer, prayerHours } from '../lib/prayer';
+import { FIVE, METHODS, PRAYER_NAMES, nextPrayer, prayerHours } from '../lib/prayer';
 import { qiblaBearing } from '../lib/qibla';
 import { settingsZone, useSettings } from '../lib/settings';
+import { CITIES } from '../data/cities';
 import { useNow } from '../lib/useNow';
 import { todayKey, useKhatma, useTasbih, TOTAL_PAGES } from '../lib/store';
 import { LEVELS } from '../data/quiz';
@@ -15,7 +16,7 @@ import KitProgress from '../components/KitProgress';
 
 export default function Home() {
     const now = useNow();
-    const { settings } = useSettings();
+    const { settings, update } = useSettings();
     const tz = settingsZone(settings);
     const times = prayerHours(now, settings, settings.method, settings.asr, tz);
     const next = nextPrayer(now, settings, settings.method, settings.asr, tz);
@@ -55,6 +56,9 @@ export default function Home() {
                     </svg>
                 </span>
             </Link>
+
+            {/* اسمه تحت أول عنصر فوق، زي ما طلب */}
+            <p className="deen-credit">حازم فتحي نجيب</p>
 
             <Card className="deen-next">
                 <p className="deen-next-label">{t('الصلاة القادمة')}</p>
@@ -138,6 +142,63 @@ export default function Home() {
                         </li>
                     ))}
                 </ul>
+            </Card>
+
+
+            {/* حازم طلب المدينة والطريقة ووقت العصر والقبلة على الرئيسية، مش مدفونين في الإعدادات:
+                نفس الإعدادات المحفوظة، بتتغير من هنا على طول */}
+            <Card className="deen-quick">
+                <p className="deen-next-label">{t('المكان والحساب')}</p>
+                <div className="deen-quick-row">
+                    <span className="deen-quick-key">{t('المدينة')}</span>
+                    <select
+                        className="deen-quick-select"
+                        aria-label={t('المدينة')}
+                        value={settings.cityId}
+                        onChange={(event) => {
+                            const city = CITIES.find((item) => item.id === event.target.value);
+                            if (city) update({ cityId: city.id, lat: city.lat, lon: city.lon, label: city.name, tz: city.tz });
+                        }}
+                    >
+                        {settings.cityId === 'current' ? <option value="current">{settings.label}</option> : null}
+                        {CITIES.map((city) => (
+                            <option key={city.id} value={city.id}>
+                                {city.name}
+                            </option>
+                        ))}
+                    </select>
+                </div>
+                <div className="deen-quick-row">
+                    <span className="deen-quick-key">{t('طريقة الحساب')}</span>
+                    <select
+                        className="deen-quick-select"
+                        aria-label={t('طريقة الحساب')}
+                        value={settings.method}
+                        onChange={(event) => update({ method: event.target.value })}
+                    >
+                        {METHODS.map((method) => (
+                            <option key={method.id} value={method.id}>
+                                {method.label}
+                            </option>
+                        ))}
+                    </select>
+                </div>
+                <div className="deen-quick-row">
+                    <span className="deen-quick-key">{t('وقت العصر')}</span>
+                    <select
+                        className="deen-quick-select"
+                        aria-label={t('وقت العصر')}
+                        value={String(settings.asr)}
+                        onChange={(event) => update({ asr: Number(event.target.value) })}
+                    >
+                        <option value="1">{t('الشافعي: ظل المثل')}</option>
+                        <option value="2">{t('الحنفي: ظل المثلين')}</option>
+                    </select>
+                </div>
+                <Link to="/qibla" className="deen-quick-row deen-quick-link">
+                    <span className="deen-quick-key">{t('اتجاه القبلة')}</span>
+                    <span className="deen-quick-val">{ar(bearing)}° {t2('من الشمال', 'from north')}</span>
+                </Link>
             </Card>
 
             <PrayerAudioCard />

@@ -1,4 +1,4 @@
-const VERSION = 'v227';
+const VERSION = 'v228';
 const CACHE = `nasayem-${VERSION}`;
 // Kept across updates: what he has already listened to and read stays on the device.
 const KEEP = ['deen-audio-'];
@@ -95,8 +95,28 @@ self.addEventListener('fetch', (event) => {
     const request = event.request;
     if (request.method !== 'GET') return;
     const url = new URL(request.url);
-    // Recitation audio is not cached here: it lives in the page's own store.
-    if (url.origin !== self.location.origin) return;
+    // The mushaf's page fonts come from the Quran.com CDN, one file per page. They are kept
+    // here so a page read once opens again with no connection at all.
+    if (url.origin !== self.location.origin) {
+        if (/\/fonts\/quran\/hafs\/v2\/woff2\/p\d+\.woff2$/.test(url.pathname)) {
+            event.respondWith(
+                caches.match(request, { ignoreSearch: true }).then(
+                    (hit) =>
+                        hit ||
+                        fetch(request)
+                            .then((response) => {
+                                if (response && response.ok) {
+                                    const copy = response.clone();
+                                    caches.open(CACHE).then((cache) => cache.put(request, copy)).catch(() => undefined);
+                                }
+                                return response;
+                            })
+                            .catch(() => Response.error()),
+                ),
+            );
+        }
+        return;
+    }
     // Neither is the narration that ships with the app. A media request that arrives as a range
     // must reach the network as it is: caching a 206 would leave the player with half a file.
     if (url.pathname.endsWith('.mp3')) {

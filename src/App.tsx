@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useEffect } from 'react';
-import { FileCard, NavLink, Route, Routes } from './shim';
+import { FileCard, Link, NavLink, Route, Routes } from './shim';
 import { useLocation } from 'react-router-dom';
 import { SettingsProvider, useSettings } from './lib/settings';
 import { gregorianText, hijriText } from './lib/format';
@@ -22,6 +22,7 @@ const MushafList = lazy(() => import('./screens/Mushaf').then((mod) => ({ defaul
 const MushafRead = lazy(() => import('./screens/Mushaf').then((mod) => ({ default: mod.MushafRead })));
 const Listen = lazy(() => import('./screens/Listen'));
 const Adhkar = lazy(() => import('./screens/Adhkar'));
+const DhikrFocus = lazy(() => import('./screens/DhikrFocus'));
 const Duas = lazy(() => import('./screens/Duas'));
 const Situations = lazy(() => import('./screens/Situations'));
 const Ruqyah = lazy(() => import('./screens/Ruqyah'));
@@ -35,6 +36,8 @@ const LibraryList = lazy(() => import('./screens/Library').then((mod) => ({ defa
 const LibraryBook = lazy(() => import('./screens/Library').then((mod) => ({ default: mod.LibraryBook })));
 const LibraryRead = lazy(() => import('./screens/Library').then((mod) => ({ default: mod.LibraryRead })));
 const Categories = lazy(() => import('./screens/Categories'));
+const HijriCalendar = lazy(() => import('./screens/Calendar').then((mod) => ({ default: mod.HijriCalendar })));
+const GregorianCalendar = lazy(() => import('./screens/Calendar').then((mod) => ({ default: mod.GregorianCalendar })));
 const SettingsScreen = lazy(() => import('./screens/Settings'));
 import Onboarding from './screens/Onboarding';
 import { prefetchMuyassar } from './lib/prefetch';
@@ -226,8 +229,8 @@ function Shell() {
                         </span>
                         <p className="deen-name">نسائم</p>
                     </div>
-                    <p className="deen-date">{hijriText(now)}</p>
-                    <p className="deen-date deen-date-2">{gregorianText(now)}</p>
+                    <Link to="/calendar/hijri" className="deen-date deen-date-link">{hijriText(now)}</Link>
+                    <Link to="/calendar/gregorian" className="deen-date deen-date-2 deen-date-link">{gregorianText(now)}</Link>
                 </header>
 
                 <main className="deen-main">
@@ -252,6 +255,7 @@ function Shell() {
                             <Route path="/hadith" element={<HadithList />} />
                             <Route path="/hadith/:id" element={<HadithRead />} />
                             <Route path="/adhkar" element={<Adhkar />} />
+                            <Route path="/adhkar/focus/:kind" element={<DhikrFocus />} />
                             <Route path="/adhkar/situations" element={<Situations />} />
                             <Route path="/adhkar/ruqyah" element={<Ruqyah />} />
                             <Route path="/adhkar/duas" element={<Duas />} />
@@ -262,6 +266,8 @@ function Shell() {
                             <Route path="/library/:id" element={<LibraryBook />} />
                             <Route path="/library/:id/:surah" element={<LibraryRead />} />
                             <Route path="/categories" element={<Categories />} />
+                            <Route path="/calendar/hijri" element={<HijriCalendar />} />
+                            <Route path="/calendar/gregorian" element={<GregorianCalendar />} />
                             <Route path="/settings" element={<SettingsScreen />} />
                         </Routes>
                     </Suspense>

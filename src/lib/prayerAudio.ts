@@ -1,6 +1,6 @@
 /** Prayer-time audio: the fifteen-minute reminder, the adhan, and the dua after it. */
 import { useEffect, useRef, useState } from 'react';
-import { FIVE, PRAYER_NAMES, prayerHours, type PrayerKey } from './prayer';
+import { FIVE, PRAYER_NAMES, clockMinutes, prayerHours, type PrayerKey } from './prayer';
 import { settingsZone, useSettings } from './settings';
 
 export type Muezzin = { id: string; name: string; note: string; url: string };
@@ -308,8 +308,9 @@ export function usePrayerAudioEngine() {
             for (const prayer of FIVE) {
                 const at = new Date(now);
                 const value = hours[prayer];
-                const h = Math.floor(value);
-                const m = Math.round((value - h) * 60);
+                const mins = clockMinutes(value);
+                const h = Math.floor(mins / 60) % 24;
+                const m = mins % 60;
                 at.setHours(h, m, 0, 0);
                 const remindAt = at.getTime() - 15 * 60 * 1000;
                 const nowMs = now.getTime();

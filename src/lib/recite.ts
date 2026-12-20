@@ -188,10 +188,30 @@ function recognitionCtor(): (new () => Recognition) | null {
 }
 
 export function speechSupported(): boolean {
-    return recognitionCtor() !== null;
+    return recognitionCtor() !== null || speechBridge() !== null;
 }
 
+/** The app's own recognizer, when it ships one: the APK's WebView has no SpeechRecognition, so
+ *  the native side speaks through this instead. Same shape on both paths, one session. */
+type SpeechBridge = {
+    available?: () => 'local' | 'network' | 'none';
+    start: (lang: string) => void;
+    stop: () => void;
+    cancel?: () => void;
+};
+
+export function speechBridge(): SpeechBridge | null {
+    if (typeof window === 'undefined') return null;
+    const scope = window as unknown as { NasayemSpeech?: SpeechBridge };
+    const bridge = scope.NasayemSpeech;
+    return bridge && typeof bridge.start === 'function' ? bridge : null;
+}
+
+export type BridgeDetail = { type?: 'partial' | 'final' | 'error' | 'stopped'; text?: string; code?: string; message?: string };
+
 const LISTEN_LIMIT_MS = 40000;
+/* تسميع صفحة كاملة: الجلسة تفضل شغالة لحد ما يقف بنفسه أو يخلص الصفحة */
+const PAGE_SESSION_MS = 15 * 60 * 1000;
 
 /** Records one attempt through the browser's speech recognition and checks it against the ayah. */
 export function useRecitation(verse: string) {
@@ -231,6 +251,8 @@ export function useRecitation(verse: string) {
     useEffect(
         () => () => {
             clearTimer();
+            bridgeEvents.current?.();
+            bridgeEvents.current = null;
             try {
                 recognition.current?.abort();
             } catch {
@@ -271,6 +293,7 @@ export function useRecitation(verse: string) {
                 if (result.isFinal) heard.current = `${heard.current} ${text}`;
                 else interim = `${interim} ${text}`;
             }
+            interimRef.current = interim.trim();
             setState({ status: 'listening', interim: interim.trim(), heard: heard.current.trim() });
         };
         next.onerror = (event) => {
@@ -327,6 +350,9 @@ export function useListen() {
     const [state, setState] = useState<ListenState>({ status: 'idle' });
     const recognition = useRef<Recognition | null>(null);
     const heard = useRef('');
+    const interimRef = useRef('');
+    const stopped = useRef(false);
+    const bridgeEvents = useRef<null | (() => void)>(null);
     const timer = useRef<number | null>(null);
 
     const clearTimer = () => {
@@ -336,9 +362,35 @@ export function useListen() {
         }
     };
 
+    /** everything said so far: the finals plus whatever the last partial added, without repeating it */
+    const fullText = () => {
+        const base = heard.current.trim();
+        const tail = interimRef.current.trim();
+        if (!tail) return base;
+        if (!base) return tail;
+        return tail.startsWith(base) ? tail : `${base} ${tail}`.trim();
+    };
+
     const stop = useCallback(() => {
+        stopped.current = true;
         clearTimer();
-        const text = heard.current.trim();
+        const text = fullText();
+        const bridge = speechBridge();
+        if (bridge && bridgeEvents.current) {
+            const detach = bridgeEvents.current;
+            try {
+                bridge.stop();
+            } catch {
+                /* the native side is already gone */
+            }
+            /* the native side answers with «stopped»; if it never does, the session still ends */
+            window.setTimeout(() => {
+                if (!bridgeEvents.current) return;
+                detach();
+                setState(text ? { status: 'heard', transcript: text } : { status: 'empty' });
+            }, 1500);
+            return;
+        }
         try {
             recognition.current?.stop();
         } catch {
@@ -359,12 +411,82 @@ export function useListen() {
     );
 
     const start = useCallback(() => {
+        stopped.current = false;
+        heard.current = '';
+        interimRef.current = '';
+        const bridge = speechBridge();
+        if (bridge) {
+            const availability = bridge.available?.() ?? 'network';
+            if (availability === 'none') {
+                setState({ status: 'failed', message: 'التعرف على الكلام مش متاح على الجهاز ده، فالتسميع مش هيشتغل عليه.' });
+                return;
+            }
+            function onEvent(event: Event) {
+                const detail = ((event as CustomEvent).detail ?? {}) as BridgeDetail;
+                const type = detail.type;
+                if (type === 'partial') {
+                    /* a partial may rewrite words already said, so it replaces the last one and the
+                       page is matched again from its first word. It usually repeats the finals, and
+                       that repeated part is cut so the matcher never sees the same words twice. */
+                    const text = String(detail.text ?? '').trim();
+                    const base = heard.current.trim();
+                    interimRef.current = text;
+                    const tail = base && text.startsWith(base) ? text.slice(base.length).trim() : text;
+                    setState({ status: 'listening', interim: tail, heard: base });
+                    return;
+                }
+                if (type === 'final') {
+                    const text = String(detail.text ?? '').trim();
+                    interimRef.current = '';
+                    const before = heard.current.trim();
+                    heard.current = text && text.startsWith(before) ? text : `${before} ${text}`.trim();
+                    setState({ status: 'listening', interim: '', heard: heard.current.trim() });
+                    return;
+                }
+                if (type === 'error') {
+                    const code = String(detail.code ?? '');
+                    if (code === 'not-allowed' || code === 'denied' || code === 'audio-capture' || code === 'permission') {
+                        detach();
+                        clearTimer();
+                        setState({ status: 'denied' });
+                        return;
+                    }
+                    if (code === 'no-speech') return;
+                    detach();
+                    clearTimer();
+                    setState({ status: 'failed', message: 'التعرف على الكلام وقف على الجهاز. جرّب تاني.' });
+                    return;
+                }
+                if (type === 'stopped') {
+                    detach();
+                    clearTimer();
+                    const text = fullText();
+                    interimRef.current = '';
+                    setState(text ? { status: 'heard', transcript: text } : { status: 'empty' });
+                }
+            }
+            function detach() {
+                window.removeEventListener('nasayem-speech', onEvent);
+                bridgeEvents.current = null;
+            }
+            bridgeEvents.current = detach;
+            window.addEventListener('nasayem-speech', onEvent);
+            try {
+                bridge.start('ar-EG');
+                setState({ status: 'listening', interim: '', heard: '' });
+                clearTimer();
+                timer.current = window.setTimeout(() => stop(), PAGE_SESSION_MS);
+            } catch {
+                detach();
+                setState({ status: 'failed', message: 'مقدرتش أبدأ التسميع على الجهاز ده. جرّب تاني.' });
+            }
+            return;
+        }
         const Ctor = recognitionCtor();
         if (!Ctor) {
             setState({ status: 'failed', message: 'المتصفح ده مش بيدعم تحويل الكلام لنص، فالتصحيح مش متاح عليه.' });
             return;
         }
-        heard.current = '';
         const next = new Ctor();
         next.lang = 'ar-EG';
         next.continuous = true;
@@ -397,7 +519,7 @@ export function useListen() {
                 return;
             }
             if (code === 'no-speech') {
-                close('');
+                /* silence is not the end: the page session keeps listening */
                 return;
             }
             if (code === 'aborted') {
@@ -408,17 +530,105 @@ export function useListen() {
             clearTimer();
             setState({ status: 'failed', message: 'التعرف على الكلام وقف. جرّب تاني.' });
         };
-        next.onend = () => close(heard.current);
+        next.onend = () => {
+            if (stopped.current) {
+                close(heard.current);
+                return;
+            }
+            /* the service stops on its own after a pause; the session picks it up again so a whole
+               page can be recited without the screen falling out of تسميع */
+            try {
+                next.start();
+            } catch {
+                close(heard.current);
+            }
+        };
         recognition.current = next;
         try {
             next.start();
             setState({ status: 'listening', interim: '', heard: '' });
             clearTimer();
-            timer.current = window.setTimeout(() => stop(), LISTEN_LIMIT_MS);
+            timer.current = window.setTimeout(() => stop(), PAGE_SESSION_MS);
         } catch {
             setState({ status: 'failed', message: 'مقدرتش أبدأ التعرف على الكلام. جرّب تاني.' });
         }
     }, [stop]);
 
     return { state, start, stop };
+}
+
+/** The microphone's own loudness, for the bar under the page: real levels from the audio the
+ *  phone is hearing, not an animation standing in for them. */
+export function useMicLevel(active: boolean, bands = 9) {
+    const [bars, setBars] = useState<number[]>(() => new Array(bands).fill(0));
+    const [level, setLevel] = useState(0);
+
+    useEffect(() => {
+        if (!active) {
+            setBars(new Array(bands).fill(0));
+            setLevel(0);
+            return;
+        }
+        let stream: MediaStream | null = null;
+        let context: AudioContext | null = null;
+        let frame = 0;
+        let closed = false;
+        const flat = () => new Array(bands).fill(0);
+
+        const run = async () => {
+            try {
+                if (!navigator.mediaDevices?.getUserMedia) return;
+                stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                if (closed) {
+                    stream.getTracks().forEach((track) => track.stop());
+                    return;
+                }
+                const Ctor = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+                if (!Ctor) return;
+                context = new Ctor();
+                const source = context.createMediaStreamSource(stream);
+                const analyser = context.createAnalyser();
+                analyser.fftSize = 512;
+                analyser.smoothingTimeConstant = 0.72;
+                source.connect(analyser);
+                const wave = new Uint8Array(analyser.fftSize);
+                const spectrum = new Uint8Array(analyser.frequencyBinCount);
+                let smooth = 0;
+                const tick = () => {
+                    if (closed) return;
+                    analyser.getByteTimeDomainData(wave);
+                    let peak = 0;
+                    for (let index = 0; index < wave.length; index += 1) {
+                        const value = Math.abs(wave[index] - 128) / 128;
+                        if (value > peak) peak = value;
+                    }
+                    smooth = smooth * 0.7 + peak * 0.3;
+                    setLevel(smooth);
+                    analyser.getByteFrequencyData(spectrum);
+                    const next: number[] = [];
+                    const step = Math.floor(spectrum.length / bands) || 1;
+                    for (let band = 0; band < bands; band += 1) {
+                        let sum = 0;
+                        for (let index = 0; index < step; index += 1) sum += spectrum[band * step + index] ?? 0;
+                        next.push(Math.min(1, sum / step / 180));
+                    }
+                    setBars(next);
+                    frame = window.requestAnimationFrame(tick);
+                };
+                tick();
+            } catch {
+                /* no meter: the bar still works, it just does not move */
+            }
+        };
+        void run();
+
+        return () => {
+            closed = true;
+            window.cancelAnimationFrame(frame);
+            stream?.getTracks().forEach((track) => track.stop());
+            void context?.close().catch(() => undefined);
+        };
+    }, [active, bands]);
+
+    return { level, bars };
 }

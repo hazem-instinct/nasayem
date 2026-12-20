@@ -1,0 +1,31 @@
+QCF page fonts — source record
+=============================
+
+What it is
+  The Madinah mushaf's own page fonts (QPC V2, "QCF"): 604 fonts, one for each page of the
+  print, where every glyph is a whole word drawn by the calligrapher. The leaf is drawn with
+  this page's font and this page's glyph codes, so the page matches the printed page letter for
+  letter. The Unicode text stays the app's text: search, tafsir, hifz, the audio and the verse
+  links all read it.
+
+Where it came from
+  Fonts:      https://static.qurancdn.com/fonts/quran/hafs/v2/woff2/p<page>.woff2
+              (Quran.com's font CDN, served with Access-Control-Allow-Origin: *)
+  Glyph codes: https://api.qurancdn.com/api/qdc/verses/by_page/<page>?words=true&word_fields=code_v2,line_number,char_type_name
+  Package:    Quranic Universal Library — "QPC V2 Font" (glyph font, one file per mushaf page)
+              https://qul.tarteel.ai/resources/font/qpc-v2-font
+  Publisher:  King Fahd Complex for the Printing of the Holy Quran, based on the calligraphy of
+              Uthman Taha.
+  Taken on:   20 December 2026. Whole set: 604 woff2 files, about 98 MB in total, ~140 KB a page.
+
+How it is used here
+  Nothing is bundled and nothing is modified. Each page fetches its own font the first time it is
+  opened, the browser keeps it, the service worker caches it, and the two neighbouring pages are
+  fetched in the background. The app is free and carries no advertising.
+
+Licence
+  The QUL record for this package names the King Fahd Complex as the source and leaves its
+  licence field empty; no licence text is published with the package. The only terms published by
+  the Complex for its fonts are the EULA embedded in each of their font files (see
+  KFGQPC-NASKH-LICENSE.txt in this repository): free of cost to use, copy and distribute; not to
+  be sold, modified, translated, reverse engineered or reproduced.
