@@ -22,6 +22,7 @@ export default function Duas() {
                 items={[
                     { to: '/adhkar', label: t('الصباح والمساء'), end: true },
                     { to: '/adhkar/situations', label: t('المواقف') },
+                    { to: '/adhkar/ruqyah', label: t('الرقية') },
                     { to: '/adhkar/duas', label: t('الأدعية') },
                 ]}
             />

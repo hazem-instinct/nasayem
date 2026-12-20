@@ -98,6 +98,19 @@ function TileIcon({ name }: { name: string }) {
                 <path d="M19 5.5h-5.5A1.5 1.5 0 0 0 12 7v12a2 2 0 0 1 2-2h5z" {...common} />
             </>
         ),
+        ruqyah: (
+            <>
+                <path d="M12 3.5 5.5 6v6.2c0 3.6 2.7 6.7 6.5 8.3 3.8-1.6 6.5-4.7 6.5-8.3V6z" {...common} />
+                <path d="M9.3 12.2l1.9 1.9 3.5-3.7" {...common} />
+            </>
+        ),
+        situations: (
+            <>
+                <path d="M6 4.5h12v15H6z" {...common} />
+                <path d="M9 8.4h6M9 11.8h6M9 15.2h3.5" {...common} />
+                <path d="M4 7.5v11" {...common} />
+            </>
+        ),
     };
     return (
         <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false">
@@ -119,6 +132,8 @@ const TILES: Tile[] = [
     { to: '/qibla', name: 'القبلة', hint: 'اتجاه الكعبة', icon: 'qibla' },
     { to: '/adhkar', name: 'الأذكار', hint: 'صباح ومساء', icon: 'adhkar' },
     { to: '/adhkar/duas', name: 'الأدعية', hint: 'أدعية مأثورة', icon: 'duas' },
+    { to: '/adhkar/situations', name: 'أذكار المواقف', hint: 'قايم وقاعد وبلبس', icon: 'situations' },
+    { to: '/adhkar/ruqyah', name: 'الرقية الشرعية', hint: 'آيات وأدعية صحيحة', icon: 'ruqyah' },
     { to: '/quran/listen', name: 'الاستماع', hint: 'تلاوة صوتية', icon: 'listen' },
     { to: '/quran/hifz', name: 'التحفيظ', hint: 'سماع وتصحيح', icon: 'hifz' },
     { to: '/quran/quiz', name: 'الاختبار', hint: 'أسئلة ومراجعة', icon: 'quiz' },

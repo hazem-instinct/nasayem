@@ -4529,3 +4529,23 @@ html[data-theme='dark'] {
     border-color: rgba(212, 175, 90, 0.45);
     background: linear-gradient(180deg, rgba(212, 175, 90, 0.14), rgba(212, 175, 90, 0.03));
 }
+
+/* سطر توضيح الموقف: نص هادي مش شبه عدّاد الأبواب */
+.deen-situation-hint {
+    font-size: 0.82em;
+    opacity: 0.68;
+    font-weight: 400;
+}
+
+/* أربع تابات في تبويب الأذكار: سطر واحد بيتزحلق بدل ما ينزل سطر تحته */
+.deen-subtabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.deen-subtabs::-webkit-scrollbar {
+    display: none;
+}
+.deen-subtabs a {
+    flex: 0 0 auto;
+}

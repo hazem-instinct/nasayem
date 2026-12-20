@@ -135,7 +135,7 @@ export default function Situations() {
                         <button type="button" className="deen-chapter-head" aria-expanded={isOpen} onClick={() => setOpenSituation(isOpen ? null : situation.id)}>
                             <span>
                                 {situation.title}
-                                <span className="deen-chapter-count"> · {situation.hint}</span>
+                                <span className="deen-situation-hint"> · {situation.hint}</span>
                             </span>
                             <span className="deen-chapter-count">{ar(situation.chapters.length)}</span>
                         </button>

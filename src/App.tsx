@@ -24,6 +24,7 @@ const Listen = lazy(() => import('./screens/Listen'));
 const Adhkar = lazy(() => import('./screens/Adhkar'));
 const Duas = lazy(() => import('./screens/Duas'));
 const Situations = lazy(() => import('./screens/Situations'));
+const Ruqyah = lazy(() => import('./screens/Ruqyah'));
 const Ask = lazy(() => import('./screens/Ask'));
 const HadithList = lazy(() => import('./screens/Hadith').then((mod) => ({ default: mod.HadithList })));
 const HadithRead = lazy(() => import('./screens/Hadith').then((mod) => ({ default: mod.HadithRead })));
@@ -252,6 +253,7 @@ function Shell() {
                             <Route path="/hadith/:id" element={<HadithRead />} />
                             <Route path="/adhkar" element={<Adhkar />} />
                             <Route path="/adhkar/situations" element={<Situations />} />
+                            <Route path="/adhkar/ruqyah" element={<Ruqyah />} />
                             <Route path="/adhkar/duas" element={<Duas />} />
                             <Route path="/prophets" element={<ProphetsList />} />
                             <Route path="/prophets/series" element={<ProphetsSeries />} />
