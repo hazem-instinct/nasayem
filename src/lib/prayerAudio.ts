@@ -22,30 +22,39 @@ export const ADHANS: Muezzin[] = [
     {
         id: 'basit',
         name: 'عبد الباسط عبد الصمد',
-        note: 'أذان القاهرة · بيحتاج نت',
-        url: 'https://archive.org/download/Athan_Mawsoa_mp3/025.mp3',
+        note: 'أذان القاهرة · محفوظ في التطبيق',
+        url: './assets/adhan/adhan-basit.mp3',
     },
     {
         id: 'rifat',
         name: 'محمد رفعت',
-        note: 'أذان القاهرة · بيحتاج نت',
-        url: 'https://archive.org/download/Athan_Mawsoa_mp3/026.mp3',
+        note: 'أذان القاهرة · محفوظ في التطبيق',
+        url: './assets/adhan/adhan-rifat.mp3',
     },
     {
         id: 'husary',
         name: 'محمود خليل الحصري',
-        note: 'أذان القاهرة · بيحتاج نت',
-        url: 'https://archive.org/download/Athan_Mawsoa_mp3/028.mp3',
+        note: 'أذان القاهرة · محفوظ في التطبيق',
+        url: './assets/adhan/adhan-husary.mp3',
     },
     {
         id: 'banna',
         name: 'محمد علي البنا',
-        note: 'أذان القاهرة · بيحتاج نت',
-        url: 'https://archive.org/download/Athan_Mawsoa_mp3/027.mp3',
+        note: 'أذان القاهرة · محفوظ في التطبيق',
+        url: './assets/adhan/adhan-banna.mp3',
     },
 ];
 
-export const DUA_SRC = 'https://archive.org/download/by_hassan_cha3raoui/sharawy_doaa_24.mp3';
+export const DUA_SRC = './assets/adhan/dua-sharawi.mp3';
+
+/** صوت التذكير قبل كل صلاة، محفوظ في التطبيق عشان يشتغل من غير نت. */
+export const REMINDERS: Record<string, string> = {
+    fajr: './assets/adhan/remind-fajr.mp3',
+    dhuhr: './assets/adhan/remind-dhuhr.mp3',
+    asr: './assets/adhan/remind-asr.mp3',
+    maghrib: './assets/adhan/remind-maghrib.mp3',
+    isha: './assets/adhan/remind-isha.mp3',
+};
 
 export function adhanById(id: string): Muezzin {
     return ADHANS.find((item) => item.id === id) ?? ADHANS[0];
@@ -191,6 +200,28 @@ export function useAudioPreview() {
     };
 }
 
+let reminderElement: HTMLAudioElement | null = null;
+
+/** Plays the recorded reminder; if that file is not there, the phone's voice says it. */
+function playReminder(prayer: PrayerKey, volume: number): boolean {
+    const source = REMINDERS[prayer];
+    if (!source) return speakReminder(prayer, volume);
+    if (!reminderElement) reminderElement = new Audio();
+    const element = reminderElement;
+    element.src = source;
+    element.volume = volume;
+    element.currentTime = 0;
+    let fellBack = false;
+    const fallback = () => {
+        if (fellBack) return;
+        fellBack = true;
+        speakReminder(prayer, volume);
+    };
+    element.addEventListener('error', fallback, { once: true });
+    void element.play().catch(fallback);
+    return true;
+}
+
 /** Speaks the reminder in Arabic, naming the prayer. */
 function speakReminder(prayer: PrayerKey, volume: number) {
     if (typeof speechSynthesis === 'undefined') return false;
@@ -269,7 +300,7 @@ export function usePrayerAudioEngine() {
                 const adhanKey = `${prayer}:adhan:${at.toDateString()}`;
                 if (config.remind[prayer] && !fired.has(remindKey) && nowMs >= remindAt && nowMs < remindAt + 60 * 1000) {
                     markFired(remindKey);
-                    const spoke = speakReminder(prayer, config.volume);
+                    const spoke = playReminder(prayer, config.volume);
                     if (!spoke || document.hidden) notify(`اقتربت صلاة ${PRAYER_NAMES[prayer]}`, 'باقي ربع ساعة على الأذان.');
                 }
                 if (config.adhan[prayer] && !fired.has(adhanKey) && nowMs >= at.getTime() && nowMs < at.getTime() + 60 * 1000) {

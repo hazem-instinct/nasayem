@@ -2926,6 +2926,13 @@ body.deen-reading .deen-update {
 }
 
 /* prayer audio settings */
+.deen-audio-src {
+    margin: 8px 0 4px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--ds-ink-2);
+}
+
 .deen-audio-head {
     display: flex;
     align-items: center;

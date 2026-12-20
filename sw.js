@@ -1,4 +1,4 @@
-const VERSION = 'v219';
+const VERSION = 'v220';
 const CACHE = `nasayem-${VERSION}`;
 // Kept across updates: what he has already listened to and read stays on the device.
 const KEEP = ['deen-audio-'];
@@ -8,7 +8,14 @@ const KEEP = ['deen-audio-'];
 // 'main.js' entry never matches that request, and the fallback then handed HTML to a module.
 const SHELL = ['./', './index.html', `./main.js?v=${VERSION}`, `./main.css?v=${VERSION}`, './main.js', './main.css', './mushaf.woff2', './manifest.webmanifest', './icon-192.png', './icon-512.png',
     // these two make the adhan and the mushaf work offline from the very first launch
-    './assets/adhan/adhan-azeez.mp3', './tajweed.json'];
+    './assets/adhan/adhan-azeez.mp3', './tajweed.json',
+    // كل الأصوات: أربع شيوخ، دعاء الشعراوي بعد الأذان، وصوت التذكير قبل كل صلاة
+    './assets/adhan/adhan-basit.mp3', './assets/adhan/adhan-rifat.mp3',
+    './assets/adhan/adhan-husary.mp3', './assets/adhan/adhan-banna.mp3',
+    './assets/adhan/dua-sharawi.mp3',
+    './assets/adhan/remind-fajr.mp3', './assets/adhan/remind-dhuhr.mp3',
+    './assets/adhan/remind-asr.mp3', './assets/adhan/remind-maghrib.mp3',
+    './assets/adhan/remind-isha.mp3'];
 // The app itself: always ask the network first so a new build lands without a manual reopen.
 const FRESH = ['main.js', 'main.css'];
 

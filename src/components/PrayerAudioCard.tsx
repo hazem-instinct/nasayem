@@ -2,7 +2,7 @@ import React from 'react';
 import { Card, CardTitle, Note } from '../components/ui';
 import { ar } from '../lib/format';
 import { FIVE, PRAYER_NAMES } from '../lib/prayer';
-import { t } from '../lib/i18n';
+import { t, t2 } from '../lib/i18n';
 import { ADHANS, OFFLINE_ADHAN, adhanById, askNotificationPermission, readPrayerAudio, useAudioPreview, writePrayerAudio } from '../lib/prayerAudio';
 
 /** صوت الصلاة: the muezzin, the volume and the per-prayer switches.
@@ -33,6 +33,12 @@ export default function PrayerAudioCard() {
                     </button>
                 ))}
             </div>
+            <p className="deen-audio-src">
+                {t2(
+                    'الأصوات محفوظة جوه التطبيق وبتشتغل من غير نت: أربعة شيوخ من أرشيف الإنترنت (archive.org)، ودعاء الشيخ الشعراوي بعد الأذان.',
+                    'The voices ship with the app and play with no connection: four muezzins from archive.org, and the dua of Sheikh al-Sharawi after the adhan.',
+                )}
+            </p>
             <div className="deen-audio-head">
                 <span>{t('الصوت')}</span>
                 <input
