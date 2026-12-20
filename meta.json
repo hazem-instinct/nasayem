@@ -1668,8 +1668,29 @@
       "imports": []
     },
     "src/style.css": {
-      "bytes": 112057,
-      "imports": []
+      "bytes": 114546,
+      "imports": [
+        {
+          "path": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.4l2.3 5.2 5.3-2.2-2.2 5.3 5.2 2.3-5.2 2.3 2.2 5.3-5.3-2.2L12 21.6l-2.3-5.2-5.3 2.2 2.2-5.3L1.4 11l5.2-2.3-2.2-5.3 5.3 2.2z' fill='none' stroke='%23b5944a' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E",
+          "kind": "url-token",
+          "external": true
+        },
+        {
+          "path": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.4l2.3 5.2 5.3-2.2-2.2 5.3 5.2 2.3-5.2 2.3 2.2 5.3-5.3-2.2L12 21.6l-2.3-5.2-5.3 2.2 2.2-5.3L1.4 11l5.2-2.3-2.2-5.3 5.3 2.2z' fill='none' stroke='%23b5944a' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E",
+          "kind": "url-token",
+          "external": true
+        },
+        {
+          "path": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.4l2.3 5.2 5.3-2.2-2.2 5.3 5.2 2.3-5.2 2.3 2.2 5.3-5.3-2.2L12 21.6l-2.3-5.2-5.3 2.2 2.2-5.3L1.4 11l5.2-2.3-2.2-5.3 5.3 2.2z' fill='none' stroke='%23b5944a' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E",
+          "kind": "url-token",
+          "external": true
+        },
+        {
+          "path": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.4l2.3 5.2 5.3-2.2-2.2 5.3 5.2 2.3-5.2 2.3 2.2 5.3-5.3-2.2L12 21.6l-2.3-5.2-5.3 2.2 2.2-5.3L1.4 11l5.2-2.3-2.2-5.3 5.3 2.2z' fill='none' stroke='%23b5944a' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E",
+          "kind": "url-token",
+          "external": true
+        }
+      ]
     },
     "src/lib/offline-kit.js": {
       "bytes": 14960,
@@ -1784,10 +1805,10 @@
       },
       "bytes": 7859
     },
-    "chunk-QV7VLJ7T.js": {
+    "chunk-5Y75VXZM.js": {
       "imports": [
         {
-          "path": "chunk-PSMAG43G.js",
+          "path": "chunk-UFFNPLU6.js",
           "kind": "import-statement"
         },
         {
@@ -2150,7 +2171,7 @@
     "main.js": {
       "imports": [
         {
-          "path": "chunk-PSMAG43G.js",
+          "path": "chunk-UFFNPLU6.js",
           "kind": "import-statement"
         },
         {
@@ -2298,7 +2319,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-QV7VLJ7T.js",
+          "path": "chunk-5Y75VXZM.js",
           "kind": "dynamic-import"
         },
         {
@@ -2350,7 +2371,7 @@
       },
       "bytes": 39979
     },
-    "chunk-PSMAG43G.js": {
+    "chunk-UFFNPLU6.js": {
       "imports": [
         {
           "path": "chunk-E7ON7U3H.js",
@@ -3088,13 +3109,34 @@
       "bytes": 166991
     },
     "main.css": {
-      "imports": [],
+      "imports": [
+        {
+          "path": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.4l2.3 5.2 5.3-2.2-2.2 5.3 5.2 2.3-5.2 2.3 2.2 5.3-5.3-2.2L12 21.6l-2.3-5.2-5.3 2.2 2.2-5.3L1.4 11l5.2-2.3-2.2-5.3 5.3 2.2z' fill='none' stroke='%23b5944a' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E",
+          "kind": "url-token",
+          "external": true
+        },
+        {
+          "path": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.4l2.3 5.2 5.3-2.2-2.2 5.3 5.2 2.3-5.2 2.3 2.2 5.3-5.3-2.2L12 21.6l-2.3-5.2-5.3 2.2 2.2-5.3L1.4 11l5.2-2.3-2.2-5.3 5.3 2.2z' fill='none' stroke='%23b5944a' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E",
+          "kind": "url-token",
+          "external": true
+        },
+        {
+          "path": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.4l2.3 5.2 5.3-2.2-2.2 5.3 5.2 2.3-5.2 2.3 2.2 5.3-5.3-2.2L12 21.6l-2.3-5.2-5.3 2.2 2.2-5.3L1.4 11l5.2-2.3-2.2-5.3 5.3 2.2z' fill='none' stroke='%23b5944a' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E",
+          "kind": "url-token",
+          "external": true
+        },
+        {
+          "path": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.4l2.3 5.2 5.3-2.2-2.2 5.3 5.2 2.3-5.2 2.3 2.2 5.3-5.3-2.2L12 21.6l-2.3-5.2-5.3 2.2 2.2-5.3L1.4 11l5.2-2.3-2.2-5.3 5.3 2.2z' fill='none' stroke='%23b5944a' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E",
+          "kind": "url-token",
+          "external": true
+        }
+      ],
       "inputs": {
         "src/style.css": {
-          "bytesInOutput": 83703
+          "bytesInOutput": 85721
         }
       },
-      "bytes": 83704
+      "bytes": 85722
     }
   }
 }
