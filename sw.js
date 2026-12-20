@@ -102,6 +102,10 @@ self.addEventListener('fetch', (event) => {
     }
     if (request.headers.has('range')) return;
 
+    /* الكتب والحديث والتفسير: التطبيق بيحفظ نسخته بنفسه (deen-hadith-v1 و deen-tafsir-ibnkathir-v1)،
+       فحفظها هنا كمان بيخلي الملفات على التليفون مرتين. بنسيبها تعدي للشبكة على طول. */
+    if (/\/assets\/(books|hadith|tafsir)\//.test(url.pathname)) return;
+
     const fresh = request.mode === 'navigate' || FRESH.some((name) => url.pathname.endsWith(name));
 
     if (fresh) {
