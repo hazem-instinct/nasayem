@@ -261,7 +261,7 @@
       "format": "esm"
     },
     "src/lib/prayerAudio.ts": {
-      "bytes": 12902,
+      "bytes": 13480,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -1626,10 +1626,10 @@
     }
   },
   "outputs": {
-    "chunk-HFALMSFA.js": {
+    "chunk-ECFH5R4O.js": {
       "imports": [
         {
-          "path": "chunk-TVQGAS24.js",
+          "path": "chunk-ER7KCPI4.js",
           "kind": "import-statement"
         },
         {
@@ -1986,7 +1986,7 @@
     "main.js": {
       "imports": [
         {
-          "path": "chunk-TVQGAS24.js",
+          "path": "chunk-ER7KCPI4.js",
           "kind": "import-statement"
         },
         {
@@ -1998,7 +1998,7 @@
           "kind": "import-statement"
         },
         {
-          "path": "chunk-3DHPFGQL.js",
+          "path": "chunk-PQQKV2VC.js",
           "kind": "import-statement"
         },
         {
@@ -2122,11 +2122,11 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-HFALMSFA.js",
+          "path": "chunk-ECFH5R4O.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-5OLB2XLU.js",
+          "path": "chunk-LAYSNGAR.js",
           "kind": "dynamic-import"
         },
         {
@@ -2174,7 +2174,7 @@
       },
       "bytes": 38372
     },
-    "chunk-TVQGAS24.js": {
+    "chunk-ER7KCPI4.js": {
       "imports": [
         {
           "path": "chunk-E7ON7U3H.js",
@@ -2255,10 +2255,10 @@
       },
       "bytes": 38389
     },
-    "chunk-5OLB2XLU.js": {
+    "chunk-LAYSNGAR.js": {
       "imports": [
         {
-          "path": "chunk-3DHPFGQL.js",
+          "path": "chunk-PQQKV2VC.js",
           "kind": "import-statement"
         },
         {
@@ -2283,6 +2283,7 @@
         "adhanById",
         "adhanIsFallback",
         "askNotificationPermission",
+        "nativeAlarmOwns",
         "readPrayerAudio",
         "stopPreview",
         "togglePreview",
@@ -2292,9 +2293,9 @@
       ],
       "entryPoint": "src/lib/prayerAudio.ts",
       "inputs": {},
-      "bytes": 433
+      "bytes": 456
     },
-    "chunk-3DHPFGQL.js": {
+    "chunk-PQQKV2VC.js": {
       "imports": [
         {
           "path": "chunk-FTIZCFZ3.js",
@@ -2323,14 +2324,15 @@
         "k",
         "l",
         "m",
-        "n"
+        "n",
+        "o"
       ],
       "inputs": {
         "src/lib/prayerAudio.ts": {
-          "bytesInOutput": 6165
+          "bytesInOutput": 6257
         }
       },
-      "bytes": 6420
+      "bytes": 6520
     },
     "chunk-ODF34PPN.js": {
       "imports": [

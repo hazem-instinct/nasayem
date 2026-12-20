@@ -237,6 +237,17 @@ function speakReminder(prayer: PrayerKey, volume: number) {
     }
 }
 
+/** The native Android app says, through its bridge, that it owns the prayer alarm itself.
+ *  Then this page must not play the same adhan a second time: it stays as the fallback for
+ *  the browser, where nothing else rings. */
+export function nativeAlarmOwns(): boolean {
+    try {
+        return (window as unknown as { NasayemNativePrayerAlarm?: boolean }).NasayemNativePrayerAlarm === true;
+    } catch {
+        return false;
+    }
+}
+
 /**
  * Watches the clock while the app is open (or in the background) and plays the three
  * pieces at their times. A closed app cannot do this; a notification is the fallback.
@@ -284,6 +295,8 @@ export function usePrayerAudioEngine() {
         };
 
         const check = () => {
+            /* the native alarm already rang for him: silence the page so it never doubles */
+            if (nativeAlarmOwns()) return;
             const now = new Date();
             const config = readPrayerAudio();
             const zone = settingsZone(settings);
