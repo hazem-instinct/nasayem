@@ -1,0 +1,23 @@
+import puppeteer from '/downloads/deen-islami/node_modules/puppeteer-core/lib/esm/puppeteer/puppeteer-core.js';
+import { spawn } from 'node:child_process';
+const s=spawn('python3',['-m','http.server','8983','--bind','127.0.0.1'],{cwd:'/downloads/deen-islami',stdio:'ignore'});
+await new Promise(r=>setTimeout(r,900));
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args:['--no-sandbox']});
+const p=await b.newPage(); await p.setViewport({width:390,height:844,deviceScaleFactor:2});
+const t0=Date.now();
+await p.goto('http://127.0.0.1:8983/index.html',{waitUntil:'networkidle2'});
+await p.evaluate(()=>{try{localStorage.setItem('deen.onboarded.v1','true')}catch(e){}});
+await p.evaluate(()=>{window.sessionStorage.setItem('deen-open-page','2'); location.hash='#/quran/mushaf/read';});
+await p.reload({waitUntil:'networkidle2'});
+await p.waitForFunction(()=>document.querySelectorAll('.qcf-word').length>0,{timeout:25000});
+const t1=Date.now();
+// long-press a word -> the ayah menu
+const w=await p.$('.qcf-word');
+const bb=await w.boundingBox();
+await p.mouse.move(bb.x+bb.width/2, bb.y+bb.height/2);
+await p.mouse.down(); await new Promise(r=>setTimeout(r,700)); await p.mouse.up();
+await new Promise(r=>setTimeout(r,600));
+const menu=await p.evaluate(()=>({menu:document.querySelectorAll('.deen-ayah-menu-row').length, listen:[...document.querySelectorAll('button')].some(b=>b.textContent.includes('اسمع'))}));
+await p.screenshot({path:'/downloads/shots/regress-menu.png'});
+console.log('load_ms', t1-t0, JSON.stringify(menu));
+await b.close(); s.kill();

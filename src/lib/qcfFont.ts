@@ -9,8 +9,32 @@
  * QCF-SOURCE.txt.
  */
 const CDN = 'https://static.qurancdn.com/fonts/quran/hafs/v2/woff2';
+import QURAN_CODES_RAW from '../data/quranCodes.json';
+const QURAN_CODES = QURAN_CODES_RAW as unknown as string[][][];
 
 const started = new Map<number, Promise<boolean>>();
+
+/** True when the loaded face actually draws the glyph codes this page is made of. */
+function coversPage(family: string, page: number): boolean {
+    try {
+        const canvas = document.createElement('canvas');
+        const context = canvas.getContext('2d');
+        if (!context) return true;
+        const codes = QURAN_CODES[page - 1]?.flat?.().map((word) => word[0]).filter(Boolean) ?? [];
+        const probe = codes.find((code) => typeof code === 'string' && code.length > 0);
+        if (!probe) return true;
+        const measure = (text: string, font: string) => {
+            context.font = font;
+            return context.measureText(text).width;
+        };
+        const drawn = measure(probe, `40px "${family}"`);
+        const notdef = measure('\uFFFF', `40px "${family}"`);
+        const reference = measure(probe, '40px serif');
+        return Math.abs(drawn - notdef) > 0.5 || Math.abs(drawn - reference) > 0.5;
+    } catch {
+        return true;
+    }
+}
 
 export const qcfFamily = (page: number) => `QCF-P${page}`;
 
@@ -26,6 +50,14 @@ export function ensureQcfFont(page: number): Promise<boolean> {
             const face = new FontFace(family, `url(${CDN}/p${page}.woff2)`, { display: 'block' });
             await face.load();
             document.fonts.add(face);
+            /* a face can load and still draw nothing for this page's own codes (a wrong or empty
+               file, or a cache that kept an error page). The page text is glyph codes, so that
+               would show as boxes: measure one of the page's codes against a code the font cannot
+               have, and only trust the face when the two widths differ. */
+            if (!coversPage(family, page)) {
+                started.delete(page);
+                return false;
+            }
             return true;
         } catch {
             started.delete(page);

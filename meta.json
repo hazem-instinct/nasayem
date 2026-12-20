@@ -757,8 +757,14 @@
       "imports": []
     },
     "src/lib/qcfFont.ts": {
-      "bytes": 1902,
-      "imports": [],
+      "bytes": 3495,
+      "imports": [
+        {
+          "path": "src/data/quranCodes.json",
+          "kind": "import-statement",
+          "original": "../data/quranCodes.json"
+        }
+      ],
       "format": "esm"
     },
     "src/lib/recite.ts": {
@@ -778,7 +784,7 @@
       "format": "esm"
     },
     "src/screens/Mushaf.tsx": {
-      "bytes": 93260,
+      "bytes": 93565,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -2125,10 +2131,10 @@
       },
       "bytes": 9185
     },
-    "chunk-JLDFZGA3.js": {
+    "chunk-NMTETJLX.js": {
       "imports": [
         {
-          "path": "chunk-TZTCMTPD.js",
+          "path": "chunk-K2BDYI7Q.js",
           "kind": "import-statement"
         },
         {
@@ -2550,7 +2556,7 @@
     "main.js": {
       "imports": [
         {
-          "path": "chunk-TZTCMTPD.js",
+          "path": "chunk-K2BDYI7Q.js",
           "kind": "import-statement"
         },
         {
@@ -2622,7 +2628,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-ZHF2DJ2R.js",
+          "path": "chunk-TOOXVABX.js",
           "kind": "dynamic-import"
         },
         {
@@ -2634,11 +2640,11 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-ZHF2DJ2R.js",
+          "path": "chunk-TOOXVABX.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-ZHF2DJ2R.js",
+          "path": "chunk-TOOXVABX.js",
           "kind": "dynamic-import"
         },
         {
@@ -2714,7 +2720,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-JLDFZGA3.js",
+          "path": "chunk-NMTETJLX.js",
           "kind": "dynamic-import"
         },
         {
@@ -2766,7 +2772,7 @@
       },
       "bytes": 44067
     },
-    "chunk-TZTCMTPD.js": {
+    "chunk-K2BDYI7Q.js": {
       "imports": [
         {
           "path": "chunk-E7ON7U3H.js",
@@ -3155,7 +3161,7 @@
       },
       "bytes": 4105
     },
-    "chunk-ZHF2DJ2R.js": {
+    "chunk-TOOXVABX.js": {
       "imports": [
         {
           "path": "chunk-KMWEJ3RC.js",
@@ -3210,7 +3216,7 @@
       "entryPoint": "src/screens/Mushaf.tsx",
       "inputs": {
         "src/screens/Mushaf.tsx": {
-          "bytesInOutput": 50174
+          "bytesInOutput": 50220
         },
         "src/data/quranPages.json": {
           "bytesInOutput": 4652
@@ -3225,10 +3231,10 @@
           "bytesInOutput": 1948993
         },
         "src/lib/qcfFont.ts": {
-          "bytesInOutput": 454
+          "bytesInOutput": 934
         }
       },
-      "bytes": 6111120
+      "bytes": 6111646
     },
     "chunk-KMWEJ3RC.js": {
       "imports": [],

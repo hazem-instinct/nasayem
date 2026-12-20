@@ -1,0 +1,15 @@
+import puppeteer from '/downloads/deen-islami/node_modules/puppeteer-core/lib/esm/puppeteer/puppeteer-core.js';
+import { spawn } from 'node:child_process';
+const s=spawn('python3',['-m','http.server','8977','--bind','127.0.0.1'],{cwd:'/downloads/deen-islami',stdio:'ignore'});
+await new Promise(r=>setTimeout(r,1000));
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args:['--no-sandbox']});
+const p=await b.newPage(); await p.setViewport({width:390,height:844,deviceScaleFactor:2});
+await p.goto('http://127.0.0.1:8977/index.html',{waitUntil:'networkidle2'});
+await p.evaluate(()=>{try{localStorage.setItem('deen.onboarded.v1','true')}catch(e){}});
+await p.evaluate(()=>{location.hash='#/khatma';});
+await p.reload({waitUntil:'networkidle2'});
+await new Promise(r=>setTimeout(r,2500));
+const info=await p.evaluate(()=>({words:document.querySelectorAll('.qcf-word').length, printed:document.querySelectorAll('.deen-leaf.is-printed').length, head:document.querySelectorAll('.deen-surah-head').length, hash:location.hash, body:document.body.innerText.slice(0,120)}));
+console.log(JSON.stringify(info));
+await p.screenshot({path:'/downloads/shots/khatma.png'});
+await b.close(); s.kill();

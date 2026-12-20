@@ -10,7 +10,7 @@
     "release-check": "node scripts/release-check.mjs",
     "check:geomag": "node scripts/check-geomag.mjs",
     "check:quiz": "node scripts/check-quiz.mjs",
-        "check:prophets": "node scripts/check-prophets.mjs"
+    "check:prophets": "node scripts/check-prophets.mjs"
   },
   "dependencies": {
     "react": "18.3.1",

@@ -131,9 +131,14 @@ function leafInk(html: string) {
     }
     const at = plain.indexOf('\u0627\u0644\u0644\u0647') >= 0 ? plain.indexOf('\u0627\u0644\u0644\u0647') : plain.indexOf('\u0644\u0644\u0647');
     if (at < 0) return text;
-    const len = plain.startsWith('\u0627\u0644\u0644\u0647', at) ? 4 : 3;
-    const from = where[at];
-    const to = at + len < where.length ? where[at + len] : text.length;
+    /* the span goes round the whole word, never inside it: a tag in the middle of an Arabic word
+       cuts the joining and the letters come out disconnected */
+    let startPlain = at;
+    while (startPlain > 0 && plain[startPlain - 1] !== ' ') startPlain -= 1;
+    let endPlain = at;
+    while (endPlain < plain.length && plain[endPlain] !== ' ') endPlain += 1;
+    const from = where[startPlain] ?? 0;
+    const to = endPlain < where.length ? where[endPlain] : text.length;
     return text.slice(0, from) + '<span class="is-allah">' + text.slice(from, to) + '</span>' + text.slice(to);
 }
 
