@@ -1,7 +1,10 @@
 const VERSION = 'v230';
 const CACHE = `nasayem-${VERSION}`;
 // Kept across updates: what he has already listened to and read stays on the device.
-const KEEP = ['deen-audio-'];
+/* Every cache whose name starts with `deen-` holds content he downloaded (the hadith, the two
+   tafsirs, the recitations, the prophets' audio, the library packs). A new version of the site
+   must not touch them: only the old shell caches (nasayem-vNNN) are removed on activate. */
+const KEEP = ['deen-'];
 // tajweed.json is 1.7 MB and only the mushaf needs it: it is cached when he opens the reader,
 // not while the app is starting.
 // index.html asks for main.js?v=<version>, so the versioned URLs are what has to be here: a plain
