@@ -8,6 +8,7 @@ import { settingsZone, useSettings } from '../lib/settings';
 import { useNow } from '../lib/useNow';
 import { todayKey, useKhatma, useTasbih, TOTAL_PAGES } from '../lib/store';
 import { LEVELS } from '../data/quiz';
+import { SITUATIONS } from '../data/situations';
 import { t, t2 } from '../lib/i18n';
 import PrayerAudioCard from '../components/PrayerAudioCard';
 import KitProgress from '../components/KitProgress';
@@ -39,6 +40,22 @@ export default function Home() {
         <>
             {/* أول فتح: حالة تنزيل المحتوى وسطر الواي فاي لازم يبانوا على الرئيسية */}
             <KitProgress />
+            {/* مدخل الأذكار: حازم طلبه ١:٠٠م — «أذكار لكل حاجة وكل الأدعية» */}
+            <Link to="/adhkar/situations" className="deen-listen-entry deen-adhkar-entry">
+                <span className="deen-listen-entry-text">
+                    <span className="deen-listen-entry-title">{t('أذكار المواقف')}</span>
+                    <span className="deen-listen-entry-sub">
+                        {t2(`قايم، قاعد، بلبس، قبل النوم، بعد ما أصحى… ${ar(SITUATIONS.length)} موقفًا من حصن المسلم`, `${SITUATIONS.length} situations from Hisn al-Muslim`)}
+                    </span>
+                </span>
+                <span className="deen-listen-entry-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" focusable="false">
+                        <path d="M12 3.6c-2.2-1.1-4.6-1.5-7.2-1.4v14.6c2.6-.1 5 .3 7.2 1.4 2.2-1.1 4.6-1.5 7.2-1.4V2.2c-2.6-.1-5 .3-7.2 1.4z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+                        <path d="M12 3.6v14.6" fill="none" stroke="currentColor" strokeWidth="1.6" />
+                    </svg>
+                </span>
+            </Link>
+
             <Card className="deen-next">
                 <p className="deen-next-label">{t('الصلاة القادمة')}</p>
                 <div className="deen-next-row">

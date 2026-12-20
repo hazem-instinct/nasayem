@@ -21,6 +21,7 @@ export default function Duas() {
             <RouteTabs
                 items={[
                     { to: '/adhkar', label: t('الصباح والمساء'), end: true },
+                    { to: '/adhkar/situations', label: t('المواقف') },
                     { to: '/adhkar/duas', label: t('الأدعية') },
                 ]}
             />

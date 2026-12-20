@@ -4518,3 +4518,14 @@ html[data-theme='dark'] {
     line-height: 1.7;
     color: var(--ds-ink-2);
 }
+
+/* مدخل أذكار المواقف على الرئيسية: حد ذهبي خفيف عشان يبان من أول نظرة */
+.deen-adhkar-entry {
+    border-color: rgba(176, 138, 62, 0.55);
+    background: linear-gradient(180deg, rgba(176, 138, 62, 0.10), rgba(176, 138, 62, 0.02));
+}
+.deen-shell.is-dark .deen-adhkar-entry,
+.deen-shell[data-theme='dark'] .deen-adhkar-entry {
+    border-color: rgba(212, 175, 90, 0.45);
+    background: linear-gradient(180deg, rgba(212, 175, 90, 0.14), rgba(212, 175, 90, 0.03));
+}
