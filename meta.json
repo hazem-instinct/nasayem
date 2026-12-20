@@ -784,7 +784,7 @@
       "format": "esm"
     },
     "src/lib/recite.ts": {
-      "bytes": 24414,
+      "bytes": 24419,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -2183,10 +2183,10 @@
       },
       "bytes": 9185
     },
-    "chunk-LF4N2ULQ.js": {
+    "chunk-SFJTCGVV.js": {
       "imports": [
         {
-          "path": "chunk-YNR6L5JZ.js",
+          "path": "chunk-3VH3GU4L.js",
           "kind": "import-statement"
         },
         {
@@ -2608,7 +2608,7 @@
     "main.js": {
       "imports": [
         {
-          "path": "chunk-YNR6L5JZ.js",
+          "path": "chunk-3VH3GU4L.js",
           "kind": "import-statement"
         },
         {
@@ -2680,11 +2680,11 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-KJXH3M6N.js",
+          "path": "chunk-HZMA2K5L.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-OFF6N2NP.js",
+          "path": "chunk-Z5JPRPV3.js",
           "kind": "dynamic-import"
         },
         {
@@ -2692,11 +2692,11 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-KJXH3M6N.js",
+          "path": "chunk-HZMA2K5L.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-KJXH3M6N.js",
+          "path": "chunk-HZMA2K5L.js",
           "kind": "dynamic-import"
         },
         {
@@ -2772,7 +2772,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-LF4N2ULQ.js",
+          "path": "chunk-SFJTCGVV.js",
           "kind": "dynamic-import"
         },
         {
@@ -2824,7 +2824,7 @@
       },
       "bytes": 44002
     },
-    "chunk-YNR6L5JZ.js": {
+    "chunk-3VH3GU4L.js": {
       "imports": [
         {
           "path": "chunk-E7ON7U3H.js",
@@ -3217,7 +3217,7 @@
       },
       "bytes": 4105
     },
-    "chunk-KJXH3M6N.js": {
+    "chunk-HZMA2K5L.js": {
       "imports": [
         {
           "path": "chunk-KMWEJ3RC.js",
@@ -3228,7 +3228,7 @@
           "kind": "import-statement"
         },
         {
-          "path": "chunk-4TXEEKVC.js",
+          "path": "chunk-NNEBD6MB.js",
           "kind": "import-statement"
         },
         {
@@ -3326,10 +3326,10 @@
       },
       "bytes": 2367
     },
-    "chunk-OFF6N2NP.js": {
+    "chunk-Z5JPRPV3.js": {
       "imports": [
         {
-          "path": "chunk-4TXEEKVC.js",
+          "path": "chunk-NNEBD6MB.js",
           "kind": "import-statement"
         },
         {
@@ -3376,7 +3376,7 @@
       },
       "bytes": 12793
     },
-    "chunk-4TXEEKVC.js": {
+    "chunk-NNEBD6MB.js": {
       "imports": [
         {
           "path": "chunk-E7ON7U3H.js",
@@ -3393,10 +3393,10 @@
       ],
       "inputs": {
         "src/lib/recite.ts": {
-          "bytesInOutput": 10195
+          "bytesInOutput": 10196
         }
       },
-      "bytes": 10293
+      "bytes": 10294
     },
     "chunk-USN6VK5K.js": {
       "imports": [],

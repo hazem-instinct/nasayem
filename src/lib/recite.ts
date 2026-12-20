@@ -418,7 +418,7 @@ export function useListen() {
         if (bridge) {
             const availability = bridge.available?.() ?? 'network';
             if (availability === 'none') {
-                setState({ status: 'failed', message: 'التعرف على الكلام مش متاح على الجهاز ده، فالتسميع مش هيشتغل عليه.' });
+                setState({ status: 'failed', message: 'التسميع محتاج تطبيق Google على التليفون. نزّله من بلاي ستور وارجع جرّب.' });
                 return;
             }
             function onEvent(event: Event) {
