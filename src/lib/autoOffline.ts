@@ -23,7 +23,7 @@ const BOOK_UNITS = 30;
 const MUYASSAR_UNITS = 20;
 const TOTAL_UNITS = 114 + MUYASSAR_UNITS + CORE_BOOKS.length * BOOK_UNITS;
 
-export type KitPhase = 'idle' | 'tafsir' | 'books' | 'waiting' | 'done';
+export type KitPhase = 'idle' | 'tafsir' | 'books' | 'waiting' | 'wifi' | 'done';
 export type KitState = {
     phase: KitPhase;
     done: number;
@@ -139,6 +139,53 @@ async function fetchBooks(step: () => void): Promise<boolean> {
     return true;
 }
 
+
+/* ---------- واي فاي ----------
+   الكتب الكبيرة (٧٦ ميجا) مش بتاخد بيانات حازم من غير ما يعرف. التفسير والميسر ينزلوا على أي نت،
+   والكتب تستنى واي فاي؛ ولو مش عايز يستنى بيدوس «نزّل على البيانات» وبتنزل. */
+const ALLOW_DATA_KEY = 'deen.autokit.allowData';
+
+function allowedOnData(): boolean {
+    try {
+        return localStorage.getItem(ALLOW_DATA_KEY) === 'true';
+    } catch {
+        return false;
+    }
+}
+
+/** يقبل الكتب على أي اتصال. الزر بيده ليه. */
+export function allowMobileData() {
+    try {
+        localStorage.setItem(ALLOW_DATA_KEY, 'true');
+    } catch {
+        /* the cache itself is the record */
+    }
+    running = false;
+    set({ phase: 'books', label: '' });
+    startAutoOffline();
+}
+
+type Connection = { type?: string; effectiveType?: string; addEventListener?: (type: string, cb: () => void) => void };
+
+function connection(): Connection | undefined {
+    return (navigator as unknown as { connection?: Connection }).connection;
+}
+
+/** true لما نكون على واي فاي. لو المتصفح مش بيقول النوع، بنعتبره مش واي فاي لحد ما يقول. */
+export function onWifi(): boolean {
+    const c = connection();
+    if (!c) return false;
+    return c.type === 'wifi' || c.type === 'ethernet';
+}
+
+export function watchConnection(resume: () => void) {
+    const c = connection();
+    if (!c || typeof c.addEventListener !== 'function') return;
+    c.addEventListener('change', () => {
+        if (onWifi() || !online()) resume();
+    });
+}
+
 /** Starts, or carries on with, the first download. Safe to call on every open. */
 export function startAutoOffline() {
     if (running) return;
@@ -165,6 +212,12 @@ export function startAutoOffline() {
         const tafsirOk = await fetchTafsir(step);
         if (!tafsirOk || !muyassarOk) {
             set({ phase: 'waiting', offline: !online() });
+            running = false;
+            return;
+        }
+        if (!onWifi() && !allowedOnData()) {
+            /* التفسير نزل خلاص؛ الكتب تستنى واي فاي أو زرار «نزّل على البيانات» */
+            set({ phase: 'wifi', label: '', done });
             running = false;
             return;
         }

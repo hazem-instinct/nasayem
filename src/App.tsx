@@ -37,7 +37,7 @@ const SettingsScreen = lazy(() => import('./screens/Settings'));
 import Onboarding from './screens/Onboarding';
 import { prefetchMuyassar } from './lib/prefetch';
 import { publishTodayTimes } from './lib/androidBridge';
-import { startAutoOffline } from './lib/autoOffline';
+import { startAutoOffline, watchConnection } from './lib/autoOffline';
 
 
 /** The five places he asked for: home, the Quran, the ask chat, everything else as squares, and settings. */
@@ -159,6 +159,8 @@ function Shell() {
         /* the first download runs by itself, and carries on where it stopped on the next open */
         startAutoOffline();
         window.addEventListener('online', startAutoOffline);
+        /* the big books wait for Wi-Fi: pick the download back up the moment it arrives */
+        watchConnection(startAutoOffline);
         prefetchMuyassar();
         return () => window.removeEventListener('online', startAutoOffline);
     }, []);

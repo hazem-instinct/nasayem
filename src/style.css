@@ -4445,6 +4445,18 @@ html[data-theme='dark'] {
     color: var(--ds-ink-2);
 }
 
+.deen-kit-now {
+    margin-top: 10px;
+    padding: 9px 16px;
+    border: 1px solid var(--deen-line);
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
 .deen-kit.is-waiting .deen-kit-title {
     color: var(--deen-accent);
 }

@@ -1,12 +1,28 @@
 import React from 'react';
 import { t, t2 } from '../lib/i18n';
-import { useKit } from '../lib/autoOffline';
+import { allowMobileData, useKit } from '../lib/autoOffline';
 
 /** One quiet card for the download the app does by itself: the percentage while it runs, a
  *  plain line when the connection dropped, and nothing at all once it is done. No button. */
 export default function KitProgress() {
     const kit = useKit();
     if (kit.phase === 'done' || kit.phase === 'idle') return null;
+    if (kit.phase === 'wifi') {
+        return (
+            <section className="deen-kit is-waiting" role="status">
+                <p className="deen-kit-title">{t('بينزّل باقي المحتوى لما تدخل على واي فاي')}</p>
+                <p className="deen-kit-sub">
+                    {t2(
+                        'التفسير والميسر نزلوا خلاص وشغالين من غير نت. فاضل كتب الحديث (حوالي ٧٦ ميجا) ومش بناخد من بياناتك من غير إذنك.',
+                        'The tafsir is here and reads offline. The hadith books (about 76 MB) wait for Wi-Fi so they do not use your data.',
+                    )}
+                </p>
+                <button type="button" className="deen-kit-now" onClick={() => allowMobileData()}>
+                    {t('نزّل على البيانات')}
+                </button>
+            </section>
+        );
+    }
     if (kit.phase === 'waiting') {
         return (
             <section className="deen-kit is-waiting" role="status">

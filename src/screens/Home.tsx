@@ -10,6 +10,7 @@ import { todayKey, useKhatma, useTasbih, TOTAL_PAGES } from '../lib/store';
 import { LEVELS } from '../data/quiz';
 import { t, t2 } from '../lib/i18n';
 import PrayerAudioCard from '../components/PrayerAudioCard';
+import KitProgress from '../components/KitProgress';
 
 export default function Home() {
     const now = useNow();
@@ -36,6 +37,8 @@ export default function Home() {
 
     return (
         <>
+            {/* أول فتح: حالة تنزيل المحتوى وسطر الواي فاي لازم يبانوا على الرئيسية */}
+            <KitProgress />
             <Card className="deen-next">
                 <p className="deen-next-label">{t('الصلاة القادمة')}</p>
                 <div className="deen-next-row">

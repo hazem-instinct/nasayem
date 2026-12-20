@@ -317,8 +317,60 @@
       ],
       "format": "esm"
     },
+    "src/lib/hadith.ts": {
+      "bytes": 31616,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/lib/tafsir.ts": {
+      "bytes": 5532,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/lib/autoOffline.ts": {
+      "bytes": 8265,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/lib/hadith.ts",
+          "kind": "import-statement",
+          "original": "./hadith"
+        },
+        {
+          "path": "src/lib/tafsir.ts",
+          "kind": "import-statement",
+          "original": "./tafsir"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/components/KitProgress.tsx": {
+      "bytes": 3051,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/lib/i18n.ts",
+          "kind": "import-statement",
+          "original": "../lib/i18n"
+        },
+        {
+          "path": "src/lib/autoOffline.ts",
+          "kind": "import-statement",
+          "original": "../lib/autoOffline"
+        }
+      ],
+      "format": "esm"
+    },
     "src/screens/Home.tsx": {
-      "bytes": 7144,
+      "bytes": 7368,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -379,6 +431,11 @@
           "path": "src/components/PrayerAudioCard.tsx",
           "kind": "import-statement",
           "original": "../components/PrayerAudioCard"
+        },
+        {
+          "path": "src/components/KitProgress.tsx",
+          "kind": "import-statement",
+          "original": "../components/KitProgress"
         }
       ],
       "format": "esm"
@@ -421,37 +478,6 @@
           "path": "src/lib/settings.tsx",
           "kind": "import-statement",
           "original": "./settings"
-        }
-      ],
-      "format": "esm"
-    },
-    "src/lib/hadith.ts": {
-      "bytes": 31616,
-      "imports": [],
-      "format": "esm"
-    },
-    "src/lib/tafsir.ts": {
-      "bytes": 5532,
-      "imports": [],
-      "format": "esm"
-    },
-    "src/lib/autoOffline.ts": {
-      "bytes": 6279,
-      "imports": [
-        {
-          "path": "node_modules/react/index.js",
-          "kind": "import-statement",
-          "original": "react"
-        },
-        {
-          "path": "src/lib/hadith.ts",
-          "kind": "import-statement",
-          "original": "./hadith"
-        },
-        {
-          "path": "src/lib/tafsir.ts",
-          "kind": "import-statement",
-          "original": "./tafsir"
         }
       ],
       "format": "esm"
@@ -1094,27 +1120,6 @@
       ],
       "format": "esm"
     },
-    "src/components/KitProgress.tsx": {
-      "bytes": 2081,
-      "imports": [
-        {
-          "path": "node_modules/react/index.js",
-          "kind": "import-statement",
-          "original": "react"
-        },
-        {
-          "path": "src/lib/i18n.ts",
-          "kind": "import-statement",
-          "original": "../lib/i18n"
-        },
-        {
-          "path": "src/lib/autoOffline.ts",
-          "kind": "import-statement",
-          "original": "../lib/autoOffline"
-        }
-      ],
-      "format": "esm"
-    },
     "src/screens/Hadith.tsx": {
       "bytes": 22261,
       "imports": [
@@ -1356,7 +1361,7 @@
       "format": "esm"
     },
     "src/App.tsx": {
-      "bytes": 17606,
+      "bytes": 17758,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -1556,7 +1561,7 @@
       "imports": []
     },
     "src/style.css": {
-      "bytes": 110508,
+      "bytes": 110748,
       "imports": []
     },
     "src/lib/offline-kit.js": {
@@ -1611,10 +1616,10 @@
     }
   },
   "outputs": {
-    "chunk-WMTY3UCA.js": {
+    "chunk-RX7YNEUI.js": {
       "imports": [
         {
-          "path": "chunk-3BRJU2ZF.js",
+          "path": "chunk-YYLTIIEY.js",
           "kind": "import-statement"
         },
         {
@@ -1825,10 +1830,10 @@
       },
       "bytes": 21497
     },
-    "chunk-LXVPC4DC.js": {
+    "chunk-NKLONHFS.js": {
       "imports": [
         {
-          "path": "chunk-OD3SRADS.js",
+          "path": "chunk-4LUAA3FH.js",
           "kind": "import-statement"
         },
         {
@@ -1863,13 +1868,10 @@
       "entryPoint": "src/screens/Hadith.tsx",
       "inputs": {
         "src/screens/Hadith.tsx": {
-          "bytesInOutput": 13511
-        },
-        "src/components/KitProgress.tsx": {
-          "bytesInOutput": 2202
+          "bytesInOutput": 13509
         }
       },
-      "bytes": 16200
+      "bytes": 13986
     },
     "chunk-WOGB5O3K.js": {
       "imports": [
@@ -1974,11 +1976,11 @@
     "main.js": {
       "imports": [
         {
-          "path": "chunk-3BRJU2ZF.js",
+          "path": "chunk-YYLTIIEY.js",
           "kind": "import-statement"
         },
         {
-          "path": "chunk-OD3SRADS.js",
+          "path": "chunk-4LUAA3FH.js",
           "kind": "import-statement"
         },
         {
@@ -2074,11 +2076,11 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-LXVPC4DC.js",
+          "path": "chunk-NKLONHFS.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-LXVPC4DC.js",
+          "path": "chunk-NKLONHFS.js",
           "kind": "dynamic-import"
         },
         {
@@ -2110,7 +2112,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-WMTY3UCA.js",
+          "path": "chunk-RX7YNEUI.js",
           "kind": "dynamic-import"
         },
         {
@@ -2133,13 +2135,13 @@
           "bytesInOutput": 346
         },
         "src/App.tsx": {
-          "bytesInOutput": 14311
+          "bytesInOutput": 14317
         },
         "src/lib/repair.ts": {
           "bytesInOutput": 3158
         },
         "src/screens/Home.tsx": {
-          "bytesInOutput": 6429
+          "bytesInOutput": 6462
         },
         "src/components/PrayerAudioCard.tsx": {
           "bytesInOutput": 4540
@@ -2160,9 +2162,9 @@
           "bytesInOutput": 0
         }
       },
-      "bytes": 36613
+      "bytes": 36668
     },
-    "chunk-3BRJU2ZF.js": {
+    "chunk-YYLTIIEY.js": {
       "imports": [
         {
           "path": "chunk-E7ON7U3H.js",
@@ -2180,7 +2182,7 @@
       },
       "bytes": 1227
     },
-    "chunk-OD3SRADS.js": {
+    "chunk-4LUAA3FH.js": {
       "imports": [
         {
           "path": "chunk-A743TAZU.js",
@@ -2188,6 +2190,10 @@
         },
         {
           "path": "chunk-52IB46WG.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "chunk-NMP5PAJ4.js",
           "kind": "import-statement"
         },
         {
@@ -2199,14 +2205,18 @@
         "a",
         "b",
         "c",
-        "d"
+        "d",
+        "e"
       ],
       "inputs": {
         "src/lib/autoOffline.ts": {
-          "bytesInOutput": 1950
+          "bytesInOutput": 2439
+        },
+        "src/components/KitProgress.tsx": {
+          "bytesInOutput": 3483
         }
       },
-      "bytes": 2135
+      "bytes": 6156
     },
     "chunk-A743TAZU.js": {
       "imports": [],
@@ -2879,10 +2889,10 @@
       "imports": [],
       "inputs": {
         "src/style.css": {
-          "bytesInOutput": 82824
+          "bytesInOutput": 83005
         }
       },
-      "bytes": 82825
+      "bytes": 83006
     }
   }
 }
