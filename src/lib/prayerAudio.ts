@@ -242,7 +242,10 @@ function speakReminder(prayer: PrayerKey, volume: number) {
  *  the browser, where nothing else rings. */
 export function nativeAlarmOwns(): boolean {
     try {
-        return (window as unknown as { NasayemNativePrayerAlarm?: boolean }).NasayemNativePrayerAlarm === true;
+        /* the native side may set a real boolean or the text "true", depending on how the
+           bridge builds its JavaScript: both mean the same thing here */
+        const value = (window as unknown as { NasayemNativePrayerAlarm?: unknown }).NasayemNativePrayerAlarm;
+        return value === true || value === 'true' || value === 1 || value === '1';
     } catch {
         return false;
     }

@@ -261,7 +261,7 @@
       "format": "esm"
     },
     "src/lib/prayerAudio.ts": {
-      "bytes": 13480,
+      "bytes": 13726,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -1626,10 +1626,10 @@
     }
   },
   "outputs": {
-    "chunk-ECFH5R4O.js": {
+    "chunk-OFVYTY67.js": {
       "imports": [
         {
-          "path": "chunk-ER7KCPI4.js",
+          "path": "chunk-N7SRLRVF.js",
           "kind": "import-statement"
         },
         {
@@ -1986,7 +1986,7 @@
     "main.js": {
       "imports": [
         {
-          "path": "chunk-ER7KCPI4.js",
+          "path": "chunk-N7SRLRVF.js",
           "kind": "import-statement"
         },
         {
@@ -1998,7 +1998,7 @@
           "kind": "import-statement"
         },
         {
-          "path": "chunk-PQQKV2VC.js",
+          "path": "chunk-SSDSHKRB.js",
           "kind": "import-statement"
         },
         {
@@ -2122,11 +2122,11 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-ECFH5R4O.js",
+          "path": "chunk-OFVYTY67.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-LAYSNGAR.js",
+          "path": "chunk-CD5RVV6C.js",
           "kind": "dynamic-import"
         },
         {
@@ -2174,7 +2174,7 @@
       },
       "bytes": 38372
     },
-    "chunk-ER7KCPI4.js": {
+    "chunk-N7SRLRVF.js": {
       "imports": [
         {
           "path": "chunk-E7ON7U3H.js",
@@ -2255,10 +2255,10 @@
       },
       "bytes": 38389
     },
-    "chunk-LAYSNGAR.js": {
+    "chunk-CD5RVV6C.js": {
       "imports": [
         {
-          "path": "chunk-PQQKV2VC.js",
+          "path": "chunk-SSDSHKRB.js",
           "kind": "import-statement"
         },
         {
@@ -2295,7 +2295,7 @@
       "inputs": {},
       "bytes": 456
     },
-    "chunk-PQQKV2VC.js": {
+    "chunk-SSDSHKRB.js": {
       "imports": [
         {
           "path": "chunk-FTIZCFZ3.js",
@@ -2329,10 +2329,10 @@
       ],
       "inputs": {
         "src/lib/prayerAudio.ts": {
-          "bytesInOutput": 6257
+          "bytesInOutput": 6293
         }
       },
-      "bytes": 6520
+      "bytes": 6556
     },
     "chunk-ODF34PPN.js": {
       "imports": [
