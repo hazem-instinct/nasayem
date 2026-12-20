@@ -261,7 +261,7 @@
       "format": "esm"
     },
     "src/lib/prayerAudio.ts": {
-      "bytes": 12651,
+      "bytes": 12902,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -282,7 +282,7 @@
       "format": "esm"
     },
     "src/components/PrayerAudioCard.tsx": {
-      "bytes": 5653,
+      "bytes": 7077,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -308,6 +308,16 @@
           "path": "src/lib/i18n.ts",
           "kind": "import-statement",
           "original": "../lib/i18n"
+        },
+        {
+          "path": "src/lib/settings.tsx",
+          "kind": "import-statement",
+          "original": "../lib/settings"
+        },
+        {
+          "path": "src/lib/useNow.ts",
+          "kind": "import-statement",
+          "original": "../lib/useNow"
         },
         {
           "path": "src/lib/prayerAudio.ts",
@@ -1561,7 +1571,7 @@
       "imports": []
     },
     "src/style.css": {
-      "bytes": 110863,
+      "bytes": 111044,
       "imports": []
     },
     "src/lib/offline-kit.js": {
@@ -1616,10 +1626,10 @@
     }
   },
   "outputs": {
-    "chunk-6DAWSMYW.js": {
+    "chunk-HFALMSFA.js": {
       "imports": [
         {
-          "path": "chunk-JZ5LDW2X.js",
+          "path": "chunk-TVQGAS24.js",
           "kind": "import-statement"
         },
         {
@@ -1976,7 +1986,7 @@
     "main.js": {
       "imports": [
         {
-          "path": "chunk-JZ5LDW2X.js",
+          "path": "chunk-TVQGAS24.js",
           "kind": "import-statement"
         },
         {
@@ -1988,7 +1998,7 @@
           "kind": "import-statement"
         },
         {
-          "path": "chunk-F3DS7VMZ.js",
+          "path": "chunk-3DHPFGQL.js",
           "kind": "import-statement"
         },
         {
@@ -2112,11 +2122,11 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-6DAWSMYW.js",
+          "path": "chunk-HFALMSFA.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-5T6LSY57.js",
+          "path": "chunk-5OLB2XLU.js",
           "kind": "dynamic-import"
         },
         {
@@ -2135,16 +2145,16 @@
           "bytesInOutput": 346
         },
         "src/App.tsx": {
-          "bytesInOutput": 14317
+          "bytesInOutput": 14323
         },
         "src/lib/repair.ts": {
           "bytesInOutput": 3158
         },
         "src/screens/Home.tsx": {
-          "bytesInOutput": 6462
+          "bytesInOutput": 6463
         },
         "src/components/PrayerAudioCard.tsx": {
-          "bytesInOutput": 5313
+          "bytesInOutput": 6221
         },
         "src/screens/Onboarding.tsx": {
           "bytesInOutput": 5235
@@ -2162,9 +2172,9 @@
           "bytesInOutput": 0
         }
       },
-      "bytes": 37441
+      "bytes": 38372
     },
-    "chunk-JZ5LDW2X.js": {
+    "chunk-TVQGAS24.js": {
       "imports": [
         {
           "path": "chunk-E7ON7U3H.js",
@@ -2245,10 +2255,10 @@
       },
       "bytes": 38389
     },
-    "chunk-5T6LSY57.js": {
+    "chunk-5OLB2XLU.js": {
       "imports": [
         {
-          "path": "chunk-F3DS7VMZ.js",
+          "path": "chunk-3DHPFGQL.js",
           "kind": "import-statement"
         },
         {
@@ -2284,7 +2294,7 @@
       "inputs": {},
       "bytes": 433
     },
-    "chunk-F3DS7VMZ.js": {
+    "chunk-3DHPFGQL.js": {
       "imports": [
         {
           "path": "chunk-FTIZCFZ3.js",
@@ -2317,10 +2327,10 @@
       ],
       "inputs": {
         "src/lib/prayerAudio.ts": {
-          "bytesInOutput": 6082
+          "bytesInOutput": 6165
         }
       },
-      "bytes": 6337
+      "bytes": 6420
     },
     "chunk-ODF34PPN.js": {
       "imports": [
@@ -2891,10 +2901,10 @@
       "imports": [],
       "inputs": {
         "src/style.css": {
-          "bytesInOutput": 83091
+          "bytesInOutput": 83232
         }
       },
-      "bytes": 83092
+      "bytes": 83233
     }
   }
 }

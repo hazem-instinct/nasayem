@@ -2933,6 +2933,17 @@ body.deen-reading .deen-update {
     color: var(--ds-ink-2);
 }
 
+.deen-audio-actions.is-tests {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.deen-audio-actions.is-tests .deen-audio-btn {
+    flex: 1 1 30%;
+    min-width: 104px;
+}
+
 .deen-audio-head {
     display: flex;
     align-items: center;

@@ -175,13 +175,14 @@ export function togglePreview(url: string, volume: number, fallbackUrl: string =
 }
 
 export function useAudioPreview() {
-    const [playing, setPlaying] = useState(false);
+    /* the source that is playing right now, so each test button knows it is the one sounding */
+    const [playing, setPlaying] = useState<string | null>(null);
     useEffect(() => {
         const element = preview;
         if (!element) return undefined;
-        const onEnd = () => setPlaying(false);
-        const onPause = () => setPlaying(false);
-        const onPlay = () => setPlaying(true);
+        const onEnd = () => setPlaying(null);
+        const onPause = () => setPlaying(null);
+        const onPlay = () => setPlaying(element.src ? new URL(element.src).pathname.replace(/^.*\/(?=[^/]*$)/, './') : null);
         element.addEventListener('ended', onEnd);
         element.addEventListener('pause', onPause);
         element.addEventListener('play', onPlay);
@@ -193,9 +194,9 @@ export function useAudioPreview() {
     }, []);
     return {
         playing,
-        toggle: (url: string, volume: number) => {
-            const now = togglePreview(url, volume);
-            setPlaying(now);
+        toggle: (url: string, volume: number, fallbackUrl: string = OFFLINE_ADHAN) => {
+            const now = togglePreview(url, volume, fallbackUrl);
+            setPlaying(now ? url : null);
         },
     };
 }
