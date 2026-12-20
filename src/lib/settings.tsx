@@ -2,7 +2,7 @@ import React, { createContext, useCallback, useContext } from 'react';
 import { useLocalState } from '../shim';
 import { CITIES, DEFAULT_CITY } from '../data/cities';
 
-export type Settings = { cityId: string; lat: number; lon: number; label: string; method: string; asr: number; tz: string; lang: 'ar' | 'en'; theme: 'light' | 'dark' };
+export type Settings = { cityId: string; lat: number; lon: number; label: string; method: string; asr: number; tz: string; lang: 'ar' | 'en'; theme: 'light' | 'dark'; ownerName: string };
 
 const DEVICE_TZ = (() => {
     try {
@@ -33,6 +33,10 @@ export const DEFAULT_SETTINGS: Settings = {
     lang: 'ar',
     // the look he asked for: deep navy with dark green
     theme: 'dark',
+    /* his name on the first screen. Stored with the rest of the settings under the key
+       `ownerName`, and filled with his own name here so it shows from the very first open
+       without him having to type anything. */
+    ownerName: 'حازم فتحي نجيب',
 };
 
 
@@ -54,7 +58,8 @@ export function cleanSettings(raw: unknown): Settings {
     const asr = box.asr === 0 || box.asr === 1 ? box.asr : DEFAULT_SETTINGS.asr;
     const lang = box.lang === 'en' ? 'en' : 'ar';
     const theme = box.theme === 'dark' ? 'dark' : 'light';
-    return { cityId, lat, lon, label, method, asr, tz, lang, theme };
+    const ownerName = isText(box.ownerName) ? (box.ownerName as string).trim().slice(0, 40) : DEFAULT_SETTINGS.ownerName;
+    return { cityId, lat, lon, label, method, asr, tz, lang, theme, ownerName };
 }
 
 export type Saved = { ready?: boolean; message?: string };

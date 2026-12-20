@@ -57,8 +57,9 @@ export default function Home() {
                 </span>
             </Link>
 
-            {/* اسمه تحت أول عنصر فوق، زي ما طلب */}
-            <p className="deen-credit">حازم فتحي نجيب</p>
+            {/* اسمه تحت كارت الأذكار وفوق كارت الصلاة، زي ما طلب. الاسم محفوظ في الإعدادات
+                تحت المفتاح ownerName، وقيمته الافتراضية اسمه، فبيبان من أول فتح */}
+            <p className="deen-credit">{settings.ownerName}</p>
 
             <Card className="deen-next">
                 <p className="deen-next-label">{t('الصلاة القادمة')}</p>

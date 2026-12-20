@@ -13,6 +13,7 @@ import QURAN_LINES_RAW from '../data/quranLines.json';
 import QURAN_CODES_RAW from '../data/quranCodes.json';
 import { ensureQcfFont, prefetchQcfFonts, qcfFamily } from '../lib/qcfFont';
 import { checkRecitation, tokenize, useListen, useMicLevel, wordsMatch, type CheckResult } from '../lib/recite';
+import { mapWords, useLocalReciter } from '../lib/asr';
 import { t } from '../lib/i18n';
 import { OFFLINE_TEXT, isOffline } from '../lib/net';
 
@@ -88,6 +89,11 @@ function SurahHead({ n, small, large }: { n: number; small?: boolean; large?: bo
         </div>
     );
 }
+
+/* the on-device recitation model is not published yet: its 18 MB file is not in the repository,
+   so the button that would download it stays out until the model is approved and uploaded. The
+   browser engine («التسميع أونلاين») is the one that runs. */
+const OFFLINE_TASMEE_READY = false;
 
 const AYAH_HIT_LIMIT = 60;
 
@@ -409,7 +415,10 @@ function ReciteBar({
     stats,
     bars,
     hearing,
-    onStart,
+    local,
+    onStartOnline,
+    onStartLocal,
+    onStopLocal,
     onStop,
     onExit,
 }: {
@@ -417,46 +426,77 @@ function ReciteBar({
     stats: { total: number; ok: number; wrong: number; missed: number };
     bars: number[];
     hearing: boolean;
-    onStart: () => void;
+    local: { status: 'idle' | 'loading' | 'listening' | 'failed'; progress: number; error: string | null };
+    onStartOnline: () => void;
+    onStartLocal: () => void;
+    onStopLocal: () => void;
     onStop: () => void;
     onExit: () => void;
 }) {
     const done = stats.ok + stats.wrong + stats.missed;
     const percent = stats.total ? Math.round((stats.ok / stats.total) * 100) : 0;
     const listening = phase === 'listening';
-    const status = listening
-        ? hearing
-            ? t('أسمعك')
-            : t('مستني صوتك…')
-        : phase === 'result'
-          ? `${ar(stats.ok)} ${t('من')} ${ar(stats.total)} ${t('كلمة صح')} · ${ar(percent)}٪`
-          : t('دوس على المايك واقرأ من الصفحة');
+    const loading = local.status === 'loading';
+    const failed = local.status === 'failed';
+    const status = loading
+        ? `${t('بينزّل الموديل مرة واحدة')} · ${ar(Math.round(local.progress * 100))}٪`
+        : failed
+          ? local.error ?? t('الموديل مشتغلش على الجهاز')
+          : listening
+            ? hearing
+                ? t('أسمعك')
+                : t('مستني صوتك…')
+            : phase === 'result'
+              ? `${ar(stats.ok)} ${t('من')} ${ar(stats.total)} ${t('كلمة صح')} · ${ar(percent)}٪`
+              : t('التسميع أونلاين أسرع، ومن غير نت بينزّل الموديل مرة واحدة');
     return (
         <div className={`deen-recite${listening ? ' is-live' : ''}`}>
-            <button
-                type="button"
-                className="deen-recite-mic"
-                onClick={listening ? onStop : onStart}
-                aria-label={listening ? t('وقّف التسميع') : t('ابدأ التسميع')}
-            >
-                <ToolIcon name={listening ? 'stop' : 'mic'} />
-            </button>
-            <div className="deen-recite-mid">
-                <div className="deen-recite-wave" aria-hidden="true">
-                    {bars.map((value, index) => (
-                        <span key={index} style={{ transform: `scaleY(${Math.max(0.12, Math.min(1, value))})` }} />
-                    ))}
+            {!listening && !loading && !failed ? (
+                <div className="deen-recite-choose">
+                    <button type="button" className="deen-recite-pick" onClick={onStartOnline}>
+                        {t('التسميع أونلاين (أسرع)')}
+                    </button>
+                    {OFFLINE_TASMEE_READY ? (
+                        <button type="button" className="deen-recite-pick is-offline" onClick={onStartLocal}>
+                            {t('التسميع من غير نت')}
+                            <span className="deen-recite-pick-sub">{t('بينزّل ١٨ ميجا مرة واحدة')}</span>
+                        </button>
+                    ) : null}
                 </div>
-                <p className="deen-recite-status" role="status">{status}</p>
-            </div>
-            <div className="deen-recite-side">
-                <span className="deen-recite-count">{`${ar(done)} / ${ar(stats.total)}`}</span>
-                <button type="button" className="deen-recite-exit" onClick={onExit} aria-label={t('رجّع الكلام')}>
-                    ×
-                </button>
-            </div>
+            ) : (
+                <>
+                    <button
+                        type="button"
+                        className="deen-recite-mic"
+                        onClick={listening ? onStop : loading ? onStopLocal : onStartLocal}
+                        aria-label={listening ? t('وقّف التسميع') : t('ابدأ التسميع')}
+                    >
+                        <ToolIcon name={listening ? 'stop' : 'mic'} />
+                    </button>
+                    <div className="deen-recite-mid">
+                        <div className="deen-recite-wave" aria-hidden="true">
+                            {bars.map((value, index) => (
+                                <span key={index} style={{ transform: `scaleY(${Math.max(0.12, Math.min(1, value))})` }} />
+                            ))}
+                        </div>
+                        <p className="deen-recite-status" role="status">{status}</p>
+                    </div>
+                    <div className="deen-recite-side">
+                        <span className="deen-recite-count">{`${ar(done)} / ${ar(stats.total)}`}</span>
+                        <button type="button" className="deen-recite-exit" onClick={onExit} aria-label={t('رجّع الكلام')}>
+                            ×
+                        </button>
+                    </div>
+                </>
+            )}
             <span className="deen-recite-progress" aria-hidden="true">
-                <span style={{ width: `${stats.total ? Math.min(100, (done / stats.total) * 100) : 0}%` }} />
+                <span
+                    style={{
+                        width: `${
+                            loading ? Math.round(local.progress * 100) : stats.total ? Math.min(100, (done / stats.total) * 100) : 0
+                        }%`,
+                    }}
+                />
             </span>
         </div>
     );
@@ -531,6 +571,9 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
     /* the page is drawn with its own page font once that font is on the device; until then it
        falls back to the Unicode face, so the page never shows empty */
     const [glyphPage, setGlyphPage] = useState(0);
+    /* the printed page is one size, not a fixed number of pixels: the widest line of this page is
+       made to fill the leaf's width, and fifteen lines share its height, exactly like the print */
+    const [fit, setFit] = useState<{ size: number; line: number } | null>(null);
 
     const reciter = reciterById(value.reciter);
     const verses = useMemo(() => versesOfPage(page), [page]);
@@ -673,16 +716,27 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
                     );
                 };
                 const extraUnits = extras.reduce((sum, el) => sum + outer(el) / REF, 0);
-                const byHeight = availH / (printed.length * ratio + extraUnits);
-                let size = Math.max(8, Math.min(60, Math.floor(Math.min(byWidth, byHeight) * 4) / 4));
+                /* the width is what sets the type: the printed page runs its longest line from
+                   edge to edge, so the page takes the largest size that line allows. The height is
+                   met by the line pitch (the room left over is shared between the lines), which is
+                   why the glyphs can be as thick as the print's instead of being held back by the
+                   font's own tall line box. */
+                const pitch = availH / printed.length;
+                const byHeight = (availH - extraUnits * REF) / printed.length;
+                /* one type size for the whole book: the print sets every page at the same size, so
+                   a page whose lines come out short (the Fatiha, a surah's opening) keeps the size
+                   and leaves the line short instead of growing */
+                const cap = text.clientWidth * 0.063;
+                let size = Math.max(8, Math.min(60, Math.floor(Math.min(byWidth, cap, byHeight * 0.75) * 4) / 4));
                 text.style.fontSize = `${size}px`;
                 /* the same line height on every line of every page: nothing is stretched, so a
                    long line or a short one only moves the size of the whole page */
+                const step = Math.max(1, Math.floor((pitch - 0.5) * 4) / 4);
                 printed.forEach((line) => {
                     line.style.letterSpacing = '0px';
                     line.style.textAlign = 'right';
                     line.style.textAlignLast = 'right';
-                    line.style.lineHeight = `${ratio}`;
+                    line.style.lineHeight = `${step}px`;
                     line.style.transform = 'none';
                 });
                 /* the arithmetic above is the plan; this makes sure the plan fits, in case a band,
@@ -718,7 +772,9 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
             text.style.fontSize = '';
             const overflows = () => text.scrollHeight > text.clientHeight + 1;
             let lo = 12;
-            let hi = 44;
+            /* the same ceiling as the printed path: the type never grows past its share of the
+               width, so a page set in the Unicode face is not larger than its neighbours */
+            let hi = Math.min(44, text.clientWidth * 0.063);
             for (let i = 0; i < 16; i += 1) {
                 const mid = (lo + hi) / 2;
                 text.style.fontSize = `${mid}px`;
@@ -1164,6 +1220,55 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
         setBar(true);
     };
 
+    useLayoutEffect(() => {
+        const el = body.current;
+        const container = el?.querySelector<HTMLElement>('.deen-plines.is-glyph');
+        if (!el || !container) {
+            setFit(null);
+            return;
+        }
+        const lines = Array.from(container.querySelectorAll<HTMLElement>('.deen-pline'));
+        if (!lines.length) return;
+        const box = getComputedStyle(el);
+        const contentWidth = el.clientWidth - parseFloat(box.paddingLeft) - parseFloat(box.paddingRight);
+        const contentHeight = el.clientHeight - parseFloat(box.paddingTop) - parseFloat(box.paddingBottom);
+        if (contentWidth <= 0 || contentHeight <= 0) return;
+        const beforeSize = container.style.fontSize;
+        const beforeLine = container.style.lineHeight;
+        container.style.fontSize = '100px';
+        let widest = 0;
+        for (const line of lines) widest = Math.max(widest, line.scrollWidth);
+        if (!widest) {
+            container.style.fontSize = beforeSize;
+            return;
+        }
+        let step = contentHeight / lines.length;
+        let size = (contentWidth / widest) * 100;
+        container.style.fontSize = `${size}px`;
+        container.style.lineHeight = `${step}px`;
+        /* the print fills the leaf's width and still fits fifteen lines: if the lines come out taller
+           than the print's, the leaf's own top and bottom margins give way first, and only then the
+           letters shrink */
+        let over = el.scrollHeight - el.clientHeight;
+        if (over > 0) {
+            const padTop = parseFloat(box.paddingTop);
+            const padBottom = parseFloat(box.paddingBottom);
+            const give = Math.min(over / 2, Math.max(0, padTop - el.clientHeight * 0.02), Math.max(0, padBottom - el.clientHeight * 0.02));
+            if (give > 0.5) {
+                el.style.paddingTop = `${padTop - give}px`;
+                el.style.paddingBottom = `${padBottom - give}px`;
+                const room = el.clientHeight - parseFloat(el.style.paddingTop) - parseFloat(el.style.paddingBottom);
+                step = room / lines.length;
+                container.style.lineHeight = `${step}px`;
+                over = el.scrollHeight - el.clientHeight;
+            }
+        }
+        if (over > 0) size *= Math.max(0.6, el.clientHeight / (el.clientHeight + over));
+        container.style.fontSize = beforeSize;
+        container.style.lineHeight = beforeLine;
+        setFit({ size, line: step });
+    }, [page, glyphPage, fit === null]);
+
     const verseHtml = (s: number, a: number) => {
         const fromTajweed = tajweed?.[s - 1]?.[a - 1];
         return leafInk(fromTajweed || plainVerse(s, a));
@@ -1271,15 +1376,30 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
         return { total, ok, wrong, missed };
     }, [verses, liveByVerse, hifz]);
 
+    const local = useLocalReciter();
+
     /* the page is done: stop listening and show the score instead of listening to an empty page */
     useEffect(() => {
         if (hifz?.phase !== 'listening') return;
         const done = reciteStats.ok + reciteStats.wrong + reciteStats.missed;
-        if (reciteStats.total > 0 && done >= reciteStats.total) listen.stop();
-    }, [hifz, reciteStats, listen]);
+        if (reciteStats.total > 0 && done >= reciteStats.total) {
+            if (local.status === 'listening') void local.stop();
+            else listen.stop();
+        }
+    }, [hifz, reciteStats, listen, local]);
+
+    /* the same page, coloured from the on-device model's own word timings */
+    const localByVerse = useMemo(() => {
+        if (!hifz || hifz.phase !== 'listening' || local.status !== 'listening') return null;
+        const perVerse = verses.map((verse) => tokenize(plainVerse(verse.s, verse.a)));
+        const flat = perVerse.reduce<{ text: string; key: string }[]>((all, words) => all.concat(words), []);
+        const states = mapWords(flat.map((word) => word.text), local.heard);
+        let cursor = 0;
+        return perVerse.map((words) => words.map((word) => ({ text: word.text, state: states[cursor++] })));
+    }, [hifz, verses, local.status, local.heard]);
 
     /* the bar's wave and its «أسمعك» come from the microphone itself */
-    const mic = useMicLevel(hifz?.phase === 'listening');
+    const mic = useMicLevel(hifz?.phase === 'listening' && (local.status === 'listening' || local.status === 'idle'));
     const hearing = hifz?.phase === 'listening' && (mic.level > 0.03 || (listen.state.status === 'listening' && `${listen.state.heard}${listen.state.interim}`.trim().length > 0));
 
     /* the printed page: 604 pages of 15 lines, the words split where the mushaf splits them */
@@ -1380,7 +1500,15 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
         <div
             className={`deen-plines${coded ? ' is-glyph' : ''}`}
             key="plines"
-            style={coded ? { fontFamily: `"${qcfFamily(page)}", 'KFGQPC Naskh', serif` } : undefined}
+            style={
+                coded
+                    ? {
+                          fontFamily: `"${qcfFamily(page)}", 'KFGQPC Naskh', serif`,
+                          fontSize: fit ? `${fit.size}px` : undefined,
+                          lineHeight: fit ? `${fit.line}px` : undefined,
+                      }
+                    : undefined
+            }
         >
             {printedLines}
         </div>,
@@ -1418,7 +1546,7 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
         }
         shownSurah = s;
         const isCurrent = spot.s === s && spot.a === a;
-        const marks: { text: string; state: string }[] | undefined = marksByVerse?.[verseIndex] ?? liveByVerse?.[verseIndex];
+        const marks: { text: string; state: string }[] | undefined = marksByVerse?.[verseIndex] ?? localByVerse?.[verseIndex] ?? liveByVerse?.[verseIndex];
         leafItems.push(
             <React.Fragment key={`v-${s}-${a}`}>
                 {marks ? (
@@ -1755,13 +1883,28 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
                     stats={reciteStats}
                     bars={mic.bars}
                     hearing={hearing}
-                    onStart={() => {
+                    local={local}
+                    onStartOnline={() => {
                         setHifzNote(null);
+                        local.reset();
                         setHifz({ phase: 'listening' });
                         listen.start();
                     }}
-                    onStop={() => listen.stop()}
+                    onStartLocal={() => {
+                        setHifzNote(null);
+                        setHifz({ phase: 'listening' });
+                        void local.start();
+                    }}
+                    onStopLocal={() => {
+                        local.reset();
+                        setHifz({ phase: 'hidden' });
+                    }}
+                    onStop={() => {
+                        if (local.status === 'listening') void local.stop();
+                        else listen.stop();
+                    }}
                     onExit={() => {
+                        local.reset();
                         setHifz(null);
                         setHifzNote(null);
                         setSheet(null);

@@ -4637,7 +4637,6 @@ html[data-theme='dark'] {
        printed line still fits inside the page on a 390px phone */
     font-size: 16px;
     line-height: 1.2;
-    -webkit-text-stroke: 0.2px currentColor;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     color: #16130e;
@@ -4648,8 +4647,12 @@ html[data-theme='dark'] {
     display: block;
     direction: rtl;
     unicode-bidi: isolate;
-    text-align: justify;
-    text-align-last: justify;
+    /* the print's lines are already drawn to the same width by the calligrapher: centring them
+       keeps the page's own spacing and never stretches the gaps between words */
+    text-align: center;
+    text-align-last: center;
+    word-spacing: normal;
+    letter-spacing: 0;
     white-space: nowrap;
     margin: 0;
     padding: 0;
@@ -5467,12 +5470,13 @@ body.deen-focusing .deen-shell {
 
 /* اسمه في أعلى الرئيسية */
 .deen-credit {
-    margin: 2px 0 14px;
+    margin: 4px 0 14px;
     text-align: center;
-    font-size: 16px;
+    font-size: 19px;
     font-weight: 700;
     letter-spacing: 0.2px;
-    color: var(--deen-accent);
+    /* gold on both themes: it is his name, not a label */
+    color: #9a7526;
 }
 .deen-shell.is-dark .deen-credit {
     color: #d8b567;
@@ -5787,4 +5791,163 @@ body.deen-focusing .deen-shell {
     background: #6fb99a;
     border-radius: 2px;
     transition: width 220ms ease;
+}
+
+/* اختيار طريقة التسميع */
+.deen-recite-choose {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    padding-bottom: 4px;
+}
+.deen-recite-pick {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid #3f9a72;
+    border-radius: 12px;
+    background: rgba(63, 154, 114, 0.16);
+    color: #eaf3ec;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.deen-recite-pick.is-offline {
+    border-color: #4a4438;
+    background: rgba(255, 255, 255, 0.04);
+    color: #ded5c0;
+}
+.deen-recite-pick-sub {
+    font-size: 10.5px;
+    font-weight: 400;
+    color: #a89d84;
+}
+
+/* --- the page without a frame ---
+   The print's ornamented border is not drawn at all: the page is cream from edge to edge and the
+   fifteen lines run the full width, the way the page looks on paper once the frame is trimmed off.
+   Every border, ring and shadow that used to sit around the text is switched off here. */
+.deen-leaf.is-printed {
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #f9f4e4 !important;
+    background-image: none !important;
+}
+
+.deen-leaf.is-printed .deen-print-frame,
+.deen-leaf.is-printed .deen-leaf-cartouche,
+.deen-reader .deen-leaf.is-printed::before,
+.deen-reader .deen-leaf.is-printed::after,
+.deen-leaf.is-printed::before,
+.deen-leaf.is-printed::after {
+    display: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    background: none !important;
+}
+
+/* the lines take the page's whole width: the only air left is the two or three pixels that keep a
+   glyph from being clipped at the edge */
+.deen-leaf.is-printed .deen-leaf-body {
+    inset: 0 !important;
+    padding: calc(var(--fw, 390px) * 0.012) calc(var(--fw, 390px) * 0.016) calc(var(--fw, 390px) * 0.01) !important;
+    background: none !important;
+}
+
+/* the surah's name stays, as plain type: no box, no ring, no gold line */
+.deen-leaf.is-printed .deen-leaf-surah,
+.deen-reader .deen-leaf.is-printed .deen-leaf-surah {
+    border: 0 !important;
+    box-shadow: none !important;
+    background: none !important;
+    border-radius: 0 !important;
+    color: #3f3218 !important;
+    margin: 0 auto 0.1em !important;
+    padding: 0 !important;
+}
+
+/* the opening page is cream like every other: the print's blue ground belongs to the frame */
+.deen-leaf.is-printed.is-surah-start {
+    background: #f9f4e4 !important;
+    background-image: none !important;
+}
+
+/* the page fills the reader: no fixed 17x24 frame around the text any more, so the cream runs to
+   every edge of the screen and the fifteen lines take the whole height, the way the reference
+   screenshot does. The type still comes from the width and the pitch from the height. */
+.deen-reader .deen-leaf.is-printed {
+    flex: 1 1 auto !important;
+    aspect-ratio: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    align-self: stretch !important;
+}
+
+/* the opening page keeps its name and its closing line, but as plain type: the gold boxes, the
+   corner ornaments and the wide 7% margins go, so the page is cream and the lines run edge to
+   edge like every other page */
+.deen-leaf.is-printed.is-surah-start .deen-leaf-body {
+    padding: calc(var(--fw, 390px) * 0.012) calc(var(--fw, 390px) * 0.016) calc(var(--fw, 390px) * 0.01) !important;
+}
+
+.deen-leaf-cartouche.is-ornate,
+.deen-leaf-foot {
+    border: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+}
+
+.deen-leaf-cartouche.is-ornate .orn,
+.deen-leaf-foot .orn {
+    display: none !important;
+    background: none !important;
+}
+
+.deen-leaf-cartouche.is-ornate .txt,
+.deen-leaf-foot .txt {
+    color: #3f3218 !important;
+    font-size: 0.86em !important;
+}
+
+/* the opening page's name band and closing line, without their box: the gold rule, the two
+   ornaments and the frame around the name are the frame, and the page carries none */
+.deen-leaf.is-printed .deen-surah-head,
+.deen-leaf.is-printed .deen-band {
+    border: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+}
+
+.deen-leaf.is-printed .sh-orn,
+.deen-leaf.is-printed .deen-band-orn,
+.deen-leaf.is-printed .deen-band-side,
+.deen-leaf.is-printed .sh-medal,
+.deen-leaf.is-printed .deen-band-med {
+    display: none !important;
+    background: none !important;
+}
+
+.deen-leaf.is-printed .sh-name,
+.deen-leaf.is-printed .deen-band-name {
+    color: #3f3218 !important;
+    font-size: 0.9em !important;
+    border: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
 }

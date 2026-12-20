@@ -8,6 +8,7 @@
  *  Everything here is plain fetch + WebAssembly: no worker threads, no SharedArrayBuffer,
  *  nothing that the Android WebView lacks. That is why the audio is fed in short windows. */
 
+import * as React from 'react';
 import { fbank, FBANK_DIM, FRAME_SECONDS } from './fbank';
 
 export const ASR_MODEL_BYTES = 18850806;
@@ -15,7 +16,7 @@ export const ASR_TOKENS_BYTES = 180;
 
 /** <blk> then the thirty letters the model writes. Space is carried inside the tokens as ▁. */
 const TOKENS = [
-    '<blk>', 'ء', 'ا', 'ب', 'ت', 'ث', 'ج', 'ح', 'خ', 'د', 'ذ', 'ر', 'ز', 'س', 'ش', 'ص', 'ض', 'ط', 'ظ', 'ع', 'غ', 'ف', 'ق', 'ك', 'ل', 'م', 'ن', 'ه', 'و', 'ي', 'ى',
+    '<blk>', 'ء', 'ا', 'ب', 'ت', 'ث', 'ج', 'ح', 'خ', 'د', 'ذ', 'ر', 'ز', 'س', 'ش', 'ص', 'ض', 'ط', 'ظ', 'ع', 'غ', 'ف', 'ق', 'ك', 'ل', 'م', 'ن', 'ه', 'و', 'ي', '▁',
 ];
 
 const MODEL_URL = './assets/asr/model.int8.onnx';
@@ -48,7 +49,8 @@ function loadOrt(): Promise<Ort> {
     if (!ortPromise) {
         ortPromise = import(/* @vite-ignore */ ORT_URL).then((mod: unknown) => {
             const ort = ((mod as { default?: Ort }).default ?? mod) as Ort;
-            ort.env.wasm.wasmPaths = ORT_WASM_DIR;
+            /* absolute: a relative path is resolved against the runtime's own URL and doubles up */
+            ort.env.wasm.wasmPaths = new URL(ORT_WASM_DIR, document.baseURI).href;
             /* one thread: GitHub Pages sends no COOP/COEP, so SharedArrayBuffer is unavailable */
             ort.env.wasm.numThreads = 1;
             return ort;
@@ -183,7 +185,8 @@ export class Recitation {
     private consumed = 0;
     private words: AsrWord[] = [];
     private running = false;
-    private offset = 0;
+    /** samples consumed before the audio still sitting in the buffer: the clock of every word */
+    private total = 0;
 
     constructor(session: Session) {
         this.session = session;
@@ -208,18 +211,12 @@ export class Recitation {
             while (this.buffer.length - this.consumed >= windowFrames) {
                 const slice = this.buffer.subarray(this.consumed, this.consumed + windowFrames);
                 const heard = await this.run(slice);
-                const base = (this.offset + this.consumed) / SAMPLE_RATE;
-                for (const word of heard) {
-                    const start = base + word.start;
-                    if (this.words.some((known) => Math.abs(known.start - start) < 0.35)) continue;
-                    this.words.push({ ...word, start, end: base + word.end });
-                }
-                this.words.sort((a, b) => a.start - b.start);
+                this.absorb(heard, (this.total + this.consumed) / SAMPLE_RATE);
                 this.consumed += hopFrames;
-                this.offset = 0;
             }
             const keep = this.buffer.subarray(this.consumed);
             this.buffer = new Float32Array(keep);
+            this.total += this.consumed;
             this.consumed = 0;
         } finally {
             this.running = false;
@@ -231,15 +228,31 @@ export class Recitation {
     async finish(): Promise<AsrWord[]> {
         if (this.session && this.buffer.length > SAMPLE_RATE / 2) {
             const heard = await this.run(this.buffer);
-            const base = this.consumed / SAMPLE_RATE;
-            for (const word of heard) {
-                const start = base + word.start;
-                if (this.words.some((known) => Math.abs(known.start - start) < 0.35)) continue;
-                this.words.push({ ...word, start, end: base + word.end });
-            }
-            this.words.sort((a, b) => a.start - b.start);
+            this.absorb(heard, (this.total + this.consumed) / SAMPLE_RATE, false);
         }
         return this.words;
+    }
+
+    /** Adds the words of one window. Windows overlap by 1.5 s, so only the fresh part counts and a
+     *  word already heard at the seam is dropped by its text as well as its time: comparing the
+     *  time alone used to throw away a fast word that began a fraction of a second later. */
+    private absorb(heard: AsrWord[], base: number, freshOnly = true): void {
+        for (const word of heard) {
+            if (freshOnly && word.start >= HOP_SECONDS) continue;
+            /* a word cut by the window's last edge is heard whole by the next window: keep the
+               fragment out, otherwise «الرحيم» arrives as «الر» «ح» «يم» */
+            if (freshOnly && word.end > WINDOW_SECONDS - 0.35) continue;
+            /* and a word cut by the window's first edge was already heard whole by the window
+               before it (never on the first window, which really does start at the beginning) */
+            if (freshOnly && base > 0 && word.start < 0.25) continue;
+            const start = base + word.start;
+            const again = this.words.some(
+                (known) => Math.abs(known.start - start) < 0.3 && normalise(known.text) === normalise(word.text),
+            );
+            if (again) continue;
+            this.words.push({ ...word, start, end: base + word.end });
+        }
+        this.words.sort((a, b) => a.start - b.start);
     }
 
     private async run(samples: Float32Array): Promise<AsrWord[]> {
@@ -255,4 +268,185 @@ export class Recitation {
         const dims = logits.dims;
         return decode(logits.data, dims[1], dims[2]);
     }
+}
+
+/** Microphone → mono 16 kHz float samples, through a plain ScriptProcessor so it also runs in the
+ *  Android WebView, which does not always have AudioWorklet. */
+export async function startCapture(onAudio: (samples: Float32Array) => void): Promise<{ stop: () => void }> {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } });
+    const Ctor = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!Ctor) throw new Error('لا يوجد صوت في المتصفح');
+    const context = new Ctor({ sampleRate: SAMPLE_RATE });
+    const source = context.createMediaStreamSource(stream);
+    const node = context.createScriptProcessor(4096, 1, 1);
+    const rate = context.sampleRate;
+    node.onaudioprocess = (event) => {
+        const input = event.inputBuffer.getChannelData(0);
+        let samples: Float32Array;
+        if (Math.abs(rate - SAMPLE_RATE) < 1) {
+            samples = new Float32Array(input);
+        } else {
+            /* linear resample to 16 kHz: the model was trained at 16 kHz and nothing else will do */
+            const ratio = rate / SAMPLE_RATE;
+            const length = Math.floor(input.length / ratio);
+            samples = new Float32Array(length);
+            for (let index = 0; index < length; index += 1) {
+                const at = index * ratio;
+                const low = Math.floor(at);
+                const high = Math.min(input.length - 1, low + 1);
+                samples[index] = input[low] + (input[high] - input[low]) * (at - low);
+            }
+        }
+        onAudio(samples);
+    };
+    source.connect(node);
+    node.connect(context.destination);
+    return {
+        stop: () => {
+            try {
+                node.disconnect();
+                source.disconnect();
+                stream.getTracks().forEach((track) => track.stop());
+                void context.close();
+            } catch {
+                /* already stopped */
+            }
+        },
+    };
+}
+
+/** How much of the page the model has confirmed, word by word. */
+export type PageWordState = 'ok' | 'wrong' | 'next' | 'pending';
+
+/** Folds the two spellings of the same word together: the page writes the Uthmani form and the
+ *  model writes the plain one (the divine name comes out «الهى» for «الله»), and a doubled letter
+ *  on the page is a single letter for the model. */
+export function fold(text: string): string {
+    return normalise(text)
+        .replace(/الله/g, 'اله')
+        .replace(/الرحمن/g, 'الرحم')
+        .replace(/(.)\1+/g, '$1');
+}
+
+/** Levenshtein distance: how many letters have to change for one word to become the other. */
+function distance(a: string, b: string): number {
+    if (!a.length) return b.length;
+    if (!b.length) return a.length;
+    let previous = Array.from({ length: b.length + 1 }, (_, index) => index);
+    for (let row = 1; row <= a.length; row += 1) {
+        const current = [row];
+        for (let column = 1; column <= b.length; column += 1) {
+            const change = a[row - 1] === b[column - 1] ? 0 : 1;
+            current[column] = Math.min(previous[column] + 1, current[column - 1] + 1, previous[column - 1] + change);
+        }
+        previous = current;
+    }
+    return previous[b.length];
+}
+
+/** Compares a heard word with a page word: the same word once both spellings are folded, or one
+ *  or two letters away, which is what a listener hears differently on a short or long word. */
+function close(heard: string, written: string): boolean {
+    const a = fold(heard);
+    const b = fold(written);
+    if (!a || !b) return false;
+    if (a === b) return true;
+    const longest = Math.max(a.length, b.length);
+    const allowed = longest <= 3 ? 0 : longest <= 5 ? 1 : 2;
+    return distance(a, b) <= allowed;
+}
+
+/** Lays the timed words over the page's words in order: the page fills as the model confirms it. */
+export function mapWords(pageWords: string[], heard: AsrWord[]): PageWordState[] {
+    const states: PageWordState[] = pageWords.map(() => 'pending');
+    let expected = 0;
+    for (const word of heard) {
+        if (expected >= pageWords.length) break;
+        let matched = -1;
+        for (let ahead = 0; ahead <= 3 && expected + ahead < pageWords.length; ahead += 1) {
+            if (close(word.text, pageWords[expected + ahead])) {
+                matched = expected + ahead;
+                break;
+            }
+        }
+        if (matched < 0) {
+            states[expected] = 'wrong';
+            expected += 1;
+            continue;
+        }
+        for (let index = expected; index < matched; index += 1) states[index] = 'wrong';
+        states[matched] = 'ok';
+        expected = matched + 1;
+    }
+    const waiting = states.indexOf('pending');
+    if (waiting >= 0) states[waiting] = 'next';
+    return states;
+}
+
+export type LocalStatus = 'idle' | 'loading' | 'listening' | 'failed';
+
+/** One on-device تسميع session: the model downloads once, then listens and hands back the words
+ *  it recognised with their times. Nothing here touches the network after the first download. */
+export function useLocalReciter() {
+    const [status, setStatus] = React.useState<LocalStatus>('idle');
+    const [progress, setProgress] = React.useState(0);
+    const [error, setError] = React.useState<string | null>(null);
+    const [heard, setHeard] = React.useState<AsrWord[]>([]);
+    const recitation = React.useRef<Recitation | null>(null);
+    const capture = React.useRef<{ stop: () => void } | null>(null);
+
+    const stop = React.useCallback(async () => {
+        capture.current?.stop();
+        capture.current = null;
+        const session = recitation.current;
+        if (session) {
+            try {
+                setHeard([...(await session.finish())]);
+            } catch {
+                /* the words already shown stay */
+            }
+        }
+        setStatus('idle');
+    }, []);
+
+    const start = React.useCallback(async () => {
+        setStatus('loading');
+        setError(null);
+        setProgress(0);
+        setHeard([]);
+        try {
+            const session = await loadRecognizer(({ loaded, total }) => setProgress(total ? Math.min(1, loaded / total) : 0));
+            const engine = new Recitation(session);
+            recitation.current = engine;
+            capture.current = await startCapture((samples) => {
+                void engine.push(samples).then((words) => setHeard([...words])).catch(() => undefined);
+            });
+            setStatus('listening');
+        } catch (caught) {
+            capture.current?.stop();
+            capture.current = null;
+            setStatus('failed');
+            setError(caught instanceof Error && caught.message ? caught.message : 'تعذر تشغيل الموديل على الجهاز');
+        }
+    }, []);
+
+    const reset = React.useCallback(() => {
+        capture.current?.stop();
+        capture.current = null;
+        recitation.current = null;
+        setHeard([]);
+        setStatus('idle');
+        setError(null);
+        setProgress(0);
+    }, []);
+
+    React.useEffect(() => () => capture.current?.stop(), []);
+
+    /* a switch for support: open the page with ?asrdebug to see the words the model heard */
+    React.useEffect(() => {
+        if (typeof window === 'undefined' || !window.location.search.includes('asrdebug')) return;
+        (window as unknown as { __nasayemAsr?: unknown }).__nasayemAsr = { status, progress, error, heard };
+    }, [status, progress, error, heard]);
+
+    return { status, progress, error, heard, start, stop, reset };
 }
