@@ -7,6 +7,7 @@
  *  الزيادة فوق حد الـ٣٠ ميجا اللي هو حاطه. */
 import { useEffect, useState } from 'react';
 import { READABLE, collectionById, download, storedMap } from './hadith';
+import { seedMuyassar } from './tafsir';
 
 /* everything the app can read: the seven collections and the ten single books. حازم فتح المساحة
    في ١٩ ديسمبر، فمفيش سبب يخلّي أي كتاب يستنى زر. */
@@ -17,7 +18,10 @@ const DONE_KEY = 'deen.autokit.v1';
 /* a book is ~٦ ميجا and a surah's tafsir ~٧٠ ك.ب, so the bar weighs them the way the
    connection spends its time: a book counts as thirty surahs */
 const BOOK_UNITS = 30;
-const TOTAL_UNITS = 114 + CORE_BOOKS.length * BOOK_UNITS;
+/* الميسر كله ملف واحد ٣٫٢ ميجا: بيدخل مع الدفعة الأولى عشان تفسير الآية يشتغل أوفلاين
+   حتى لو ما فتحش المصحف قبل كده */
+const MUYASSAR_UNITS = 20;
+const TOTAL_UNITS = 114 + MUYASSAR_UNITS + CORE_BOOKS.length * BOOK_UNITS;
 
 export type KitPhase = 'idle' | 'tafsir' | 'books' | 'waiting' | 'done';
 export type KitState = {
@@ -155,8 +159,11 @@ export function startAutoOffline() {
             done += 1;
             set({ done, offline: false });
         };
+        set({ phase: 'tafsir', label: 'التفسير الميسر' });
+        const muyassarOk = await seedMuyassar();
+        if (muyassarOk) for (let unit = 0; unit < MUYASSAR_UNITS; unit += 1) step();
         const tafsirOk = await fetchTafsir(step);
-        if (!tafsirOk) {
+        if (!tafsirOk || !muyassarOk) {
             set({ phase: 'waiting', offline: !online() });
             running = false;
             return;

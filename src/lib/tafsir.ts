@@ -41,6 +41,22 @@ export async function readWholeMuyassar(s: number, a: number): Promise<TafsirRes
     }
 }
 
+/** Puts the copy that ships with the app into the cache, so the in-place tafsir reads
+ *  offline even for someone who never opened the mushaf while connected. */
+export async function seedMuyassar(): Promise<boolean> {
+    if (typeof caches === 'undefined') return false;
+    try {
+        const cache = await caches.open(MUYASSAR_CACHE);
+        if (await cache.match(MUYASSAR_URL)) return true;
+        const response = await fetch('./assets/tafsir/muyassar.json');
+        if (!response.ok) return false;
+        await cache.put(MUYASSAR_URL, response.clone());
+        return Boolean(await cache.match(MUYASSAR_URL));
+    } catch {
+        return false;
+    }
+}
+
 export async function muyassarReady(): Promise<boolean> {
     if (typeof caches === 'undefined') return false;
     try {
