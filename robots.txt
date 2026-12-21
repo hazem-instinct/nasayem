@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hazem-instinct.github.io/nasayem/sitemap.xml

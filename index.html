@@ -3,8 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>نسائم</title>
-<meta name="description" content="تطبيق للصلاة والقرآن: مواعيد الصلاة والقبلة والتسبيح وأذكار الصباح والمساء والأدعية وخاتمة القرآن وأسئلة وتحفيظ.">
+<title>تطبيق نسائم — مواقيت الصلاة والقرآن والقبلة والمصحف</title>
+<meta name="description" content="تطبيق نسائم للصلاة والقرآن: مواقيت الصلاة والقبلة والمصحف بخط مصحف المدينة، والتسبيح وأذكار الصباح والمساء والأدعية وخاتمة القرآن والتفسير الميسر، ويعمل من غير نت بعد أول فتح.">
+<link rel="canonical" href="https://hazem-instinct.github.io/nasayem/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="نسائم">
+<meta property="og:title" content="تطبيق نسائم — مواقيت الصلاة والقرآن والقبلة والمصحف">
+<meta property="og:description" content="مواقيت الصلاة والقبلة والمصحف بخط مصحف المدينة والتفسير والأذكار، في تطبيق أندرويد مجاني يعمل من غير نت بعد أول فتح.">
+<meta property="og:url" content="https://hazem-instinct.github.io/nasayem/">
+<meta property="og:image" content="https://hazem-instinct.github.io/nasayem/icon-512.png">
+<meta property="og:image:alt" content="تطبيق نسائم">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="تطبيق نسائم — مواقيت الصلاة والقرآن والقبلة والمصحف">
+<meta name="twitter:description" content="مواقيت الصلاة والقبلة والمصحف والتفسير والأذكار في تطبيق أندرويد مجاني يعمل من غير نت.">
+<meta name="twitter:image" content="https://hazem-instinct.github.io/nasayem/icon-512.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://hazem-instinct.github.io/nasayem/#website",
+      "url": "https://hazem-instinct.github.io/nasayem/",
+      "name": "نسائم",
+      "alternateName": "تطبيق نسائم",
+      "inLanguage": "ar",
+      "description": "موقع تطبيق نسائم: مواقيت الصلاة والقبلة والمصحف والتفسير والأذكار."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://hazem-instinct.github.io/nasayem/#app",
+      "name": "نسائم",
+      "alternateName": "تطبيق نسائم",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Android",
+      "url": "https://hazem-instinct.github.io/nasayem/app.html",
+      "downloadUrl": "https://hazem-instinct.github.io/nasayem/download/nasayem.apk",
+      "softwareVersion": "2.0.9",
+      "inLanguage": "ar",
+      "isAccessibleForFree": true,
+      "description": "تطبيق نسائم: مواقيت الصلاة والقبلة والمصحف بخط مصحف المدينة والتفسير الميسر والأذكار والتسبيح وخاتمة القرآن، مجاني ويعمل من غير نت بعد أول فتح.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EGP" },
+      "featureList": [
+        "مواقيت الصلاة وأوقات الأذان",
+        "اتجاه القبلة",
+        "المصحف بخط مصحف المدينة المطبوع",
+        "التفسير الميسر",
+        "أذكار الصباح والمساء والأدعية",
+        "التسبيح وخاتمة القرآن",
+        "يعمل من غير إنترنت"
+      ]
+    }
+  ]
+}
+</script>
 <meta name="theme-color" content="#2f6b5e">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
@@ -52,7 +105,9 @@
     function panel() {
         if (shown) return;
         var root = document.getElementById('root');
-        if (root && root.childElementCount) return;
+        var first = root && root.firstElementChild;
+        if (first && !(first.className || '').split(' ').includes('seo-intro')) return;
+        if (root) root.innerHTML = '';
         shown = true;
         var box = document.createElement('div');
         box.setAttribute('dir', 'rtl');
@@ -96,10 +151,22 @@
     setTimeout(panel, 7000);
 })();
 </script>
-<link rel="stylesheet" href="./main.css?v=245">
+<link rel="stylesheet" href="./main.css?v=246">
 </head>
 <body>
-<div id="root"></div>
-<script type="module" src="./main.js?v=245" onerror="window.__nasayemBoot && window.__nasayemBoot()"></script>
+<div id="root"><div class="seo-intro" dir="rtl" style="font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;max-width:680px;margin:0 auto;padding:26px 20px;color:#22302c;background:#f4f7f5;min-height:100vh">
+    <h1 style="font-size:24px;line-height:1.5;margin:0 0 14px">تطبيق نسائم — مواقيت الصلاة والقرآن والقبلة والمصحف</h1>
+    <p style="line-height:1.95;color:#4a5a55;margin:0 0 14px">تطبيق نسائم للصلاة والقرآن: مواقيت الصلاة وأوقات الأذان بحسب موقعك، واتجاه القبلة، والمصحف كامل بخط مصحف المدينة المطبوع، والتفسير الميسر، وأذكار الصباح والمساء والأدعية، والتسبيح وخاتمة القرآن. مجاني ومن غير إعلانات، ويعمل من غير إنترنت بعد أول فتح.</p>
+    <p style="line-height:1.95;color:#4a5a55;margin:0 0 18px">لتحميل التطبيق على أندرويد: <a href="./app.html" style="color:#2f6b5e;font-weight:700">صفحة تطبيق نسائم</a> — أو <a href="./download/nasayem.apk" style="color:#2f6b5e;font-weight:700">نزّل ملف التطبيق (APK)</a>.</p>
+</div></div>
+<noscript>
+    <div dir="rtl" style="font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;padding:24px;color:#22302c;background:#f4f7f5">
+        <h1 style="font-size:22px;margin:0 0 12px">تطبيق نسائم</h1>
+        <p style="line-height:1.9;margin:0 0 14px">تطبيق نسائم للصلاة والقرآن: مواقيت الصلاة وأوقات الأذان، واتجاه القبلة، والمصحف بخط مصحف المدينة المطبوع، والتفسير الميسر، وأذكار الصباح والمساء والأدعية، والتسبيح وخاتمة القرآن. مجاني، ويعمل من غير إنترنت بعد أول فتح.</p>
+        <p style="line-height:1.9;margin:0 0 14px">لتحميل التطبيق على أندرويد: <a href="./app.html">صفحة تطبيق نسائم</a>.</p>
+        <p style="line-height:1.9;margin:0"><a href="./download/nasayem.apk">نزّل تطبيق نسائم (APK)</a></p>
+    </div>
+</noscript>
+<script type="module" src="./main.js?v=246" onerror="window.__nasayemBoot && window.__nasayemBoot()"></script>
 </body>
 </html>
