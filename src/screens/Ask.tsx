@@ -10,7 +10,7 @@ import { searchHadith, SUNNAH_SLUG, type HadithHit } from '../lib/hadithSearch';
 import { searchQuranOnline, type OnlineAyah } from '../lib/askOnline';
 import { type Passage } from '../lib/composeAnswer';
 import { loadIbnKathir, type TafsirPassage } from '../lib/explain';
-import { askModel, type SchoolAnswer } from '../lib/askModel';
+import { askModel, type AskBusy, type SchoolAnswer } from '../lib/askModel';
 
 /**
  * The chat screen. The app matches the question against the Quran text it ships with, then
@@ -90,6 +90,7 @@ export default function Ask() {
     const [modelNeedsScholar, setModelNeedsScholar] = useState(false);
     const [modelFor, setModelFor] = useState('');
     const [modelPending, setModelPending] = useState(false);
+    const [modelBusy, setModelBusy] = useState<AskBusy>(null);
 
     /** The tafsir the app already knows how to fetch, used when the backend is unreachable. */
     const loadLocal = async (found: AyahHit[]) => {
@@ -117,6 +118,7 @@ export default function Ask() {
         setModelNeedsScholar(false);
         setModelFor('');
         setModelPending(false);
+        setModelBusy(null);
         setOffline(false);
         setLoading(false);
         /* What the device holds goes on screen at once. The network only adds to it. */
@@ -208,6 +210,7 @@ export default function Ask() {
             void askModel(asked, modelPassages)
                 .then((result) => {
                     if (!alive) return;
+                    setModelBusy(result.busy);
                     setModelNeedsScholar(result.needsScholar);
                     setModelSchools(result.schools);
                     setModelSummary(result.summary);
@@ -312,6 +315,15 @@ export default function Ask() {
                     ) : null}
                     {modelAnswer ? (
                         <p className="deen-answer-note">{t('ده جواب آلي وممكن يغلط، والأحكام ترجع لأهل العلم.')}</p>
+                    ) : null}
+                    {/* the Worker said why there is no written answer: say it, instead of a shorter
+                        screen that leaves the reader guessing */}
+                    {!modelAnswer && modelBusy ? (
+                        <p className="deen-qibla-lead">
+                            {modelBusy === 'rate'
+                                ? t('السؤال زحمة دلوقتي، جرّب تاني بعد شوية.')
+                                : t('الخدمة مش متاحة دلوقتي، جرّب تاني بعد شوية.')}
+                        </p>
                     ) : null}
                     {nothing ? (
                         <p className="deen-qibla-lead">
