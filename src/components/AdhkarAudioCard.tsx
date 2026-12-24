@@ -29,7 +29,9 @@ export default function AdhkarAudioCard() {
             if (!el) return;
             const saved = readPositions()[id] ?? 0;
             if (saved > 5 && el.duration && saved < el.duration - 10) el.currentTime = saved;
-            void el.play();
+            /* the browser can refuse to start without a tap of its own: say so instead of
+               leaving a stop button over silence */
+            el.play().catch(() => setPlaying(null));
         }, 60);
     };
 

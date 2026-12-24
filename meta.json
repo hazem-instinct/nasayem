@@ -1081,7 +1081,7 @@
       "format": "esm"
     },
     "src/components/AdhkarAudioCard.tsx": {
-      "bytes": 5793,
+      "bytes": 5962,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -2332,7 +2332,7 @@
       },
       "bytes": 21852
     },
-    "chunk-3SCJOPKP.js": {
+    "chunk-CCQPCICG.js": {
       "imports": [
         {
           "path": "chunk-L642HH7I.js",
@@ -2368,13 +2368,13 @@
           "bytesInOutput": 5235
         },
         "src/components/AdhkarAudioCard.tsx": {
-          "bytesInOutput": 3433
+          "bytesInOutput": 3452
         },
         "src/lib/adhkarAudio.ts": {
           "bytesInOutput": 4856
         }
       },
-      "bytes": 13809
+      "bytes": 13828
     },
     "chunk-3PD67F33.js": {
       "imports": [
@@ -2746,7 +2746,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-3SCJOPKP.js",
+          "path": "chunk-CCQPCICG.js",
           "kind": "dynamic-import"
         },
         {
