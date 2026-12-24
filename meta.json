@@ -794,6 +794,17 @@
       ],
       "format": "esm"
     },
+    "src/lib/reciteAudio.ts": {
+      "bytes": 9055,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        }
+      ],
+      "format": "esm"
+    },
     "src/lib/fbank.ts": {
       "bytes": 5288,
       "imports": [],
@@ -826,7 +837,7 @@
       "format": "esm"
     },
     "src/screens/Mushaf.tsx": {
-      "bytes": 102242,
+      "bytes": 103827,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -902,6 +913,11 @@
           "path": "src/lib/recite.ts",
           "kind": "import-statement",
           "original": "../lib/recite"
+        },
+        {
+          "path": "src/lib/reciteAudio.ts",
+          "kind": "import-statement",
+          "original": "../lib/reciteAudio"
         },
         {
           "path": "src/lib/asr.ts",
@@ -2762,7 +2778,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-PGNJHNV6.js",
+          "path": "chunk-B6LMCIZJ.js",
           "kind": "dynamic-import"
         },
         {
@@ -2774,11 +2790,11 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-PGNJHNV6.js",
+          "path": "chunk-B6LMCIZJ.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-PGNJHNV6.js",
+          "path": "chunk-B6LMCIZJ.js",
           "kind": "dynamic-import"
         },
         {
@@ -3299,7 +3315,7 @@
       },
       "bytes": 4105
     },
-    "chunk-PGNJHNV6.js": {
+    "chunk-B6LMCIZJ.js": {
       "imports": [
         {
           "path": "chunk-KMWEJ3RC.js",
@@ -3354,7 +3370,7 @@
       "entryPoint": "src/screens/Mushaf.tsx",
       "inputs": {
         "src/screens/Mushaf.tsx": {
-          "bytesInOutput": 53939
+          "bytesInOutput": 54590
         },
         "src/data/quranPages.json": {
           "bytesInOutput": 4652
@@ -3371,14 +3387,17 @@
         "src/lib/qcfFont.ts": {
           "bytesInOutput": 932
         },
+        "src/lib/reciteAudio.ts": {
+          "bytesInOutput": 3725
+        },
         "src/lib/asr.ts": {
-          "bytesInOutput": 6947
+          "bytesInOutput": 6938
         },
         "src/lib/fbank.ts": {
           "bytesInOutput": 1634
         }
       },
-      "bytes": 6123953
+      "bytes": 6128321
     },
     "chunk-KMWEJ3RC.js": {
       "imports": [],

@@ -13,6 +13,7 @@ import QURAN_LINES_RAW from '../data/quranLines.json';
 import QURAN_CODES_RAW from '../data/quranCodes.json';
 import { ensureQcfFont, prefetchQcfFonts, qcfFamily } from '../lib/qcfFont';
 import { checkRecitation, tokenize, useListen, useMicLevel, wordsMatch, type CheckResult } from '../lib/recite';
+import { useAudioListen } from '../lib/reciteAudio';
 import { mapWords, useLocalReciter } from '../lib/asr';
 import { t } from '../lib/i18n';
 import { OFFLINE_TEXT, isOffline } from '../lib/net';
@@ -562,7 +563,12 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
     const khatmaLeft = Math.max(0, TOTAL_PAGES - khatmaRead);
     const [menu, setMenu] = useState<null | { s: number; a: number; x: number; y: number; w: number; h: number; step: 'listen' | 'reciters' }>(null);
     const [tafsir, setTafsir] = useState<null | { s: number; a: number; status: 'loading' | 'ready' | 'error'; text?: string; span?: string }>(null);
-    const listen = useListen();
+    /* التسميع بقى تسجيل مش مستمع الجهاز: SpeechRecognizer بيقفل جلسته مع أول نفس.
+       لو التسجيل نفسه مش متاح على الجهاز، بنرجع لمسار الجسر القديم بدل ما التسميع يبوظ. */
+    const deviceListen = useListen();
+    const recorderListen = useAudioListen();
+    const [recorderBroken, setRecorderBroken] = useState(false);
+    const listen = recorderBroken ? deviceListen : (recorderListen as unknown as ReturnType<typeof useListen>);
     const audio = useRef<HTMLAudioElement | null>(null);
     const playingRef = useRef(false);
     const frame = useRef<HTMLDivElement | null>(null);
@@ -1292,6 +1298,25 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
         const fromTajweed = tajweed?.[s - 1]?.[a - 1];
         return leafInk(fromTajweed || plainVerse(s, a));
     };
+
+    // the recorder could not open the microphone: fall back to the device bridge
+    useEffect(() => {
+        if (recorderListen.state.status === 'failed') setRecorderBroken(true);
+    }, [recorderListen.state]);
+
+    /* five seconds of silence is not the end of the recitation: show the three words that are
+       due, once, and take the line away as soon as he speaks again */
+    useEffect(() => {
+        if (recorderBroken) return;
+        if (recorderListen.hintDue) {
+            const first = verses[0];
+            const words = plainVerse(first.s, first.a).split(/\s+/).filter(Boolean).slice(0, 3).join(' ');
+            setHifzNote(`${t('واقف شوية؟ أول ٣ كلمات')}: ${words}`);
+            recorderListen.clearHint();
+            return;
+        }
+        if (recorderListen.silentMs === 0) setHifzNote((note) => (note && note.startsWith(t('واقف شوية؟ أول ٣ كلمات')) ? null : note));
+    }, [recorderListen.hintDue, recorderListen.silentMs, recorderBroken, verses]);
 
     // the listening session ends: compare what he recited with the ayat on this page
     useEffect(() => {

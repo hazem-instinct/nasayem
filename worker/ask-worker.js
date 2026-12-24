@@ -34,13 +34,23 @@ function rateLimited(ip, limit = 8) {
     return false;
 }
 
-const cors = {
-    'Access-Control-Allow-Origin': ALLOWED_ORIGIN,
-    'Access-Control-Allow-Methods': 'POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
-    'Access-Control-Max-Age': '86400',
-};
+/* The site is one origin; the Android app serves the same files through WebViewAssetLoader, which
+   has an origin of its own. Both are ours; nothing else is let in. */
+const ALLOWED_ORIGINS = new Set([ALLOWED_ORIGIN, 'https://appassets.androidplatform.net', 'null']);
 
+function corsFor(request) {
+    const origin = request?.headers?.get('Origin') ?? '';
+    const allow = ALLOWED_ORIGINS.has(origin) ? origin : ALLOWED_ORIGIN;
+    return {
+        'Access-Control-Allow-Origin': allow,
+        'Access-Control-Allow-Methods': 'POST, OPTIONS',
+        'Access-Control-Allow-Headers': 'Content-Type',
+        'Access-Control-Max-Age': '86400',
+        Vary: 'Origin',
+    };
+}
+
+let cors = corsFor(null);
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json; charset=utf-8' } });
 
 /** Only what could be wrong is checked: a quote, an attribution, or a reference number.
@@ -416,6 +426,7 @@ async function transcribe(env, body) {
 
 export default {
     async fetch(request, env) {
+        cors = corsFor(request);
         if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
         if (request.method !== 'POST') return json({ error: 'method' }, 405);
         /* ?mode=general is the answer-from-knowledge mode; anything else keeps the strict one the
