@@ -123,7 +123,7 @@ export default function Home() {
             <a href="./download/nasayem.apk" className="deen-listen-entry deen-app-download" download>
                 <span className="deen-listen-entry-text">
                     <span className="deen-listen-entry-title">{t('نزّل التطبيق')}</span>
-                    <span className="deen-listen-entry-sub">{t('نسائم كتطبيق أندرويد ٢٫١٫٠: ودجت المواقيت على الشاشة. أول فتح محتاج نت، وبعد كده بيشتغل على المحتوى اللي اتحمّل.')}</span>
+                    <span className="deen-listen-entry-sub">{t('نسائم كتطبيق أندرويد ٢٫٢٫٠: ودجت المواقيت على الشاشة. أول فتح محتاج نت، وبعد كده بيشتغل على المحتوى اللي اتحمّل.')}</span>
                 </span>
                 <span className="deen-listen-entry-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" width="20" height="20" focusable="false">
