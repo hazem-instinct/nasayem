@@ -1075,8 +1075,39 @@
       ],
       "format": "esm"
     },
+    "src/lib/adhkarAudio.ts": {
+      "bytes": 7373,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/components/AdhkarAudioCard.tsx": {
+      "bytes": 5793,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/components/ui.tsx",
+          "kind": "import-statement",
+          "original": "../components/ui"
+        },
+        {
+          "path": "src/lib/i18n.ts",
+          "kind": "import-statement",
+          "original": "../lib/i18n"
+        },
+        {
+          "path": "src/lib/adhkarAudio.ts",
+          "kind": "import-statement",
+          "original": "../lib/adhkarAudio"
+        }
+      ],
+      "format": "esm"
+    },
     "src/screens/Adhkar.tsx": {
-      "bytes": 6236,
+      "bytes": 6330,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -1107,6 +1138,11 @@
           "path": "src/lib/i18n.ts",
           "kind": "import-statement",
           "original": "../lib/i18n"
+        },
+        {
+          "path": "src/components/AdhkarAudioCard.tsx",
+          "kind": "import-statement",
+          "original": "../components/AdhkarAudioCard"
         }
       ],
       "format": "esm"
@@ -1890,7 +1926,7 @@
       "imports": []
     },
     "src/style.css": {
-      "bytes": 440572,
+      "bytes": 441473,
       "imports": [
         {
           "path": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.4l2.3 5.2 5.3-2.2-2.2 5.3 5.2 2.3-5.2 2.3 2.2 5.3-5.3-2.2L12 21.6l-2.3-5.2-5.3 2.2 2.2-5.3L1.4 11l5.2-2.3-2.2-5.3 5.3 2.2z' fill='none' stroke='%23b5944a' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E",
@@ -2296,7 +2332,7 @@
       },
       "bytes": 21852
     },
-    "chunk-RKA6YPV5.js": {
+    "chunk-3SCJOPKP.js": {
       "imports": [
         {
           "path": "chunk-L642HH7I.js",
@@ -2329,10 +2365,16 @@
       "entryPoint": "src/screens/Adhkar.tsx",
       "inputs": {
         "src/screens/Adhkar.tsx": {
-          "bytesInOutput": 5203
+          "bytesInOutput": 5235
+        },
+        "src/components/AdhkarAudioCard.tsx": {
+          "bytesInOutput": 3433
+        },
+        "src/lib/adhkarAudio.ts": {
+          "bytesInOutput": 4856
         }
       },
-      "bytes": 5488
+      "bytes": 13809
     },
     "chunk-3PD67F33.js": {
       "imports": [
@@ -2704,7 +2746,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-RKA6YPV5.js",
+          "path": "chunk-3SCJOPKP.js",
           "kind": "dynamic-import"
         },
         {
@@ -3722,10 +3764,10 @@
       ],
       "inputs": {
         "src/style.css": {
-          "bytesInOutput": 398059
+          "bytesInOutput": 398740
         }
       },
-      "bytes": 398060
+      "bytes": 398741
     }
   }
 }

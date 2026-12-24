@@ -4,6 +4,7 @@ import { Link } from '../shim';
 import { ar } from '../lib/format';
 import { ADHKAR } from '../data';
 import { t } from '../lib/i18n';
+import AdhkarAudioCard from '../components/AdhkarAudioCard';
 
 type Part = 'morning' | 'evening';
 
@@ -61,6 +62,8 @@ export default function Adhkar() {
                     </span>
                 </Link>
             ) : null}
+
+            <AdhkarAudioCard />
 
             <Card>
                 <CardTitle hint={`${ar(done)} ${t('من')} ${ar(items.length)}`}>

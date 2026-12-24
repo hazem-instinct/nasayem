@@ -5959,3 +5959,15 @@ body.deen-focusing .deen-shell {
     vertical-align: -0.32em;
     line-height: 1;
 }
+
+/* الأذكار بصوت شيخ: بطاقة تنزيل لكل جلسة، والحجم قبل ما ينزّل */
+.deen-adhkar-audio { display: flex; flex-direction: column; gap: 12px; margin: 12px 0; }
+.deen-adhkar-track { border: 1px solid var(--deen-line, #2a3a35); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.deen-adhkar-track-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.deen-adhkar-sheikh { font-weight: 700; }
+.deen-adhkar-session { font-size: 13px; opacity: 0.8; }
+.deen-adhkar-meta { display: flex; gap: 14px; font-size: 13px; opacity: 0.85; }
+.deen-adhkar-ok { color: #2f6b5e; font-weight: 700; }
+.deen-adhkar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.deen-adhkar-source { font-size: 12px; opacity: 0.75; margin: 0; }
+.deen-adhkar-source a { color: inherit; text-decoration: underline; }
