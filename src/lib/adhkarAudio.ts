@@ -80,7 +80,9 @@ export function sheikhOf(trackId: string): SheikhId {
 
 export function readSheikh(): SheikhId {
     try {
-        return localStorage.getItem(SHEIKH_KEY) === 'abbad' ? 'abbad' : 'alafasy';
+        const raw = localStorage.getItem(SHEIKH_KEY);
+        /* stored as JSON: the app's storage repair drops any deen.* key it cannot parse */
+        return raw && JSON.parse(raw) === 'abbad' ? 'abbad' : 'alafasy';
     } catch {
         return 'alafasy';
     }
@@ -88,7 +90,7 @@ export function readSheikh(): SheikhId {
 
 export function writeSheikh(id: SheikhId) {
     try {
-        localStorage.setItem(SHEIKH_KEY, id);
+        localStorage.setItem(SHEIKH_KEY, JSON.stringify(id));
     } catch {
         /* private mode: the list still follows the default */
     }

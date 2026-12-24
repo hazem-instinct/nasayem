@@ -1076,7 +1076,7 @@
       "format": "esm"
     },
     "src/lib/adhkarAudio.ts": {
-      "bytes": 8816,
+      "bytes": 8968,
       "imports": [],
       "format": "esm"
     },
@@ -2342,10 +2342,10 @@
       },
       "bytes": 21852
     },
-    "chunk-Q63RPHWK.js": {
+    "chunk-NSZILPJE.js": {
       "imports": [
         {
-          "path": "chunk-HEPSFYYU.js",
+          "path": "chunk-ZPUDQYZO.js",
           "kind": "import-statement"
         },
         {
@@ -2387,10 +2387,10 @@
       },
       "bytes": 9919
     },
-    "chunk-XLGMUJIQ.js": {
+    "chunk-GQL6KRX6.js": {
       "imports": [
         {
-          "path": "chunk-HEPSFYYU.js",
+          "path": "chunk-ZPUDQYZO.js",
           "kind": "import-statement"
         },
         {
@@ -2425,7 +2425,7 @@
       },
       "bytes": 7330
     },
-    "chunk-HEPSFYYU.js": {
+    "chunk-ZPUDQYZO.js": {
       "imports": [],
       "exports": [
         "a",
@@ -2445,10 +2445,10 @@
       ],
       "inputs": {
         "src/lib/adhkarAudio.ts": {
-          "bytesInOutput": 5560
+          "bytesInOutput": 5599
         }
       },
-      "bytes": 5667
+      "bytes": 5706
     },
     "chunk-NSPJ2SCX.js": {
       "imports": [
@@ -2786,11 +2786,11 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-Q63RPHWK.js",
+          "path": "chunk-NSZILPJE.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-XLGMUJIQ.js",
+          "path": "chunk-GQL6KRX6.js",
           "kind": "dynamic-import"
         },
         {
