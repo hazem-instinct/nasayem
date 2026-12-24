@@ -60,10 +60,18 @@ const DHIKR = ['لا إله إلا الله', 'اللهم صلّ على محمد
 /** A screen whose own code fails to arrive leaves an empty page: the shell and the footer with
  *  nothing between them, and the tabs look dead because every screen they open is missing too.
  *  This says what happened and offers a reload that skips the service worker's copy. */
-class ScreenBoundary extends React.Component<{ children: React.ReactNode }, { failed: boolean }> {
-    state = { failed: false };
-    static getDerivedStateFromError() {
-        return { failed: true };
+class ScreenBoundary extends React.Component<{ children: React.ReactNode }, { failed: boolean; reason: string }> {
+    state = { failed: false, reason: '' };
+    static getDerivedStateFromError(error: unknown) {
+        return { failed: true, reason: String((error as Error)?.message ?? error).slice(0, 160) };
+    }
+    componentDidCatch(error: unknown) {
+        /* what actually broke, so a report from a phone can name it instead of guessing */
+        try {
+            console.error('nasayem screen failed', error);
+        } catch {
+            /* nothing to log to */
+        }
     }
     render() {
         if (!this.state.failed) return this.props.children;
@@ -72,6 +80,9 @@ class ScreenBoundary extends React.Component<{ children: React.ReactNode }, { fa
                 <p className="deen-screen-fail-title">{t('القسم ده ما فتحش')}</p>
                 <p className="deen-screen-fail-sub">
                     {t('غالبًا النت قطع وهو بينزل. جرّب تاني، ولو فضل كده اقفل التطبيق وافتحه من جديد.')}
+                </p>
+                <p className="deen-screen-fail-sub" dir="ltr" style={{ opacity: 0.6, fontSize: 12 }}>
+                    {`${APP_VERSION} · ${this.state.reason || 'unknown'}`}
                 </p>
                 <button
                     type="button"
@@ -314,12 +325,17 @@ function AppInner() {
 /** Last line of defence: if a screen throws while drawing, say so in Arabic and offer the way
  *  back, instead of leaving an empty page. The khatma, the bookmark and the tasbih are not
  *  touched: only the settings that failed to read are cleared. */
-class BootBoundary extends React.Component<{ children: React.ReactNode }, { failed: boolean; retried: boolean }> {
-    state = { failed: false, retried: false };
-    static getDerivedStateFromError() {
-        return { failed: true };
+class BootBoundary extends React.Component<{ children: React.ReactNode }, { failed: boolean; retried: boolean; reason: string }> {
+    state = { failed: false, retried: false, reason: '' };
+    static getDerivedStateFromError(error: unknown) {
+        return { failed: true, reason: String((error as Error)?.message ?? error).slice(0, 160) };
     }
-    componentDidCatch() {
+    componentDidCatch(error: unknown) {
+        try {
+            console.error('nasayem boot failed', error);
+        } catch {
+            /* nothing to log to */
+        }
         /* A crash is usually a stored value with a shape this build cannot read. Repair it and
            draw again once; the message is only for a crash that survives that. */
         if (this.state.retried) return;
@@ -343,6 +359,9 @@ class BootBoundary extends React.Component<{ children: React.ReactNode }, { fail
         return (
             <div className="deen-boot-fail" dir="rtl">
                 <h1>{'التطبيق ما فتحش'}</h1>
+                <p dir="ltr" style={{ opacity: 0.6, fontSize: 12 }}>
+                    {`${APP_VERSION} · ${this.state.reason || 'unknown'}`}
+                </p>
                 <p>{'في حاجة في البيانات المحفوظة على تليفونك من نسخة قديمة. الزرار بيصلّحها من غير ما يمسح الختمة ولا التسبيح ولا العلامة.'}</p>
                 <button type="button" onClick={clear}>
                     {'صلّح وحاول تاني'}

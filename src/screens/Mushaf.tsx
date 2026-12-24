@@ -1310,6 +1310,7 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
         if (recorderBroken) return;
         if (recorderListen.hintDue) {
             const first = verses[0];
+            if (!first) return;
             const words = plainVerse(first.s, first.a).split(/\s+/).filter(Boolean).slice(0, 3).join(' ');
             setHifzNote(`${t('واقف شوية؟ أول ٣ كلمات')}: ${words}`);
             recorderListen.clearHint();
