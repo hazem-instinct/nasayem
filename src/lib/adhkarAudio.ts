@@ -64,6 +64,37 @@ export const TRACKS: AdhkarTrack[] = [
 
 export const trackById = (id: string) => TRACKS.find((track) => track.id === id) ?? null;
 
+/** Which sheikh the reader chose last: the written list follows his order. */
+export type SheikhId = 'alafasy' | 'abbad';
+
+export const SHEIKH_NAMES: Record<SheikhId, string> = {
+    alafasy: 'مشاري راشد العفاسي',
+    abbad: 'فارس عبّاد',
+};
+
+const SHEIKH_KEY = 'deen.adhkar.sheikh.v1';
+
+export function sheikhOf(trackId: string): SheikhId {
+    return trackId.startsWith('abbad') ? 'abbad' : 'alafasy';
+}
+
+export function readSheikh(): SheikhId {
+    try {
+        return localStorage.getItem(SHEIKH_KEY) === 'abbad' ? 'abbad' : 'alafasy';
+    } catch {
+        return 'alafasy';
+    }
+}
+
+export function writeSheikh(id: SheikhId) {
+    try {
+        localStorage.setItem(SHEIKH_KEY, id);
+    } catch {
+        /* private mode: the list still follows the default */
+    }
+    emit();
+}
+
 const CACHE = 'deen-adhkar-audio-v1';
 
 type State = { stored: boolean; progress: number; busy: boolean };

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Card, CardTitle, Note } from '../components/ui';
 import { t } from '../lib/i18n';
-import { TRACKS, download, durationLabel, playableUrl, readPositions, remove, sizeLabel, subscribe, trackState, writePosition } from '../lib/adhkarAudio';
+import { TRACKS, download, durationLabel, playableUrl, readPositions, remove, sheikhOf, sizeLabel, subscribe, trackState, writePosition, writeSheikh } from '../lib/adhkarAudio';
 
 /** الأذكار بصوت شيخ: a download card per session, and one player that keeps its place. */
 export default function AdhkarAudioCard() {
@@ -14,6 +14,7 @@ export default function AdhkarAudioCard() {
     React.useEffect(() => subscribe(() => force((n) => n + 1)), []);
 
     const play = async (id: string) => {
+        writeSheikh(sheikhOf(id));
         if (playing === id) {
             audio.current?.pause();
             setPlaying(null);
@@ -61,7 +62,10 @@ export default function AdhkarAudioCard() {
                                         type="button"
                                         className="deen-button"
                                         disabled={state.busy}
-                                        onClick={() => void download(track.id)}
+                                        onClick={() => {
+                                            writeSheikh(sheikhOf(track.id));
+                                            void download(track.id);
+                                        }}
                                     >
                                         {state.busy ? `${t('بنزّل')} ${Math.round(state.progress * 100)}%` : t('نزّل')}
                                     </button>

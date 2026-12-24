@@ -1,10 +1,11 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { Card, CardTitle, Note, RouteTabs } from '../components/ui';
 import { Link } from '../shim';
 import { ar } from '../lib/format';
 import { ADHKAR } from '../data';
 import { t } from '../lib/i18n';
 import AdhkarAudioCard from '../components/AdhkarAudioCard';
+import { SHEIKH_NAMES, readSheikh, subscribe, type SheikhId } from '../lib/adhkarAudio';
 
 type Part = 'morning' | 'evening';
 
@@ -12,20 +13,28 @@ export default function Adhkar() {
     /* Morning before mid-afternoon, evening after: he opens it once and it is already on the
        list that belongs to the hour. */
     const [part, setPart] = useState<Part>(() => (new Date().getHours() < 15 ? 'morning' : 'evening'));
-    const [counts, setCounts] = useState<Record<Part, number[]>>(() => ({
-        morning: ADHKAR.morning.map(() => 0),
-        evening: ADHKAR.evening.map(() => 0),
-    }));
+    /* الترتيب بيتبع الشيخ المختار في بطاقة الصوت، والافتراضي العفاسي */
+    const [sheikh, setSheikh] = useState<SheikhId>(readSheikh);
+    const [counts, setCounts] = useState<Record<string, number[]>>({});
+
+    useEffect(() => subscribe(() => setSheikh(readSheikh())), []);
 
     const hour = new Date().getHours();
     const midday = hour >= 10 && hour < 15;
-    const items = part === 'morning' ? ADHKAR.morning : ADHKAR.evening;
-    const current = counts[part];
+    const lists = sheikh === 'abbad'
+        ? { morning: ADHKAR.morningAbbad, evening: ADHKAR.eveningAbbad }
+        : { morning: ADHKAR.morning, evening: ADHKAR.evening };
+    const items = part === 'morning' ? lists.morning : lists.evening;
+    const listKey = `${sheikh}:${part}`;
+    const current = counts[listKey] ?? items.map(() => 0);
     const done = items.filter((item, index) => current[index] >= item.repeat).length;
 
     const tap = (index: number) => {
         const repeat = items[index].repeat;
-        setCounts((all) => ({ ...all, [part]: all[part].map((value, position) => (position === index ? Math.min(repeat, value + 1) : value)) }));
+        setCounts((all) => {
+            const base = all[listKey] ?? items.map(() => 0);
+            return { ...all, [listKey]: base.map((value, position) => (position === index ? Math.min(repeat, value + 1) : value)) };
+        });
     };
 
     return (
@@ -71,10 +80,10 @@ export default function Adhkar() {
                 </CardTitle>
                 <div className="deen-chips" role="group" aria-label={t('صباح أم مساء')}>
                     <button type="button" className={`deen-chip ${part === 'morning' ? 'is-on' : ''}`} aria-pressed={part === 'morning'} onClick={() => setPart('morning')}>
-                        {t('الصباح')} · {ar(ADHKAR.morning.length)}
+                        {t('الصباح')} · {ar(lists.morning.length)}
                     </button>
                     <button type="button" className={`deen-chip ${part === 'evening' ? 'is-on' : ''}`} aria-pressed={part === 'evening'} onClick={() => setPart('evening')}>
-                        {t('المساء')} · {ar(ADHKAR.evening.length)}
+                        {t('المساء')} · {ar(lists.evening.length)}
                     </button>
                 </div>
                 <div className="deen-bar">
@@ -85,6 +94,7 @@ export default function Adhkar() {
                         ? t('أذكار الصباح بلفظها، من بعد الفجر إلى الضحى. اضغط على الذكر بعد كل مرة.')
                         : t('أذكار المساء بلفظها، من بعد العصر إلى المغرب. اضغط على الذكر بعد كل مرة.')}
                 </Note>
+                <Note>{`${t('الترتيب على ترتيب تسجيل الشيخ المختار')}: ${t(SHEIKH_NAMES[sheikh])}`}</Note>
             </Card>
 
             <div className="deen-adhkar">
@@ -93,7 +103,7 @@ export default function Adhkar() {
                     const finished = count >= item.repeat;
                     const startsExtras = Boolean(item.extra) && !(items[index - 1] && items[index - 1].extra);
                     return (
-                        <Fragment key={`${part}-${index}`}>
+                        <Fragment key={`${listKey}-${index}`}>
                             {startsExtras ? <div className="deen-adhkar-title">{t('أذكار زيادة مش في التسجيل')}</div> : null}
                             {item.hint ? <div className="deen-adhkar-hint">{t(item.hint)}</div> : null}
                             <button
@@ -116,7 +126,7 @@ export default function Adhkar() {
                 <CardTitle>{t('المصدر')}</CardTitle>
                 <Note>{ADHKAR.source}{t('، باب أذكار الصباح والمساء.')} {t(ADHKAR.note)}</Note>
                 <div className="deen-row-actions">
-                    <button type="button" className="deen-button is-quiet" onClick={() => setCounts((all) => ({ ...all, [part]: items.map(() => 0) }))}>
+                    <button type="button" className="deen-button is-quiet" onClick={() => setCounts((all) => ({ ...all, [listKey]: items.map(() => 0) }))}>
                         {t('ابدأ من جديد')}
                     </button>
                 </div>

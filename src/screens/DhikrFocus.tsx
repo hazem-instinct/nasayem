@@ -4,6 +4,7 @@ import { useParams } from 'react-router-dom';
 import { ar } from '../lib/format';
 import { ADHKAR, DUAS } from '../data';
 import { t, t2 } from '../lib/i18n';
+import { readSheikh } from '../lib/adhkarAudio';
 
 /* ذكر واحد في الشاشة، بالشكل اللي حازم بعته: كارت أخضر غامق، إطار ذهبي رفيع، نص كبير مشكّل،
    وسيلويت مسجد مرسوم. بيتنقل لوحده كل ٦٠ ثانية، وبيقف أول ما يلمس الشاشة عشان يعدّ. */
@@ -26,8 +27,11 @@ function duaItems(): Item[] {
 }
 
 function itemsFor(kind: Kind): Item[] {
-    if (kind === 'morning') return ADHKAR.morning.map((item) => ({ text: item.text, repeat: item.repeat }));
-    if (kind === 'evening') return ADHKAR.evening.map((item) => ({ text: item.text, repeat: item.repeat }));
+    const abbad = readSheikh() === 'abbad';
+    const morning = abbad ? ADHKAR.morningAbbad : ADHKAR.morning;
+    const evening = abbad ? ADHKAR.eveningAbbad : ADHKAR.evening;
+    if (kind === 'morning') return morning.map((item) => ({ text: item.text, repeat: item.repeat }));
+    if (kind === 'evening') return evening.map((item) => ({ text: item.text, repeat: item.repeat }));
     return duaItems();
 }
 

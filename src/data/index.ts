@@ -3,10 +3,17 @@ import adhkarRaw from './adhkar.json';
 import duasRaw from './duas.json';
 
 export type Surah = { n: number; name: string; count: number; ayahs: string[]; basmala: string | null };
-export type Dhikr = { text: string; repeat: number; intro?: string; note?: string; source?: string };
+export type Dhikr = { text: string; repeat: number; intro?: string; note?: string; source?: string; hint?: string; extra?: boolean };
 
 export const SURAHS = (quranRaw as { surahs: Surah[] }).surahs;
-export const ADHKAR = adhkarRaw as { source: string; note: string; morning: Dhikr[]; evening: Dhikr[] };
+export const ADHKAR = adhkarRaw as {
+    source: string;
+    note: string;
+    morning: Dhikr[];
+    evening: Dhikr[];
+    morningAbbad: Dhikr[];
+    eveningAbbad: Dhikr[];
+};
 export const DUAS = duasRaw as { source: string; chapters: { id: number; title: string; items: Dhikr[] }[] };
 
 export function surahByNumber(number: number): Surah {
