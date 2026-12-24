@@ -406,7 +406,7 @@
       "format": "esm"
     },
     "src/screens/Home.tsx": {
-      "bytes": 12274,
+      "bytes": 12285,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -2843,7 +2843,7 @@
           "bytesInOutput": 3157
         },
         "src/screens/Home.tsx": {
-          "bytesInOutput": 10094
+          "bytesInOutput": 10125
         },
         "src/components/PrayerAudioCard.tsx": {
           "bytesInOutput": 6221
@@ -2864,7 +2864,7 @@
           "bytesInOutput": 0
         }
       },
-      "bytes": 44002
+      "bytes": 44033
     },
     "chunk-3VH3GU4L.js": {
       "imports": [
