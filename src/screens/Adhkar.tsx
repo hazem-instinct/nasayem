@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { Fragment, useState } from 'react';
 import { Card, CardTitle, Note, RouteTabs } from '../components/ui';
 import { Link } from '../shim';
 import { ar } from '../lib/format';
@@ -91,19 +91,23 @@ export default function Adhkar() {
                 {items.map((item, index) => {
                     const count = current[index];
                     const finished = count >= item.repeat;
+                    const startsExtras = Boolean(item.extra) && !(items[index - 1] && items[index - 1].extra);
                     return (
-                        <button
-                            key={`${part}-${index}`}
-                            type="button"
-                            className={`deen-dhikr ${finished ? 'is-done' : ''}`}
-                            onClick={() => tap(index)}
-                            aria-label={`${item.text.slice(0, 30)}${t('… اضغط للعدّ')}`}
-                        >
-                            <span className="deen-dhikr-text">{item.text}</span>
-                            <span className="deen-dhikr-count">
-                                {item.repeat > 1 ? `${ar(count)} ${t('من')} ${ar(item.repeat)}` : finished ? t('تم') : t('اضغط للعدّ')}
-                            </span>
-                        </button>
+                        <Fragment key={`${part}-${index}`}>
+                            {startsExtras ? <div className="deen-adhkar-title">{t('أذكار زيادة مش في التسجيل')}</div> : null}
+                            {item.hint ? <div className="deen-adhkar-hint">{t(item.hint)}</div> : null}
+                            <button
+                                type="button"
+                                className={`deen-dhikr ${finished ? 'is-done' : ''}`}
+                                onClick={() => tap(index)}
+                                aria-label={`${item.text.slice(0, 30)}${t('… اضغط للعدّ')}`}
+                            >
+                                <span className="deen-dhikr-text">{item.text}</span>
+                                <span className="deen-dhikr-count">
+                                    {item.repeat > 1 ? `${ar(count)} ${t('من')} ${ar(item.repeat)}` : finished ? t('تم') : t('اضغط للعدّ')}
+                                </span>
+                            </button>
+                        </Fragment>
                     );
                 })}
             </div>

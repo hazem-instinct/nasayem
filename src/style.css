@@ -5971,3 +5971,6 @@ body.deen-focusing .deen-shell {
 .deen-adhkar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .deen-adhkar-source { font-size: 12px; opacity: 0.75; margin: 0; }
 .deen-adhkar-source a { color: inherit; text-decoration: underline; }
+
+.deen-adhkar-title { margin: 18px 0 6px; font-weight: 700; font-size: 15px; opacity: 0.9; }
+.deen-adhkar-hint { margin: 0 0 8px; font-size: 13px; line-height: 1.6; opacity: 0.75; }

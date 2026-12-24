@@ -342,6 +342,8 @@ const EN: Record<string, string> = {
     'الصباح': "Morning",
     'المساء': "Evening",
     'صباح أم مساء': "Morning or evening",
+    'أذكار زيادة مش في التسجيل': "More adhkar, not in the recording",
+    'التسجيل بيلفّ السور الثلاثة ثلاث لفّات ورا بعض: الإخلاص ثم الفلق ثم الناس، وبعدين يبدأ من الإخلاص تاني': "In the recording the three surahs are said three rounds in a row: al-Ikhlas, then al-Falaq, then an-Nas, then back to al-Ikhlas.",
     'أذكار الصباح بلفظها، من بعد الفجر إلى الضحى. اضغط على الذكر بعد كل مرة.': "The morning adhkar in their own wording, from after Fajr to mid-morning. Tap each one as you say it.",
     'أذكار المساء بلفظها، من بعد العصر إلى المغرب. اضغط على الذكر بعد كل مرة.': "The evening adhkar in their own wording, from after Asr to Maghrib. Tap each one as you say it.",
     'حصن المسلم، باب أذكار الصباح والمساء.': "Hisn al-Muslim, the chapter on morning and evening adhkar.",
