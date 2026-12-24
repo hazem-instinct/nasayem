@@ -14,13 +14,21 @@ const MAX_QUESTION = 400;
 const MAX_PASSAGES = 6;
 const MAX_PASSAGE_CHARS = 600;
 
+/* The tasmee path: a short recording goes to the model and comes back as Arabic text. */
+const ASR_MIME = ['audio/webm', 'audio/mp4', 'audio/aac', 'audio/mpeg', 'audio/mp3', 'audio/ogg', 'audio/wav'];
+const MAX_AUDIO_B64 = 2_400_000;
+const ASR_PROMPT =
+    'اكتب بالحروف العربية كل اللي اتقال في التسجيل ده بالظبط، من غير أي شرح ولا تعليق ولا ترقيم. ' +
+    'لو التسجيل فيه صمت أو مفيش كلام، ارجع بسطر فاضي. لو الكلام تلاوة قرآن، اكتب الكلمات زي ما اتقالت ' +
+    'من غير تشكيل ومن غير تصحيح للآية: متزوّدش كلمة مش مسموعة ومتصلّحش كلمة غلط.';
+
 const hits = new Map();
 
-function rateLimited(ip) {
+function rateLimited(ip, limit = 8) {
     const now = Date.now();
     const window = 60_000;
     const list = (hits.get(ip) ?? []).filter((at) => now - at < window);
-    if (list.length >= 8) return true;
+    if (list.length >= limit) return true;
     list.push(now);
     hits.set(ip, list);
     return false;
@@ -373,6 +381,39 @@ function validateGeneral(answer, passages) {
     return { kept, dropped };
 }
 
+/** One recorded segment in, the Arabic that was said out. No checking, no tidying: the app
+ *  compares it with the ayah itself, and a corrected word here would hide a mistake there. */
+async function transcribe(env, body) {
+    const audio = typeof body?.audio === 'string' ? body.audio : '';
+    const mime = String(body?.mime ?? 'audio/webm').split(';')[0].trim();
+    if (!audio) return json({ error: 'no-audio' }, 400);
+    if (audio.length > MAX_AUDIO_B64) return json({ error: 'too-big' }, 413);
+    if (!ASR_MIME.includes(mime)) return json({ error: 'bad-mime', mime }, 415);
+    try {
+        const response = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${env.GEMINI_API_KEY}`,
+            {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    contents: [{ role: 'user', parts: [{ text: ASR_PROMPT }, { inline_data: { mime_type: mime, data: audio } }] }],
+                    generationConfig: { temperature: 0, maxOutputTokens: 400 },
+                }),
+            },
+        );
+        if (!response.ok) return json({ error: 'upstream', status: response.status }, 502);
+        const data = await response.json().catch(() => null);
+        const text = (data?.candidates?.[0]?.content?.parts ?? [])
+            .map((part) => part.text ?? '')
+            .join(' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+        return json({ text });
+    } catch (error) {
+        return json({ error: 'network', detail: String(error).slice(0, 120) }, 502);
+    }
+}
+
 export default {
     async fetch(request, env) {
         if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
@@ -384,7 +425,9 @@ export default {
         if (!env.GEMINI_API_KEY) return json({ error: 'no-key' }, 500);
 
         const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
-        if (rateLimited(ip)) return json({ error: 'rate', fallback: true }, 429);
+        /* a tasmee session sends a segment every 8-12 seconds, so that path gets a wider window
+           than a question typed by hand */
+        if (rateLimited(ip, mode === 'asr' ? 20 : 8)) return json({ error: 'rate', fallback: true }, 429);
 
         let body;
         try {
@@ -392,6 +435,7 @@ export default {
         } catch {
             return json({ error: 'bad-json' }, 400);
         }
+        if (mode === 'asr') return transcribe(env, body);
         const question = String(body?.question ?? '').slice(0, MAX_QUESTION).trim();
         const passages = (Array.isArray(body?.passages) ? body.passages : [])
             .slice(0, MAX_PASSAGES)
