@@ -1076,7 +1076,7 @@
       "format": "esm"
     },
     "src/lib/adhkarAudio.ts": {
-      "bytes": 7373,
+      "bytes": 8002,
       "imports": [],
       "format": "esm"
     },
@@ -2332,7 +2332,7 @@
       },
       "bytes": 21852
     },
-    "chunk-CCQPCICG.js": {
+    "chunk-BN62Y2I5.js": {
       "imports": [
         {
           "path": "chunk-L642HH7I.js",
@@ -2371,10 +2371,10 @@
           "bytesInOutput": 3452
         },
         "src/lib/adhkarAudio.ts": {
-          "bytesInOutput": 4856
+          "bytesInOutput": 5138
         }
       },
-      "bytes": 13828
+      "bytes": 14110
     },
     "chunk-3PD67F33.js": {
       "imports": [
@@ -2746,7 +2746,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-CCQPCICG.js",
+          "path": "chunk-BN62Y2I5.js",
           "kind": "dynamic-import"
         },
         {

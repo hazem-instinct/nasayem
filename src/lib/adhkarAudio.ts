@@ -14,6 +14,8 @@ export type AdhkarTrack = {
     session: 'صباح' | 'مساء' | 'الصباح والمساء';
     title: string;
     file: string;
+    /** the same file on the live site: the copy inside the APK may not carry it */
+    remote: string;
     bytes: number;
     seconds: number;
     /** where the recording comes from, shown under the track */
@@ -28,6 +30,7 @@ export const TRACKS: AdhkarTrack[] = [
         session: 'الصباح',
         title: 'أذكار الصباح — بصوت الشيخ مشاري راشد العفاسي',
         file: './assets/adhkar/alafasy-sabah.mp3',
+        remote: 'https://hazem-instinct.github.io/nasayem/assets/adhkar/alafasy-sabah.mp3',
         bytes: 13797400,
         seconds: 1150,
         source: 'أرشيف الإنترنت (archive.org) — نسخة أذكار الصباح والمساء للشيخ مشاري العفاسي',
@@ -39,6 +42,7 @@ export const TRACKS: AdhkarTrack[] = [
         session: 'المساء',
         title: 'أذكار المساء — بصوت الشيخ مشاري راشد العفاسي',
         file: './assets/adhkar/alafasy-masaa.mp3',
+        remote: 'https://hazem-instinct.github.io/nasayem/assets/adhkar/alafasy-masaa.mp3',
         bytes: 15589504,
         seconds: 1299,
         source: 'أرشيف الإنترنت (archive.org) — نسخة أذكار الصباح والمساء للشيخ مشاري العفاسي',
@@ -50,6 +54,7 @@ export const TRACKS: AdhkarTrack[] = [
         session: 'الصباح والمساء',
         title: 'أذكار الصباح والمساء — بصوت الشيخ فارس عبّاد',
         file: './assets/adhkar/abbad-sabah-masaa.mp3',
+        remote: 'https://hazem-instinct.github.io/nasayem/assets/adhkar/abbad-sabah-masaa.mp3',
         bytes: 29939192,
         seconds: 2495,
         source: 'أرشيف الإنترنت (archive.org) — أذكار الصباح والمساء بصوت الشيخ فارس عبّاد',
@@ -110,7 +115,10 @@ export async function download(id: string) {
     if (!track || trackState(id).busy) return;
     set(id, { busy: true, progress: 0 });
     try {
-        const response = await fetch(track.file);
+        /* inside the APK the site is served from the package's own assets, so a track the
+           package does not carry is missing locally: take it from the live site instead */
+        let response = await fetch(track.file);
+        if (!response.ok) response = await fetch(track.remote);
         if (!response.ok) throw new Error('fetch');
         /* read it in chunks so the bar moves instead of freezing */
         const total = Number(response.headers.get('content-length') || track.bytes);
