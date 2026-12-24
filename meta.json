@@ -784,7 +784,7 @@
       "format": "esm"
     },
     "src/lib/recite.ts": {
-      "bytes": 24419,
+      "bytes": 27028,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -2722,11 +2722,11 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-HZMA2K5L.js",
+          "path": "chunk-R5EY7WEU.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-Z5JPRPV3.js",
+          "path": "chunk-LBHBQFXP.js",
           "kind": "dynamic-import"
         },
         {
@@ -2734,11 +2734,11 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-HZMA2K5L.js",
+          "path": "chunk-R5EY7WEU.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-HZMA2K5L.js",
+          "path": "chunk-R5EY7WEU.js",
           "kind": "dynamic-import"
         },
         {
@@ -3259,7 +3259,7 @@
       },
       "bytes": 4105
     },
-    "chunk-HZMA2K5L.js": {
+    "chunk-R5EY7WEU.js": {
       "imports": [
         {
           "path": "chunk-KMWEJ3RC.js",
@@ -3270,7 +3270,7 @@
           "kind": "import-statement"
         },
         {
-          "path": "chunk-NNEBD6MB.js",
+          "path": "chunk-62YWIEU3.js",
           "kind": "import-statement"
         },
         {
@@ -3368,10 +3368,10 @@
       },
       "bytes": 2367
     },
-    "chunk-Z5JPRPV3.js": {
+    "chunk-LBHBQFXP.js": {
       "imports": [
         {
-          "path": "chunk-NNEBD6MB.js",
+          "path": "chunk-62YWIEU3.js",
           "kind": "import-statement"
         },
         {
@@ -3418,7 +3418,7 @@
       },
       "bytes": 12793
     },
-    "chunk-NNEBD6MB.js": {
+    "chunk-62YWIEU3.js": {
       "imports": [
         {
           "path": "chunk-E7ON7U3H.js",
@@ -3435,10 +3435,10 @@
       ],
       "inputs": {
         "src/lib/recite.ts": {
-          "bytesInOutput": 10196
+          "bytesInOutput": 10805
         }
       },
-      "bytes": 10294
+      "bytes": 10903
     },
     "chunk-USN6VK5K.js": {
       "imports": [],

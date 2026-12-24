@@ -222,6 +222,8 @@ export function useRecitation(verse: string) {
     const verseRef = useRef(verse);
     verseRef.current = verse;
 
+    const stopped = useRef(false);
+
     const clearTimer = () => {
         if (timer.current !== null) {
             window.clearTimeout(timer.current);
@@ -240,6 +242,7 @@ export function useRecitation(verse: string) {
     }, []);
 
     const stop = useCallback(() => {
+        stopped.current = true;
         clearTimer();
         try {
             recognition.current?.stop();
@@ -274,6 +277,7 @@ export function useRecitation(verse: string) {
             return;
         }
         heard.current = '';
+        stopped.current = false;
         const next = new Ctor();
         next.lang = 'ar-EG';
         next.continuous = true;
@@ -305,7 +309,7 @@ export function useRecitation(verse: string) {
                 return;
             }
             if (code === 'no-speech') {
-                close('');
+                /* a breath is not the end of the ayah: the session is opened again below */
                 return;
             }
             if (code === 'aborted') {
@@ -322,7 +326,22 @@ export function useRecitation(verse: string) {
                         : 'التعرف على الكلام وقف. جرّب تاني، أو استخدم «سجّل صوتك» واسمع نفسك.',
             });
         };
-        next.onend = () => close(heard.current);
+        next.onend = () => {
+            if (stopped.current) {
+                close(heard.current);
+                return;
+            }
+            /* the browser's recognizer ends on silence; the attempt continues where it stopped */
+            window.setTimeout(() => {
+                if (stopped.current || closed) return;
+                try {
+                    next.start();
+                    setState({ status: 'listening', interim: interimRef.current, heard: heard.current.trim() });
+                } catch {
+                    close(heard.current);
+                }
+            }, 150);
+        };
         recognition.current = next;
         try {
             next.start();
@@ -452,12 +471,25 @@ export function useListen() {
                         return;
                     }
                     if (code === 'no-speech') return;
+                    /* the session is between restarts, or the device refused to reopen it yet:
+                       wait a moment and start it again instead of ending the recitation */
+                    if (!stopped.current && (code === 'busy' || code === 'not-visible' || code === 'timeout')) {
+                        window.setTimeout(() => restart(), 400);
+                        return;
+                    }
                     detach();
                     clearTimer();
                     setState({ status: 'failed', message: 'التعرف على الكلام وقف على الجهاز. جرّب تاني.' });
                     return;
                 }
                 if (type === 'stopped') {
+                    /* the device's recognizer closes its own session when the reader takes a
+                       breath or goes quiet for a moment. That is not the end of the recitation:
+                       open a new session and keep every word already heard. */
+                    if (!stopped.current) {
+                        restart();
+                        return;
+                    }
                     detach();
                     clearTimer();
                     const text = fullText();
@@ -468,6 +500,25 @@ export function useListen() {
             function detach() {
                 window.removeEventListener('nasayem-speech', onEvent);
                 bridgeEvents.current = null;
+            }
+            /* a short pause so the native side has finished closing the last session before it
+               is asked for a new one; the wait never ends the recitation on its own */
+            function restart() {
+                if (stopped.current || !bridgeEvents.current) return;
+                window.setTimeout(() => {
+                    if (stopped.current || !bridgeEvents.current) return;
+                    try {
+                        bridge.start('ar-EG');
+                        setState({ status: 'listening', interim: interimRef.current, heard: heard.current.trim() });
+                    } catch {
+                        /* the bridge is gone: keep what was heard rather than losing it */
+                        detach();
+                        clearTimer();
+                        const text = fullText();
+                        interimRef.current = '';
+                        setState(text ? { status: 'heard', transcript: text } : { status: 'empty' });
+                    }
+                }, 150);
             }
             bridgeEvents.current = detach;
             window.addEventListener('nasayem-speech', onEvent);
