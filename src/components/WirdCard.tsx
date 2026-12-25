@@ -6,64 +6,63 @@ import { t, t2 } from '../lib/i18n';
 import { wirdLineFor } from '../data/wirds';
 import type { useWird } from '../lib/wird';
 
-/** كارت ورد النهاردة: الورد بيتحدد لوحده من ترتيب الأيام، ومفيش اختيار بإيد المستخدم.
- *  يوم الورد من الفجر للمغرب: العدّ شغال في الوقت ده، وبعده الكارت بيقول إن الوقت خلص.
- *  فيه الورد وهدفه بخط كبير، التقدّم، فاضل قد إيه على المغرب، عدّاد الالتزام،
- *  سطر تحفيزي بمصدره، وزرار «انتهيت من الورد». */
+/** كارت ورد النهاردة: نص الورد نفسه جوّه الكارت، أجزاء متتابعة كل جزء بعدده،
+ *  والمستخدم بيقرا ويعدّ من هنا على طول. الورد بيتحدد لوحده من ترتيب الأيام،
+ *  والعدّ من الفجر للمغرب. فيه كمان السلسلة، فاضل على المغرب، وسطر بمصدره. */
 export default function WirdCard({ wird, compact = false }: { wird: ReturnType<typeof useWird>; compact?: boolean }) {
-    const { wird: today, count, done, add, finish, reset, phase, fajr, maghrib, maghribLeftMs, streak, dayKey } = wird;
+    const { wird: today, parts, targets, partIndex, count, target, done, add, finish, reset, phase, fajr, maghrib, maghribLeftMs, streak, dayKey } = wird;
     const timer = React.useRef<number | null>(null);
     const longPressed = React.useRef(false);
-    const shown = Math.min(count, today.target);
-    const progress = Math.min(1, count / Math.max(1, today.target));
     const open = phase === 'open';
     const line = wirdLineFor(dayKey);
-    /* عدّاد الالتزام: يوم واحد / يومين / ٣ أيام… بالعربي الصح */
+    const current = today.parts[partIndex];
+    const nextPart = today.parts[partIndex + 1];
+    const currentCount = Math.min(parts[partIndex] ?? 0, current?.count ?? 0);
+    const overall = Math.min(1, count / Math.max(1, target));
+    const partProgress = Math.min(1, currentCount / Math.max(1, current?.count ?? 1));
     const streakText =
         streak === 1 ? t('يوم واحد ورا بعض') : streak === 2 ? t('يومين ورا بعض') : t2(`${ar(streak)} ${streak <= 10 ? 'أيام' : 'يوم'} ورا بعض`, `${streak} days in a row`);
 
-    const start = () => {
+    /* العدّ زي ما هو: دوسة واحدة = ١، وضغطة مطوّلة = ١٠، ومفيش أي زرار عدّ زيادة */
+    const stopHold = () => {
+        if (timer.current) {
+            window.clearTimeout(timer.current);
+            timer.current = null;
+        }
+    };
+    const startHold = () => {
+        stopHold();
         longPressed.current = false;
         timer.current = window.setTimeout(() => {
             longPressed.current = true;
             add(10);
         }, 450);
     };
-    const stop = () => {
-        if (timer.current) {
-            window.clearTimeout(timer.current);
-            timer.current = null;
-        }
-        if (!longPressed.current) add(1);
+    const releaseHold = () => {
+        const pending = timer.current !== null;
+        stopHold();
+        /* دوسة سريعة = ١، ولو الضغطة طالت ووصلت ١٠ مش بنزود حاجة تانية */
+        if (pending && !longPressed.current) add(1);
     };
-    React.useEffect(() => () => {
-        if (timer.current) window.clearTimeout(timer.current);
-    }, []);
+    React.useEffect(() => stopHold, []);
 
     return (
         <Card className={`deen-next is-gold deen-wird${compact ? ' deen-wird-home' : ''}${done ? ' is-done' : ''}`}>
             <div className="deen-wird-head">
                 <p className="deen-next-label">{t('ورد النهاردة')}</p>
-                {streak > 0 ? (
-                    <p className="deen-wird-streak-chip">{streakText}</p>
-                ) : (
-                    <p className="deen-wird-streak-chip is-new">{t('ابدأ السلسلة النهاردة')}</p>
-                )}
+                {streak > 0 ? <p className="deen-wird-streak-chip">{streakText}</p> : <p className="deen-wird-streak-chip is-new">{t('ابدأ السلسلة النهاردة')}</p>}
             </div>
 
             <p className="deen-wird-title">{t(today.title)}</p>
             <p className="deen-wird-goal">
-                {t('الهدف')} · {ar(today.target)} {t(today.unit)}
+                {today.parts.length > 1
+                    ? t2(
+                          `${ar(today.parts.length)} ${today.parts.length <= 10 ? 'أجزاء' : 'جزءًا'} · إجمالي ${ar(target)} ${t(today.unit)}`,
+                          `${today.parts.length} parts · ${target} in all`,
+                      )
+                    : `${t('الهدف')} · ${ar(target)} ${t(today.unit)}`}
             </p>
-
-            <div className="deen-wird-progress">
-                <div className="deen-wird-bar" role="progressbar" aria-valuemin={0} aria-valuemax={today.target} aria-valuenow={shown}>
-                    <span style={{ width: `${Math.round(progress * 100)}%` }} />
-                </div>
-                <p className="deen-wird-big">
-                    {ar(shown)} {t('من')} {ar(today.target)} {t(today.unit)}
-                </p>
-            </div>
+            {today.countNote === 'target' && today.note ? <p className="deen-wird-target-note">{t(today.note)}</p> : null}
 
             {done ? (
                 <div className="deen-wird-accepted">
@@ -75,47 +74,77 @@ export default function WirdCard({ wird, compact = false }: { wird: ReturnType<t
                     <p className="deen-wird-accepted-text">{t('ربنا يتقبل')}</p>
                     <p className="deen-wird-accepted-sub">{t('خلصت ورد النهاردة قبل المغرب ✓')}</p>
                 </div>
+            ) : (
+                <>
+                    {today.parts.length > 1 ? (
+                        <p className="deen-wird-part-label">
+                            {t2(`الجزء ${ar(partIndex + 1)} من ${ar(today.parts.length)}`, `Part ${partIndex + 1} of ${today.parts.length}`)}
+                        </p>
+                    ) : null}
+
+                    <p className="deen-wird-text">{t(current?.text ?? '')}</p>
+
+                    <div className="deen-wird-part">
+                        <div className="deen-wird-bar is-part" role="progressbar" aria-valuemin={0} aria-valuemax={current?.count ?? 1} aria-valuenow={currentCount}>
+                            <span style={{ width: `${Math.round(partProgress * 100)}%` }} />
+                        </div>
+                        <p className="deen-wird-big">
+                            {ar(currentCount)} {t('من')} {ar(current?.count ?? 0)} {t(today.unit)}
+                        </p>
+                    </div>
+
+                    {nextPart ? (
+                        <p className="deen-wird-next">
+                            {t('بعده')}: {t(nextPart.text.length > 70 ? `${nextPart.text.slice(0, 70)}…` : nextPart.text)} · {ar(nextPart.count)} {t(today.unit)}
+                        </p>
+                    ) : null}
+
+                    {open ? (
+                        <>
+                            <p className="deen-wird-left">
+                                {t('فاضل')} <strong>{durationText(maghribLeftMs)}</strong> {t2('على المغرب', 'to Maghrib')}
+                            </p>
+                            <button type="button" className="deen-button deen-wird-cta" onClick={finish}>
+                                {t('انتهيت من الورد')}
+                            </button>
+                            <div className="deen-wird-count-row">
+                                <button
+                                    type="button"
+                                    className="deen-wird-tap"
+                                    onPointerDown={startHold}
+                                    onPointerUp={releaseHold}
+                                    onPointerLeave={stopHold}
+                                    onPointerCancel={stopHold}
+                                    aria-label={t2('عدّ', 'Count')}
+                                >
+                                    {t('عدّ')}
+                                </button>
+                                <span className="deen-wird-tap-hint">{t('دوسة واحدة، وضغطة مطوّلة بعشرة')}</span>
+                            </div>
+                        </>
+                    ) : null}
+                </>
+            )}
+
+            {done && today.parts.length > 1 ? (
+                <p className="deen-wird-part-label">{t2(`${ar(today.parts.length)} أجزاء خلصوا`, `${today.parts.length} parts done`)}</p>
             ) : null}
 
-            {open && !done ? (
-                <>
-                    <p className="deen-wird-left">
-                        {t('فاضل')} <strong>{durationText(maghribLeftMs)}</strong> {t2('على المغرب', 'to Maghrib')}
-                    </p>
-                    <button type="button" className="deen-button deen-wird-cta" onClick={finish}>
-                        {t('انتهيت من الورد')}
-                    </button>
-                    <div className="deen-wird-count-row">
-                        <button
-                            type="button"
-                            className="deen-wird-tap"
-                            onPointerDown={start}
-                            onPointerUp={stop}
-                            onPointerLeave={() => {
-                                if (timer.current) {
-                                    window.clearTimeout(timer.current);
-                                    timer.current = null;
-                                }
-                            }}
-                            aria-label={t2('عدّ', 'Count')}
-                        >
-                            {t('عدّ')}
-                        </button>
-                        <span className="deen-wird-tap-hint">{t('دوسة، وضغطة مطوّلة بعشرة')}</span>
-                    </div>
-                </>
-            ) : null}
+            <div className="deen-wird-total">
+                <div className="deen-wird-bar" role="progressbar" aria-valuemin={0} aria-valuemax={target} aria-valuenow={count}>
+                    <span style={{ width: `${Math.round(overall * 100)}%` }} />
+                </div>
+                <p className="deen-wird-total-text">
+                    {t('الورد كله')} · {ar(count)} {t('من')} {ar(target)} {t(today.unit)}
+                </p>
+            </div>
 
             {phase === 'waiting' ? (
-                <p className="deen-wird-wait">
-                    {t2(`ورد النهاردة بيبدأ مع أذان الفجر · ${clockText(fajr)}`, `Today's wird starts at Fajr · ${clockText(fajr)}`)}
-                </p>
+                <p className="deen-wird-wait">{t2(`ورد النهاردة بيبدأ مع أذان الفجر · ${clockText(fajr)}`, `Today's wird starts at Fajr · ${clockText(fajr)}`)}</p>
             ) : null}
 
             {phase === 'closed' && !done ? (
-                <p className="deen-wird-closed">
-                    {t2(`خلص وقت الورد مع المغرب · ${clockText(maghrib)}`, `The wird window closed at Maghrib · ${clockText(maghrib)}`)}
-                </p>
+                <p className="deen-wird-closed">{t2(`خلص وقت الورد مع المغرب · ${clockText(maghrib)}`, `The wird window closed at Maghrib · ${clockText(maghrib)}`)}</p>
             ) : null}
 
             {compact && phase === 'open' ? null : (
@@ -137,13 +166,10 @@ export default function WirdCard({ wird, compact = false }: { wird: ReturnType<t
 
             {compact ? (
                 <Link to="/wird" className="deen-wird-more">
-                    {t('كل الأوراد والسلسلة')}
+                    {t('كل الأوراد والورد كامل')}
                 </Link>
             ) : (
-                <>
-                    <p className="deen-wird-source">{t(today.source)}</p>
-                    {today.countNote === 'target' && today.note ? <p className="deen-wird-note">{t(today.note)}</p> : null}
-                </>
+                <p className="deen-wird-source">{t(today.source)}</p>
             )}
         </Card>
     );

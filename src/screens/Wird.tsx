@@ -3,7 +3,7 @@ import { Card } from '../components/ui';
 import { ar } from '../lib/format';
 import { t, t2 } from '../lib/i18n';
 import { useWird } from '../lib/wird';
-import { WIRDS } from '../data/wirds';
+import { WIRDS, wirdTarget } from '../data/wirds';
 import WirdCard from '../components/WirdCard';
 
 /** صفحة الأوراد: كارت ورد النهاردة، وقائمة الأوراد كلها للمتابعة.
@@ -18,15 +18,32 @@ export default function Wird() {
             <WirdCard wird={wird} />
 
             <Card>
+                <p className="deen-next-label">{t('الورد كامل')}</p>
+                <ul className="deen-wird-parts">
+                    {wird.wird.parts.map((part, index) => {
+                        const got = Math.min(wird.parts[index] ?? 0, part.count);
+                        const state = got >= part.count ? 'is-done' : index === wird.partIndex ? 'is-now' : '';
+                        return (
+                            <li key={index} className={state}>
+                                <p className="deen-wird-part-text">{t(part.text)}</p>
+                                <p className="deen-wird-part-meta">
+                                    {ar(got)} / {ar(part.count)} {t(wird.wird.unit)}
+                                </p>
+                            </li>
+                        );
+                    })}
+                </ul>
+                {wird.wird.countNote === 'target' && wird.wird.note ? <p className="deen-wird-target-note">{t(wird.wird.note)}</p> : null}
+            </Card>
+
+            <Card>
                 <p className="deen-next-label">{t('كل الأوراد')}</p>
                 <ul className="deen-wird-list">
                     {WIRDS.map((item) => (
                         <li key={item.id} className={item.id === wird.wird.id ? 'is-today' : ''}>
                             <span className="deen-wird-list-title">{t(item.title)}</span>
                             <span className="deen-wird-list-meta">
-                                {item.countNote === 'target'
-                                    ? t2(`الهدف ${ar(item.target)} ${t(item.unit)}`, `target ${item.target} ${item.unit}`)
-                                    : `${ar(item.target)} ${t(item.unit)}`}
+                                {`${ar(wirdTarget(item))} ${t(item.unit)}`}
                                 {item.id === wird.wird.id ? ` · ${t('النهاردة')}` : ''}
                             </span>
                         </li>

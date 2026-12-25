@@ -1,4 +1,4 @@
-/** ورد اليوم محليًا: عدّاد اليوم، وسجل الأيام، وسلسلة الأيام المتتابعة.
+/** ورد اليوم محليًا: عدّاد كل جزء، وسجل الأيام، وسلسلة الأيام المتتابعة.
  *
  *  يوم الورد من أذان الفجر لأذان المغرب بتوقيت المستخدم نفسه (نفس حساب مواقيت الصلاة
  *  في التطبيق)، مش من نص الليل لنص الليل:
@@ -10,13 +10,14 @@
  */
 import { useCallback } from 'react';
 import { useLocalState } from '../shim';
-import { wirdFor } from '../data/wirds';
+import { wirdFor, wirdTarget } from '../data/wirds';
 import { prayerHours, zoneDate } from './prayer';
 import { settingsZone, useSettings } from './settings';
 import { useNow } from './useNow';
 
-export type WirdDay = { id: string; count: number; done: boolean };
-type WirdState = { days: Record<string, WirdDay> };
+/** كل جزء عدده متسجل لوحده، عشان الكارت يعرض تقدّم كل جزء على حدة */
+export type WirdDay = { id: string; parts: number[]; done: boolean };
+type Stored = { days: Record<string, WirdDay | { id: string; count: number; done: boolean }> };
 export type WirdPhase = 'waiting' | 'open' | 'closed';
 
 const KEY = 'deen.wird.v1';
@@ -57,41 +58,65 @@ export function useWird() {
     /* فاضل قد إيه على المغرب (صفر لو الوقت خلص أو لسه ما بدأش) */
     const maghribLeftMs = phase === 'open' ? Math.max(0, (times.maghrib - hours) * 3_600_000) : 0;
 
-    const [stored, setStored] = useLocalState<WirdState>(KEY, { days: {} });
+    const [stored, setStored] = useLocalState<Stored>(KEY, { days: {} });
     const days = stored?.days ?? {};
     const today = zoneDayKey(now, tz);
     /* ورد النهاردة: بيتحدد لوحده من ترتيب الأيام، ومفيش اختيار بإيد المستخدم */
     const wird = wirdFor(today);
-    const entry: WirdDay = days[today] ?? { id: wird.id, count: 0, done: false };
-    const count = entry.id === wird.id ? entry.count : 0;
-    const done = entry.id === wird.id ? entry.done : false;
+    const targets = wird.parts.map((part) => part.count);
+    const target = wirdTarget(wird);
+
+    /* العدّادات المحفوظة: بنقبل الشكل القديم (count واحد) ونحوّله لأجزاء */
+    const saved = days[today];
+    const savedParts = saved && saved.id === wird.id ? (saved as WirdDay).parts : undefined;
+    const savedCount = saved && saved.id === wird.id ? (saved as { count?: number }).count : undefined;
+    let counts: number[];
+    if (Array.isArray(savedParts) && savedParts.length === targets.length) {
+        counts = savedParts.map((value, index) => Math.max(0, Math.min(targets[index], Number(value) || 0)));
+    } else {
+        counts = targets.map(() => 0);
+        if (typeof savedCount === 'number' && savedCount > 0) counts[0] = Math.min(targets[0], savedCount);
+    }
+    const done = !!(saved && saved.id === wird.id && saved.done);
+    const count = counts.reduce((sum, value) => sum + value, 0);
+    const firstOpen = counts.findIndex((value, index) => value < targets[index]);
+    const partIndex = firstOpen === -1 ? targets.length - 1 : firstOpen;
 
     const write = useCallback(
-        (next: WirdDay) => {
-            setStored({ days: { ...days, [today]: next } });
+        (parts: number[], nextDone: boolean) => {
+            setStored({ days: { ...days, [today]: { id: wird.id, parts, done: nextDone } } });
         },
-        [days, setStored, today],
+        [days, setStored, today, wird.id],
     );
 
     const add = useCallback(
         (step: number) => {
             /* العدّ شغال من الفجر للمغرب بس */
             if (phase !== 'open') return;
-            const next = Math.max(0, Math.min(wird.target * 2, count + step));
-            write({ id: wird.id, count: next, done: done || next >= wird.target });
+            const next = counts.slice();
+            let left = step;
+            for (let i = 0; i < next.length && left > 0; i += 1) {
+                const room = targets[i] - next[i];
+                if (room <= 0) continue;
+                const take = Math.min(room, left);
+                next[i] += take;
+                left -= take;
+            }
+            const complete = next.every((value, index) => value >= targets[index]);
+            write(next, done || complete);
         },
-        [count, done, phase, wird.id, wird.target, write],
+        [counts, done, phase, targets, write],
     );
 
     const finish = useCallback(() => {
         if (phase !== 'open') return;
-        write({ id: wird.id, count: Math.max(count, wird.target), done: true });
-    }, [count, phase, wird.target, write]);
+        write(targets.slice(), true);
+    }, [phase, targets, write]);
 
     const reset = useCallback(() => {
         if (phase !== 'open') return;
-        write({ id: wird.id, count: 0, done: false });
-    }, [phase, wird.id, write]);
+        write(targets.map(() => 0), false);
+    }, [phase, targets, write]);
 
     /* سلسلة الأيام: بنعدّ ورا من النهاردة (أو من إمبارح لو النهاردة لسه ما خلصش) */
     let streak = 0;
@@ -106,12 +131,17 @@ export function useWird() {
     const history = Array.from({ length: 7 }, (_, index) => {
         const key = shift(today, -index);
         const day = days[key];
-        return { key, done: !!day?.done, count: day?.count ?? 0 };
+        const dayCount = day && Array.isArray((day as WirdDay).parts) ? (day as WirdDay).parts.reduce((a, b) => a + b, 0) : (day as { count?: number } | undefined)?.count ?? 0;
+        return { key, done: !!day?.done, count: dayCount };
     });
 
     return {
         wird,
+        parts: counts,
+        targets,
+        partIndex,
         count,
+        target,
         done,
         add,
         finish,
