@@ -1814,7 +1814,7 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
                         <div
                             className={`deen-ayah-menu is-${menu.step}`}
                             style={{
-                                left: `${Math.max(6, Math.min(menu.x - (menu.step === 'listen' ? 88 : 109), Math.max(6, menu.w - (menu.step === 'listen' ? 176 : 218) - 6)))}px`,
+                                left: `${Math.max(6, Math.min(menu.x - (menu.step === 'listen' ? 132 : 109), Math.max(6, menu.w - (menu.step === 'listen' ? 264 : 218) - 6)))}px`,
                                 top: `${Math.max(
                                     6,
                                     Math.min(

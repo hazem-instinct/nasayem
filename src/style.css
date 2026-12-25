@@ -2013,17 +2013,31 @@ body.deen-reading .deen-reader {
 }
 
 .deen-ayah-menu.is-listen {
-    width: 176px;
+    width: 264px;
+}
+
+.deen-ayah-menu-row .deen-ayah-menu-listen,
+.deen-ayah-menu-row .deen-ayah-menu-tafsir {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    padding: 7px 6px;
+    font-size: 13px;
+    white-space: nowrap;
 }
 
 .deen-ayah-menu-row {
     display: flex;
     gap: 6px;
+    flex-wrap: nowrap;
+    align-items: stretch;
 }
 
 .deen-ayah-menu-tafsir {
-    flex: 1;
-    padding: 7px 12px;
+    flex: 1 1 0;
+    min-width: 0;
+    white-space: nowrap;
+    padding: 7px 8px;
     border: 1px solid #2f6b5e;
     border-radius: 8px;
     background: transparent;
