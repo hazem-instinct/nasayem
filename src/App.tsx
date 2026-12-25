@@ -64,8 +64,6 @@ const TABS = [
 ];
 
 /** The strip above the app, changing on its own. */
-const isHomePath = (pathname: string) => pathname === '/' || pathname === '';
-
 const DHIKR = ['لا إله إلا الله', 'اللهم صلّ على محمد', 'سبحان الله وبحمده', 'أستغفر الله وأتوب إليه', 'لا حول ولا قوة إلا بالله'];
 
 /** A screen whose own code fails to arrive leaves an empty page: the shell and the footer with
@@ -271,7 +269,6 @@ function Shell() {
                 <p className="deen-dhikr-strip" aria-live="off">
                     {t(DHIKR[dhikrIndex])}
                 </p>
-                {isHomePath(location.pathname) ? <p className="deen-credit">{t('المبدع: حازم فتحي نجيب')}</p> : null}
                 <header className="deen-head">
                     <div className="deen-brand">
                         <span className="deen-mark" aria-hidden="true">

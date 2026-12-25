@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 /** The build this bundle came from; the footer shows it so we can tell what is running. */
-export const APP_VERSION = 'v285';
+export const APP_VERSION = 'v286';
 
 export type AppUpdate = { ready: boolean; reload: () => void };
 
