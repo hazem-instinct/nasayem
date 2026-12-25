@@ -85,6 +85,29 @@ function TileIcon({ name }: { name: string }) {
                 <path d="M12 16.6h.01" {...common} />
             </>
         ),
+        qada: (
+            <>
+                <rect x="5.5" y="4" width="13" height="16" rx="2.2" {...common} />
+                <path d="M8.4 7.6h7.2" {...common} />
+                <path d="M8.6 12h.02M11.8 12h.02M15 12h.02M8.6 15.4h.02M11.8 15.4h.02M15 15.4h.02" {...common} />
+            </>
+        ),
+        sirah: (
+            <>
+                <path d="M15.6 4.6a5.6 5.6 0 1 0 3.2 10.2 6.4 6.4 0 0 1-3.2-10.2z" {...common} />
+                <path d="M6.4 18.6l.9-1.9 1.9-.9-1.9-.9-.9-1.9-.9 1.9-1.9.9 1.9.9z" {...common} />
+            </>
+        ),
+        wird: (
+            <>
+                <circle cx="12" cy="5.6" r="1.7" {...common} />
+                <circle cx="17.4" cy="8.4" r="1.7" {...common} />
+                <circle cx="17.4" cy="14.2" r="1.7" {...common} />
+                <circle cx="12" cy="17.2" r="1.7" {...common} />
+                <circle cx="6.6" cy="14.2" r="1.7" {...common} />
+                <circle cx="6.6" cy="8.4" r="1.7" {...common} />
+            </>
+        ),
         khatma: (
             <>
                 <path d="M5 5.5h5.5A1.5 1.5 0 0 1 12 7v12a2 2 0 0 0-2-2H5z" {...common} />
@@ -133,9 +156,9 @@ const TILES: Tile[] = [
     { to: '/calendar/hijri', name: 'تقويم هجري', hint: 'شهور أم القرى', icon: 'calendar' },
     { to: '/calendar/gregorian', name: 'تقويم ميلادي', hint: 'ومعه التاريخ الهجري', icon: 'calendar' },
     { to: '/salah', name: 'الصلاة', hint: 'المواقيت والقبلة', icon: 'salah' },
-    { to: '/wird', name: 'الأوراد', hint: 'ورد كل يوم بعدّاد', icon: 'tasbih' },
-    { to: '/prophet-day', name: 'حياة النبي ﷺ', hint: 'يوم كامل بعلامات ومصادر', icon: 'salah' },
-    { to: '/qada', name: 'قضاء الصلوات', hint: 'حاسبة تقديرية', icon: 'khatma' },
+    { to: '/wird', name: 'الأوراد', hint: 'ورد كل يوم بعدّاد', icon: 'wird' },
+    { to: '/prophet-day', name: 'حياة النبي ﷺ', hint: 'يوم كامل بعلامات ومصادر', icon: 'sirah' },
+    { to: '/qada', name: 'قضاء الصلوات', hint: 'حاسبة تقديرية', icon: 'qada' },
     { to: '/tasbih', name: 'التسبيح', hint: 'عدّاد الأذكار', icon: 'tasbih' },
     { to: '/prophets', name: 'قصص الأنبياء', hint: '٢٥ نبيًا بنص وصوت', icon: 'prophets' },
     { to: '/hadith', name: 'الأحاديث', hint: 'سبعة كتب', icon: 'hadith' },
@@ -155,8 +178,7 @@ const TILES: Tile[] = [
 export default function Categories() {
     return (
         <div className="deen-categories">
-            <h2 className="deen-cat-title">{t('تصنيفات')}</h2>
-            <p className="deen-cat-lead">{t('كل أدوات نسائم في مكان واحد، تدوس على اللي عايزه.')}</p>
+            {/* شبكة ٣ أعمدة بدواير، من غير أي كلام ولا عناوين — زي اللي طلبه */}
             <ul className="deen-cat-grid">
                 {TILES.map((tile) => (
                     <li key={tile.to}>

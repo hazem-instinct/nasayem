@@ -135,3 +135,34 @@ export function wirdLineFor(dayKey: string) {
     const epoch = Math.floor(Date.UTC(year, month - 1, day) / 86_400_000);
     return WIRD_LINES[((epoch % WIRD_LINES.length) + WIRD_LINES.length) % WIRD_LINES.length];
 }
+
+/* أوراد الأيام الخاصة: الجمعة ليها وردها فوق ورد اليوم العادي.
+   كل واحد بمصدره من غير رقم حديث، وزي ما اتفقنا: مفيش يوم بنضيفه من غير حديث ثابت. */
+export const FRIDAY_WIRDS: Wird[] = [
+    {
+        id: 'kahf',
+        title: 'سورة الكهف',
+        parts: [{ text: 'اقرأ سورة الكهف', count: 1 }],
+        unit: 'سورة',
+        source: 'رواه الحاكم والبيهقي، وحسّنه الألباني: «من قرأ سورة الكهف يوم الجمعة أضاء له من النور ما بين الجمعتين»',
+        countNote: 'target',
+        note: 'سورة واحدة في يومها، والفضل ثابت في الحديث.',
+    },
+    {
+        id: 'salah-nabi-friday',
+        title: 'الصلاة على النبي ﷺ — الجمعة',
+        parts: [{ text: 'اللهم صلِّ على محمد وعلى آل محمد، كما صليت على إبراهيم وعلى آل إبراهيم، إنك حميد مجيد', count: 1000 }],
+        unit: 'مرة',
+        source: 'رواه أبو داود، وصححه الألباني: «إن من أفضل أيامكم يوم الجمعة، فأكثروا عليّ من الصلاة فيه»',
+        countNote: 'target',
+        note: 'الـ١٠٠٠ هدف يومي احنا حاطينه، والحديث بيقول أكثروا من الصلاة فيه.',
+    },
+];
+
+/** أوراد اليوم: ورد اليوم الأساسي + أوراد اليوم الخاص (الجمعة مثلًا) */
+export function wirdsFor(dayKey: string): Wird[] {
+    const [year, month, day] = dayKey.split('-').map(Number);
+    const weekday = new Date(year, month - 1, day).getDay();
+    const base = [wirdFor(dayKey)];
+    return weekday === 5 ? [...base, ...FRIDAY_WIRDS] : base;
+}

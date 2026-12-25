@@ -38,7 +38,7 @@ const UNIT_FORMS: Record<string, { dual: string; many: string }> = {
 export function countText(n: number, unit: string) {
     const forms = UNIT_FORMS[unit];
     if (!forms) return `${ar(n)} ${unit}`;
-    if (n === 2) return forms.dual;
+    if (n === 2) return `${ar(2)} ${forms.dual}`;
     if (n >= 3 && n <= 10) return `${ar(n)} ${forms.many}`;
     return `${ar(n)} ${unit}`;
 }

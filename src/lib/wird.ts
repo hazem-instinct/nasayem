@@ -1,23 +1,24 @@
-/** ورد اليوم محليًا: عدّاد كل جزء، وسجل الأيام، وسلسلة الأيام المتتابعة.
+/** أوراد اليوم محليًا: عدّاد كل جزء من كل ورد، وسجل الأيام، وسلسلة الأيام المتتابعة.
  *
  *  يوم الورد من أذان الفجر لأذان المغرب بتوقيت المستخدم نفسه (نفس حساب مواقيت الصلاة
  *  في التطبيق)، مش من نص الليل لنص الليل:
- *  - الورد بيتغيّر مع فجر اليوم.
+ *  - الأوراد بتتغيّر مع فجر اليوم.
  *  - العدّ بيقفل مع المغرب، وبعد كده الكارت بيقول إن الوقت خلص.
- *  - العدّاد بيتصفّر مع الفجر.
- *  وكل حاجة بتتحسب من الساعة الحالية والمواقيت، فلو التطبيق كان مقفول وقت الفجر
- *  أو المغرب، أول ما يفتح بيلاقي اليوم والوقت الصح.
+ *  - العدّادات بتتصفّر مع الفجر.
+ *
+ *  اليوم ممكن يكون فيه أكتر من ورد (زي الجمعة: الكهف والصلاة على النبي مع ورد اليوم)،
+ *  وكل ورد بعدّاده وزرار «انتهيت» بتاعه، واليوم بيتعلّم خلص لما كلهم يخلصوا.
  */
 import { useCallback } from 'react';
 import { useLocalState } from '../shim';
-import { wirdFor, wirdTarget } from '../data/wirds';
+import { wirdsFor, wirdTarget, type Wird } from '../data/wirds';
 import { prayerHours, zoneDate } from './prayer';
 import { settingsZone, useSettings } from './settings';
 import { useNow } from './useNow';
 
-/** كل جزء عدده متسجل لوحده، عشان الكارت يعرض تقدّم كل جزء على حدة */
-export type WirdDay = { id: string; parts: number[]; done: boolean };
-type Stored = { days: Record<string, WirdDay | { id: string; count: number; done: boolean }> };
+export type WirdProgress = { parts: number[]; done: boolean };
+type DayStored = { wirds?: Record<string, WirdProgress>; id?: string; parts?: number[]; count?: number; done?: boolean };
+type Stored = { days: Record<string, DayStored> };
 export type WirdPhase = 'waiting' | 'open' | 'closed';
 
 const KEY = 'deen.wird.v1';
@@ -47,6 +48,24 @@ function shift(key: string, days: number) {
     return wirdDayKey(new Date(year, month - 1, day + days));
 }
 
+/** عدّادات ورد واحد من اليوم المحفوظ (وبنقبل الشكل القديم: count واحد) */
+function progressFor(day: DayStored | undefined, wird: Wird): WirdProgress {
+    const targets = wird.parts.map((part) => part.count);
+    const saved = day?.wirds?.[wird.id];
+    if (saved && Array.isArray(saved.parts) && saved.parts.length === targets.length) {
+        return {
+            parts: saved.parts.map((value, index) => Math.max(0, Math.min(targets[index], Number(value) || 0))),
+            done: !!saved.done,
+        };
+    }
+    /* الشكل القديم: يوم واحد فيه ورد واحد بعدّاد واحد */
+    const parts = targets.map(() => 0);
+    if (day && day.id === wird.id && typeof day.count === 'number' && day.count > 0) {
+        parts[0] = Math.min(targets[0], day.count);
+    }
+    return { parts, done: !!(day && day.id === wird.id && day.done) };
+}
+
 export function useWird() {
     const { settings } = useSettings();
     /* كل ثانية: العدّ التنازلي للمغرب على الكارت بيتحدّث لوحده */
@@ -61,39 +80,32 @@ export function useWird() {
     const [stored, setStored] = useLocalState<Stored>(KEY, { days: {} });
     const days = stored?.days ?? {};
     const today = zoneDayKey(now, tz);
-    /* ورد النهاردة: بيتحدد لوحده من ترتيب الأيام، ومفيش اختيار بإيد المستخدم */
-    const wird = wirdFor(today);
-    const targets = wird.parts.map((part) => part.count);
-    const target = wirdTarget(wird);
+    /* أوراد النهاردة: ورد اليوم من الترتيب، وأيام خاصة زي الجمعة بيزيد عليها وردها */
+    const wirds = wirdsFor(today);
+    const progress = wirds.map((wird) => progressFor(days[today], wird));
+    const doneCount = progress.filter((item) => item.done).length;
+    const allDone = wirds.length > 0 && doneCount === wirds.length;
 
-    /* العدّادات المحفوظة: بنقبل الشكل القديم (count واحد) ونحوّله لأجزاء */
-    const saved = days[today];
-    const savedParts = saved && saved.id === wird.id ? (saved as WirdDay).parts : undefined;
-    const savedCount = saved && saved.id === wird.id ? (saved as { count?: number }).count : undefined;
-    let counts: number[];
-    if (Array.isArray(savedParts) && savedParts.length === targets.length) {
-        counts = savedParts.map((value, index) => Math.max(0, Math.min(targets[index], Number(value) || 0)));
-    } else {
-        counts = targets.map(() => 0);
-        if (typeof savedCount === 'number' && savedCount > 0) counts[0] = Math.min(targets[0], savedCount);
-    }
-    const done = !!(saved && saved.id === wird.id && saved.done);
-    const count = counts.reduce((sum, value) => sum + value, 0);
-    const firstOpen = counts.findIndex((value, index) => value < targets[index]);
-    const partIndex = firstOpen === -1 ? targets.length - 1 : firstOpen;
-
-    const write = useCallback(
-        (parts: number[], nextDone: boolean) => {
-            setStored({ days: { ...days, [today]: { id: wird.id, parts, done: nextDone } } });
+    const save = useCallback(
+        (next: WirdProgress[]) => {
+            const map: Record<string, WirdProgress> = {};
+            wirds.forEach((wird, index) => {
+                map[wird.id] = next[index];
+            });
+            setStored({ days: { ...days, [today]: { wirds: map, done: next.every((item) => item.done) } } });
         },
-        [days, setStored, today, wird.id],
+        [days, setStored, today, wirds],
     );
 
     const add = useCallback(
-        (step: number) => {
+        (index: number, step: number) => {
             /* العدّ شغال من الفجر للمغرب بس */
             if (phase !== 'open') return;
-            const next = counts.slice();
+            const wird = wirds[index];
+            if (!wird) return;
+            const targets = wird.parts.map((part) => part.count);
+            const current = progress[index];
+            const next = current.parts.slice();
             let left = step;
             for (let i = 0; i < next.length && left > 0; i += 1) {
                 const room = targets[i] - next[i];
@@ -102,28 +114,46 @@ export function useWird() {
                 next[i] += take;
                 left -= take;
             }
-            const complete = next.every((value, index) => value >= targets[index]);
-            write(next, done || complete);
+            const complete = next.every((value, i) => value >= targets[i]);
+            const updated = progress.slice();
+            updated[index] = { parts: next, done: current.done || complete };
+            save(updated);
         },
-        [counts, done, phase, targets, write],
+        [phase, progress, save, wirds],
     );
 
-    const finish = useCallback(() => {
-        if (phase !== 'open') return;
-        write(targets.slice(), true);
-    }, [phase, targets, write]);
+    const finish = useCallback(
+        (index: number) => {
+            if (phase !== 'open') return;
+            const wird = wirds[index];
+            if (!wird) return;
+            const updated = progress.slice();
+            updated[index] = { parts: wird.parts.map((part) => part.count), done: true };
+            save(updated);
+        },
+        [phase, progress, save, wirds],
+    );
 
-    const reset = useCallback(() => {
-        if (phase !== 'open') return;
-        write(targets.map(() => 0), false);
-    }, [phase, targets, write]);
+    const reset = useCallback(
+        (index: number) => {
+            if (phase !== 'open') return;
+            const wird = wirds[index];
+            if (!wird) return;
+            const updated = progress.slice();
+            updated[index] = { parts: wird.parts.map(() => 0), done: false };
+            save(updated);
+        },
+        [phase, progress, save, wirds],
+    );
 
     /* سلسلة الأيام: بنعدّ ورا من النهاردة (أو من إمبارح لو النهاردة لسه ما خلصش) */
     let streak = 0;
-    let cursor = done ? today : shift(today, -1);
+    let cursor = allDone ? today : shift(today, -1);
     for (let i = 0; i < 400; i += 1) {
         const day = days[cursor];
-        if (!day || !day.done) break;
+        if (!day) break;
+        const dayDone = typeof day.done === 'boolean' ? day.done : !!(day.wirds && Object.values(day.wirds).every((item) => item.done));
+        if (!dayDone) break;
         streak += 1;
         cursor = shift(cursor, -1);
     }
@@ -131,18 +161,17 @@ export function useWird() {
     const history = Array.from({ length: 7 }, (_, index) => {
         const key = shift(today, -index);
         const day = days[key];
-        const dayCount = day && Array.isArray((day as WirdDay).parts) ? (day as WirdDay).parts.reduce((a, b) => a + b, 0) : (day as { count?: number } | undefined)?.count ?? 0;
-        return { key, done: !!day?.done, count: dayCount };
+        const dayDone = !!day && (typeof day.done === 'boolean' ? day.done : !!(day.wirds && Object.values(day.wirds).every((item) => item.done)));
+        const parts = day?.wirds ? Object.values(day.wirds).reduce((sum, item) => sum + item.parts.reduce((a, b) => a + b, 0), 0) : day?.count ?? 0;
+        return { key, done: dayDone, count: parts };
     });
 
     return {
-        wird,
-        parts: counts,
-        targets,
-        partIndex,
-        count,
-        target,
-        done,
+        wirds,
+        progress,
+        doneCount,
+        allDone,
+        target: wirds.map((wird) => wirdTarget(wird)),
         add,
         finish,
         reset,
