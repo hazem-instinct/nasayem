@@ -7494,3 +7494,39 @@ html[data-theme='night'] body {
 .deen-sahaba-audio { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
 .deen-sahaba-audio audio { display: none; }
 .deen-grade-kind { font-style: normal; font-size: 0.68rem; padding: 1px 5px; border-radius: 6px; background: rgba(214,178,110,0.18); color: #d6b26e; margin-inline-end: 4px; }
+
+/* شريط التبرع: سطر واحد هادي تحت الهيدر */
+.deen-donate {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    margin: 10px 0 2px;
+    padding: 7px 12px;
+    border: 1px solid var(--deen-line);
+    border-radius: 999px;
+    background: var(--deen-card);
+    color: var(--deen-sand);
+    font-family: inherit;
+    font-size: 12.5px;
+    line-height: 1.6;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+.deen-donate:active { opacity: 0.75; }
+.deen-donate svg { flex: none; opacity: 0.75; }
+.deen-donate-label { font-weight: 600; }
+.deen-donate-number {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.4px;
+    opacity: 0.85;
+    direction: ltr;
+    unicode-bidi: embed;
+}
+.deen-donate-copied {
+    color: var(--deen-gold);
+    font-weight: 600;
+    min-height: 1em;
+}
+.deen-donate-copied:empty { display: none; }

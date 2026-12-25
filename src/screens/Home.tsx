@@ -63,6 +63,7 @@ import { t, t2 } from '../lib/i18n';
 import PrayerAudioCard from '../components/PrayerAudioCard';
 import KitProgress from '../components/KitProgress';
 import WirdCard from '../components/WirdCard';
+import DonateBar from '../components/DonateBar';
 
 /** أيقونة المسجد اللي جوه دايرة العدّاد: قبة ومنارتين، رسمناها هنا. */
 function MosqueIcon() {
@@ -157,6 +158,8 @@ export default function Home() {
                     </p>
                 </div>
             </div>
+            {/* شريط التبرع: تحت الهيدر وقبل الكروت، هادي ومش واخد مكان من المحتوى */}
+            <DonateBar />
             {/* ورد النهاردة أول حاجة في الرئيسية: الورد بيتحدد لوحده، والعدّاد
                 و«انتهيت من الورد» هنا، مش مدخل لصفحة تانية. */}
             <WirdCard wird={wird} compact />
