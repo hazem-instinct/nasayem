@@ -416,7 +416,7 @@
       "format": "esm"
     },
     "src/lib/hadith.ts": {
-      "bytes": 37173,
+      "bytes": 37730,
       "imports": [
         {
           "path": "src/lib/contentLocal.ts",
@@ -1905,7 +1905,7 @@
       "format": "esm"
     },
     "src/screens/Hadith.tsx": {
-      "bytes": 23029,
+      "bytes": 23071,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -2607,14 +2607,14 @@
     }
   },
   "outputs": {
-    "chunk-5S6G4FDI.js": {
+    "chunk-7UGOFUQM.js": {
       "imports": [
         {
           "path": "chunk-KMWEJ3RC.js",
           "kind": "import-statement"
         },
         {
-          "path": "chunk-OEIZ2574.js",
+          "path": "chunk-UC4L3J6T.js",
           "kind": "import-statement"
         },
         {
@@ -3031,7 +3031,7 @@
       },
       "bytes": 11153
     },
-    "chunk-C4K554QT.js": {
+    "chunk-KGTZORRD.js": {
       "imports": [
         {
           "path": "chunk-KMWEJ3RC.js",
@@ -3042,7 +3042,7 @@
           "kind": "import-statement"
         },
         {
-          "path": "chunk-OEIZ2574.js",
+          "path": "chunk-UC4L3J6T.js",
           "kind": "import-statement"
         },
         {
@@ -3100,18 +3100,18 @@
       },
       "bytes": 22586
     },
-    "chunk-ZKRB6EQU.js": {
+    "chunk-OAOCBGQQ.js": {
       "imports": [
         {
           "path": "chunk-KMWEJ3RC.js",
           "kind": "import-statement"
         },
         {
-          "path": "chunk-UO27IL4W.js",
+          "path": "chunk-OBSNBJEJ.js",
           "kind": "import-statement"
         },
         {
-          "path": "chunk-OEIZ2574.js",
+          "path": "chunk-UC4L3J6T.js",
           "kind": "import-statement"
         },
         {
@@ -3146,10 +3146,10 @@
       "entryPoint": "src/screens/Hadith.tsx",
       "inputs": {
         "src/screens/Hadith.tsx": {
-          "bytesInOutput": 13778
+          "bytesInOutput": 13816
         }
       },
-      "bytes": 14340
+      "bytes": 14386
     },
     "chunk-FVPFHO62.js": {
       "imports": [
@@ -3772,11 +3772,11 @@
           "kind": "import-statement"
         },
         {
-          "path": "chunk-UO27IL4W.js",
+          "path": "chunk-OBSNBJEJ.js",
           "kind": "import-statement"
         },
         {
-          "path": "chunk-OEIZ2574.js",
+          "path": "chunk-UC4L3J6T.js",
           "kind": "import-statement"
         },
         {
@@ -3920,19 +3920,15 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-C4K554QT.js",
+          "path": "chunk-KGTZORRD.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-ZKRB6EQU.js",
+          "path": "chunk-OAOCBGQQ.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-ZKRB6EQU.js",
-          "kind": "dynamic-import"
-        },
-        {
-          "path": "chunk-FVPFHO62.js",
+          "path": "chunk-OAOCBGQQ.js",
           "kind": "dynamic-import"
         },
         {
@@ -3944,15 +3940,19 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-5S6G4FDI.js",
+          "path": "chunk-FVPFHO62.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-5S6G4FDI.js",
+          "path": "chunk-7UGOFUQM.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-5S6G4FDI.js",
+          "path": "chunk-7UGOFUQM.js",
+          "kind": "dynamic-import"
+        },
+        {
+          "path": "chunk-7UGOFUQM.js",
           "kind": "dynamic-import"
         },
         {
@@ -4056,10 +4056,10 @@
       },
       "bytes": 11457
     },
-    "chunk-UO27IL4W.js": {
+    "chunk-OBSNBJEJ.js": {
       "imports": [
         {
-          "path": "chunk-OEIZ2574.js",
+          "path": "chunk-UC4L3J6T.js",
           "kind": "import-statement"
         },
         {
@@ -4092,7 +4092,7 @@
       },
       "bytes": 6264
     },
-    "chunk-OEIZ2574.js": {
+    "chunk-UC4L3J6T.js": {
       "imports": [],
       "exports": [
         "a",
@@ -4120,10 +4120,10 @@
           "bytesInOutput": 168
         },
         "src/lib/hadith.ts": {
-          "bytesInOutput": 43469
+          "bytesInOutput": 45173
         }
       },
-      "bytes": 43786
+      "bytes": 45490
     },
     "chunk-52IB46WG.js": {
       "imports": [],

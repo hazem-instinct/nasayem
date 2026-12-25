@@ -4,7 +4,7 @@ import { Link } from '../shim';
 import { useParams } from 'react-router-dom';
 import { Card, CardTitle, Note } from '../components/ui';
 import { t } from '../lib/i18n';
-import { ar } from '../lib/format';
+import { ar, countText } from '../lib/format';
 import {
 
     COLLECTIONS,
@@ -123,10 +123,10 @@ export function HadithList() {
                     {t('سبعة كتب، ٣٦ ألف حديث. كل الكتب بتنزل لوحدها أول مرة مع التفسير، وبعد كده البحث بيشتغل من غير نت خالص.')}
                 </p>
                 <p className="deen-hadith-meta">
-                    {ar(ready ? Object.values(stored).reduce((sum, item) => sum + item.count, 0) : TOTAL_COUNT)} {t('حديث')}
+                    {countText(ready ? Object.values(stored).reduce((sum, item) => sum + item.count, 0) : TOTAL_COUNT, 'حديث')}
                     {/* inside the app nothing was downloaded, so no size and no counter is shown */}
                     {contentIsLocal() ? null : ` · ${TOTAL_MB} ${t('ميجا')}`}
-                    {ready || contentIsLocal() ? '' : ` · ${ar(done)} / ${ar(COLLECTIONS.length)} ${t('محفوظ')}`}
+                    {ready || contentIsLocal() ? '' : ` · ${t('اتنزّل')} ${ar(done)} ${t('من')} ${ar(COLLECTIONS.length)} ${t('كتب')}`}
                 </p>
                 {ready ? (
                     contentIsLocal() ? null : (
