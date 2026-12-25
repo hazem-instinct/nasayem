@@ -127,6 +127,13 @@ function TileIcon({ name }: { name: string }) {
                 <path d="M9.3 12.2l1.9 1.9 3.5-3.7" {...common} />
             </>
         ),
+        calendarHijri: (
+            <>
+                <rect x="4.5" y="5.5" width="15" height="14" rx="2.4" {...common} />
+                <path d="M4.5 9.6h15M8.4 3.6v3M15.6 3.6v3" {...common} />
+                <path d="M14.6 12.4a2.9 2.9 0 1 0 1.8 5.2 3.4 3.4 0 0 1-1.8-5.2z" {...common} />
+            </>
+        ),
         calendar: (
             <>
                 <rect x="4" y="6" width="16" height="14" rx="2.5" {...common} />
@@ -153,7 +160,7 @@ function TileIcon({ name }: { name: string }) {
  *  for: worship first, then reading, then the tools. */
 const TILES: Tile[] = [
     { to: '/khatma', name: 'الخاتمة', hint: 'آخر صفحة وقفت عندها', icon: 'khatma' },
-    { to: '/calendar/hijri', name: 'تقويم هجري', hint: 'شهور أم القرى', icon: 'calendar' },
+    { to: '/calendar/hijri', name: 'تقويم هجري', hint: 'شهور أم القرى', icon: 'calendarHijri' },
     { to: '/calendar/gregorian', name: 'تقويم ميلادي', hint: 'ومعه التاريخ الهجري', icon: 'calendar' },
     { to: '/salah', name: 'الصلاة', hint: 'المواقيت والقبلة', icon: 'salah' },
     { to: '/wird', name: 'الأوراد', hint: 'ورد كل يوم بعدّاد', icon: 'wird' },
