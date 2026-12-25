@@ -7451,3 +7451,25 @@ html[data-theme='night'] body {
 .deen-names-empty { text-align: center; font-size: 13px; color: #93a3b8; }
 .deen-shell[data-theme='light'] .deen-names-meaning { color: #1d2a36; }
 .deen-shell[data-theme='light'] .deen-names-note { color: #3a4a5a; }
+
+/* ---- سيرة الصحابة: غلاف منظر مرسوم، كارت لكل صحابي ---- */
+.deen-sahaba { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 12px; }
+.deen-sahaba-card { display: block; overflow: hidden; border-radius: 18px; border: 1px solid rgba(214,178,110,0.28); background: rgba(255,255,255,0.03); text-decoration: none; }
+.deen-sahaba-cover { display: block; width: 100%; height: 128px; }
+.deen-sahaba-cover.is-tall { height: 168px; }
+.deen-sahaba-body { display: grid; gap: 3px; padding: 10px 13px 12px; }
+.deen-sahaba-name { font-size: 1.06rem; font-weight: 700; color: #f2e4c4; }
+.deen-sahaba-role { font-size: 0.86rem; color: #d6b26e; }
+.deen-sahaba-meta { font-size: 0.78rem; color: rgba(242,228,196,0.62); }
+.deen-sahaba-hero { position: relative; border-radius: 18px; overflow: hidden; margin-bottom: 14px; border: 1px solid rgba(214,178,110,0.28); }
+.deen-sahaba-hero-text { position: absolute; inset: auto 0 0 0; padding: 12px 14px 13px; background: linear-gradient(to top, rgba(10,8,14,0.92), rgba(10,8,14,0.35) 60%, transparent); }
+.deen-sahaba-hero-name { margin: 0; font-size: 1.4rem; color: #f6e8c8; }
+.deen-sahaba-hero-role { margin: 2px 0 0; font-size: 0.9rem; color: #d6b26e; }
+.deen-sahaba-hero-full { margin: 4px 0 0; font-size: 0.78rem; color: rgba(246,232,200,0.72); }
+.deen-sahaba-hero-years { margin: 2px 0 0; font-size: 0.78rem; color: rgba(246,232,200,0.55); }
+.deen-sahaba-para + .deen-sahaba-para { margin-top: 14px; padding-top: 12px; border-top: 1px dashed rgba(214,178,110,0.22); }
+.deen-sahaba-text { margin: 0; font-size: 0.98rem; line-height: 1.95; color: #eee3cc; }
+.deen-sahaba-src { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.deen-sahaba-src li { font-size: 0.72rem; padding: 3px 9px; border-radius: 999px; background: rgba(214,178,110,0.12); color: #d6b26e; border: 1px solid rgba(214,178,110,0.22); }
+.deen-sahaba-back { text-align: center; margin: 4px 0 22px; }
+.deen-sahaba-back a { color: #d6b26e; }
