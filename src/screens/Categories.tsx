@@ -122,6 +122,12 @@ function TileIcon({ name }: { name: string }) {
                 <path d="M5.4 5.4a9.4 9.4 0 0 0 0 13.2M18.6 18.6a9.4 9.4 0 0 0 0-13.2" {...common} />
             </>
         ),
+        names: (
+            <>
+                <path d="M12 4.4l1.6 4.2 4.4.3-3.4 2.9 1.1 4.3-3.7-2.4-3.7 2.4 1.1-4.3L6 8.9l4.4-.3z" {...common} />
+                <path d="M6.6 19.4h10.8" {...common} />
+            </>
+        ),
         khatma: (
             <>
                 <path d="M5 5.5h5.5A1.5 1.5 0 0 1 12 7v12a2 2 0 0 0-2-2H5z" {...common} />
@@ -182,6 +188,7 @@ const TILES: Tile[] = [
     { to: '/qada', name: 'قضاء الصلوات', hint: 'حاسبة تقديرية', icon: 'qada' },
     { to: '/achievements', name: 'إنجازاتي', hint: 'أعمال اليوم', icon: 'ach' },
     { to: '/radio', name: 'إذاعة القرآن', hint: 'بث مباشر', icon: 'radio' },
+    { to: '/names', name: 'أسماء الله الحسنى', hint: '٩٩ اسمًا بمعانيها', icon: 'names' },
     { to: '/tasbih', name: 'التسبيح', hint: 'عدّاد الأذكار', icon: 'tasbih' },
     { to: '/prophets', name: 'قصص الأنبياء', hint: '٢٥ نبيًا بنص وصوت', icon: 'prophets' },
     { to: '/hadith', name: 'الأحاديث', hint: 'سبعة كتب', icon: 'hadith' },

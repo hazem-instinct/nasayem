@@ -19,6 +19,7 @@ const ProphetDay = lazy(() => import('./screens/ProphetDay'));
 const Qada = lazy(() => import('./screens/Qada'));
 const Achievements = lazy(() => import('./screens/Achievements'));
 const Radio = lazy(() => import('./screens/Radio'));
+const Names = lazy(() => import('./screens/Names'));
 const Qibla = lazy(() => import('./screens/Qibla'));
 const Tasbih = lazy(() => import('./screens/Tasbih'));
 const KhatmaReader = lazy(() => import('./screens/Mushaf').then((mod) => ({ default: mod.KhatmaReader })));
@@ -312,6 +313,7 @@ function Shell() {
                             <Route path="/qada" element={<Qada />} />
                         <Route path="/achievements" element={<Achievements />} />
                         <Route path="/radio" element={<Radio />} />
+                        <Route path="/names" element={<Names />} />
                             <Route path="/hadith" element={<HadithList />} />
                             <Route path="/hadith/:id" element={<HadithRead />} />
                             <Route path="/adhkar" element={<Adhkar />} />
