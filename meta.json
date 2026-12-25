@@ -515,12 +515,12 @@
       "format": "esm"
     },
     "src/data/donate.ts": {
-      "bytes": 553,
+      "bytes": 671,
       "imports": [],
       "format": "esm"
     },
     "src/components/DonateBar.tsx": {
-      "bytes": 2337,
+      "bytes": 4019,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -2507,7 +2507,7 @@
       "imports": []
     },
     "src/style.css": {
-      "bytes": 515526,
+      "bytes": 517788,
       "imports": [
         {
           "path": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.4l2.3 5.2 5.3-2.2-2.2 5.3 5.2 2.3-5.2 2.3 2.2 5.3-5.3-2.2L12 21.6l-2.3-5.2-5.3 2.2 2.2-5.3L1.4 11l5.2-2.3-2.2-5.3 5.3 2.2z' fill='none' stroke='%23b5944a' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E",
@@ -2753,10 +2753,10 @@
       },
       "bytes": 9185
     },
-    "chunk-GDZZIJOX.js": {
+    "chunk-DFLKXFCC.js": {
       "imports": [
         {
-          "path": "chunk-H3INMRSF.js",
+          "path": "chunk-FLWABIPZ.js",
           "kind": "import-statement"
         },
         {
@@ -3795,7 +3795,7 @@
     "main.js": {
       "imports": [
         {
-          "path": "chunk-H3INMRSF.js",
+          "path": "chunk-FLWABIPZ.js",
           "kind": "import-statement"
         },
         {
@@ -3999,7 +3999,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-GDZZIJOX.js",
+          "path": "chunk-DFLKXFCC.js",
           "kind": "dynamic-import"
         },
         {
@@ -4040,10 +4040,10 @@
           "bytesInOutput": 6232
         },
         "src/components/DonateBar.tsx": {
-          "bytesInOutput": 1360
+          "bytesInOutput": 2363
         },
         "src/data/donate.ts": {
-          "bytesInOutput": 171
+          "bytesInOutput": 599
         },
         "src/screens/Onboarding.tsx": {
           "bytesInOutput": 5235
@@ -4061,9 +4061,9 @@
           "bytesInOutput": 0
         }
       },
-      "bytes": 55357
+      "bytes": 56788
     },
-    "chunk-H3INMRSF.js": {
+    "chunk-FLWABIPZ.js": {
       "imports": [
         {
           "path": "chunk-E7ON7U3H.js",
@@ -4892,10 +4892,10 @@
       ],
       "inputs": {
         "src/style.css": {
-          "bytesInOutput": 449636
+          "bytesInOutput": 451167
         }
       },
-      "bytes": 449637
+      "bytes": 451168
     }
   }
 }
