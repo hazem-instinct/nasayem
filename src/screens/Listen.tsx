@@ -511,6 +511,7 @@ export default function Listen() {
 
             <Card>
                 <CardTitle hint={downloadedBytes() ? `${t('المحفوظ')} ${formatSize(downloadedBytes())}` : countText(SURAHS.length, 'سورة')}>{t('السورة')}</CardTitle>
+                <Note>{t('نص القرآن جوه التطبيق وشغال من غير نت دايمًا. الصوت (التلاوة) بس هو اللي محتاج تنزيل مرة واحدة، وبعدها بيتسمع أوفلاين.')}</Note>
                 <div className="deen-listen-list deen-listen-surahs" role="group" aria-label={t('اختيار السورة')}>
                     {SURAHS.map((item) => {
                         const key = offlineKey(reciter.folder, item.n);

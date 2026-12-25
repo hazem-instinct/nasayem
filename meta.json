@@ -966,7 +966,7 @@
       "format": "esm"
     },
     "src/data/names.ts": {
-      "bytes": 16046,
+      "bytes": 16043,
       "imports": [],
       "format": "esm"
     },
@@ -1515,7 +1515,7 @@
       "format": "esm"
     },
     "src/screens/Listen.tsx": {
-      "bytes": 29009,
+      "bytes": 29258,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -3198,7 +3198,7 @@
       },
       "bytes": 1068079
     },
-    "chunk-VQ3KG5KP.js": {
+    "chunk-V3LJJVCE.js": {
       "imports": [
         {
           "path": "chunk-DBFZCK3C.js",
@@ -3230,10 +3230,10 @@
           "bytesInOutput": 1878
         },
         "src/data/names.ts": {
-          "bytesInOutput": 31226
+          "bytesInOutput": 31223
         }
       },
-      "bytes": 33321
+      "bytes": 33318
     },
     "chunk-BOZKZA7Y.js": {
       "imports": [
@@ -3590,7 +3590,7 @@
       },
       "bytes": 58744
     },
-    "chunk-NMLOONTC.js": {
+    "chunk-H5CQ3CLN.js": {
       "imports": [
         {
           "path": "chunk-WC5YJCLP.js",
@@ -3647,10 +3647,10 @@
       "entryPoint": "src/screens/Listen.tsx",
       "inputs": {
         "src/screens/Listen.tsx": {
-          "bytesInOutput": 15129
+          "bytesInOutput": 15756
         }
       },
-      "bytes": 15841
+      "bytes": 16468
     },
     "chunk-WC5YJCLP.js": {
       "imports": [
@@ -3856,7 +3856,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-VQ3KG5KP.js",
+          "path": "chunk-V3LJJVCE.js",
           "kind": "dynamic-import"
         },
         {
@@ -3896,7 +3896,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-NMLOONTC.js",
+          "path": "chunk-H5CQ3CLN.js",
           "kind": "dynamic-import"
         },
         {
