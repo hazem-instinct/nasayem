@@ -2155,7 +2155,7 @@
       "format": "esm"
     },
     "src/screens/Settings.tsx": {
-      "bytes": 11773,
+      "bytes": 11849,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -2722,10 +2722,10 @@
       },
       "bytes": 9185
     },
-    "chunk-GSFUS6L3.js": {
+    "chunk-GD4UQDDF.js": {
       "imports": [
         {
-          "path": "chunk-HQOJJEP6.js",
+          "path": "chunk-XGUVA3R2.js",
           "kind": "import-statement"
         },
         {
@@ -2763,13 +2763,13 @@
       "entryPoint": "src/screens/Settings.tsx",
       "inputs": {
         "src/screens/Settings.tsx": {
-          "bytesInOutput": 11526
+          "bytesInOutput": 11602
         },
         "src/lib/backup.ts": {
           "bytesInOutput": 1607
         }
       },
-      "bytes": 13512
+      "bytes": 13588
     },
     "chunk-SDUOAXVF.js": {
       "imports": [],
@@ -3764,7 +3764,7 @@
     "main.js": {
       "imports": [
         {
-          "path": "chunk-HQOJJEP6.js",
+          "path": "chunk-XGUVA3R2.js",
           "kind": "import-statement"
         },
         {
@@ -3968,7 +3968,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-GSFUS6L3.js",
+          "path": "chunk-GD4UQDDF.js",
           "kind": "dynamic-import"
         },
         {
@@ -4026,7 +4026,7 @@
       },
       "bytes": 53783
     },
-    "chunk-HQOJJEP6.js": {
+    "chunk-XGUVA3R2.js": {
       "imports": [
         {
           "path": "chunk-E7ON7U3H.js",

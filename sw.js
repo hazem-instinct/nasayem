@@ -1,4 +1,4 @@
-const VERSION = 'v287';
+const VERSION = 'v288';
 const CACHE = `nasayem-${VERSION}`;
 // Kept across updates: what he has already listened to and read stays on the device.
 /* Every cache whose name starts with `deen-` holds content he downloaded (the hadith, the two
