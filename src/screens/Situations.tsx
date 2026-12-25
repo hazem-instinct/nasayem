@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Card, CardTitle, Note, RouteTabs } from '../components/ui';
-import { ar } from '../lib/format';
+import { ar, countText } from '../lib/format';
 import { DUAS } from '../data';
 import { SITUATIONS } from '../data/situations';
 import { t } from '../lib/i18n';
@@ -33,7 +33,7 @@ function chapterItems(chapter: Chapter) {
                     {item.note ? <p className="deen-dua-note">{item.note}</p> : null}
                     {item.repeat > 1 ? (
                         <p className="deen-dua-source">
-                            {t('تُقال')} {ar(item.repeat)} {t('مرات')}
+                            {t('تُقال')} {countText(item.repeat, 'مرة')}
                         </p>
                     ) : null}
                     {item.source ? <p className="deen-dua-ref">{item.source}</p> : null}

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Card, CardTitle, Note, RouteTabs } from '../components/ui';
-import { ar } from '../lib/format';
+import { ar, countText } from '../lib/format';
 import { ayahText, surahByNumber, surahLabel } from '../data';
 import { RUQYAH_AYAT, RUQYAH_DUAS } from '../data/ruqyah';
 import { t } from '../lib/i18n';
@@ -49,7 +49,7 @@ export default function Ruqyah() {
             ))}
             {block.repeat > 1 ? (
                 <p className="deen-dua-source">
-                    {t('تُقال')} {ar(block.repeat)} {t('مرات')}
+                    {t('تُقال')} {countText(block.repeat, 'مرة')}
                 </p>
             ) : null}
             <p className="deen-dua-ref">{block.source}</p>

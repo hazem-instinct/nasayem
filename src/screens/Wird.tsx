@@ -1,6 +1,6 @@
 import React from 'react';
 import { Card } from '../components/ui';
-import { ar } from '../lib/format';
+import { ar, countText } from '../lib/format';
 import { t, t2 } from '../lib/i18n';
 import { useWird } from '../lib/wird';
 import { WIRDS, wirdTarget } from '../data/wirds';
@@ -27,7 +27,7 @@ export default function Wird() {
                             <li key={index} className={state}>
                                 <p className="deen-wird-part-text">{t(part.text)}</p>
                                 <p className="deen-wird-part-meta">
-                                    {ar(got)} / {ar(part.count)} {t(wird.wird.unit)}
+                                    {ar(got)} / {countText(part.count, wird.wird.unit)}
                                 </p>
                             </li>
                         );
@@ -43,7 +43,7 @@ export default function Wird() {
                         <li key={item.id} className={item.id === wird.wird.id ? 'is-today' : ''}>
                             <span className="deen-wird-list-title">{t(item.title)}</span>
                             <span className="deen-wird-list-meta">
-                                {`${ar(wirdTarget(item))} ${t(item.unit)}`}
+                                {countText(wirdTarget(item), item.unit)}
                                 {item.id === wird.wird.id ? ` · ${t('النهاردة')}` : ''}
                             </span>
                         </li>

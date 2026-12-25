@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Card, CardTitle, Note, RouteTabs } from '../components/ui';
-import { ar } from '../lib/format';
+import { ar, countText } from '../lib/format';
 import { DUAS, ayahText, surahByNumber, surahLabel } from '../data';
 import { t } from '../lib/i18n';
 
@@ -58,7 +58,7 @@ export default function Duas() {
                                             {item.intro ? <p className="deen-dua-intro">{item.intro}</p> : null}
                                             <p className="deen-dua-text">{item.text}</p>
                                             {item.note ? <p className="deen-dua-note">{item.note}</p> : null}
-                                            {item.repeat > 1 ? <p className="deen-dua-source">{t('تُقال')} {ar(item.repeat)} {t('مرات')}</p> : null}
+                                            {item.repeat > 1 ? <p className="deen-dua-source">{t('تُقال')} {countText(item.repeat, 'مرة')}</p> : null}
                                             {item.source ? <p className="deen-dua-ref">{item.source}</p> : null}
                                         </li>
                                     ))}

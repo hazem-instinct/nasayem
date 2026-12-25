@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from '../shim';
 import { Card } from './ui';
-import { ar, clockText, durationText } from '../lib/format';
+import { ar, clockText, countText, durationText } from '../lib/format';
 import { t, t2 } from '../lib/i18n';
 import { wirdLineFor } from '../data/wirds';
 import type { useWird } from '../lib/wird';
@@ -89,13 +89,13 @@ export default function WirdCard({ wird, compact = false }: { wird: ReturnType<t
                             <span style={{ width: `${Math.round(partProgress * 100)}%` }} />
                         </div>
                         <p className="deen-wird-big">
-                            {ar(currentCount)} {t('من')} {ar(current?.count ?? 0)} {t(today.unit)}
+                            {ar(currentCount)} {t('من')} {countText(current?.count ?? 0, today.unit)}
                         </p>
                     </div>
 
                     {nextPart ? (
                         <p className="deen-wird-next">
-                            {t('بعده')}: {t(nextPart.text.length > 70 ? `${nextPart.text.slice(0, 70)}…` : nextPart.text)} · {ar(nextPart.count)} {t(today.unit)}
+                            {t('بعده')}: {t(nextPart.text.length > 70 ? `${nextPart.text.slice(0, 70)}…` : nextPart.text)} · {countText(nextPart.count, today.unit)}
                         </p>
                     ) : null}
 
@@ -130,14 +130,17 @@ export default function WirdCard({ wird, compact = false }: { wird: ReturnType<t
                 <p className="deen-wird-part-label">{t2(`${ar(today.parts.length)} أجزاء خلصوا`, `${today.parts.length} parts done`)}</p>
             ) : null}
 
-            <div className="deen-wird-total">
-                <div className="deen-wird-bar" role="progressbar" aria-valuemin={0} aria-valuemax={target} aria-valuenow={count}>
-                    <span style={{ width: `${Math.round(overall * 100)}%` }} />
+            {/* شريط «الورد كله» بيظهر بس لما الورد فيه أكتر من جزء، عشان ما يبقاش نفس الرقم مرتين */}
+            {today.parts.length > 1 ? (
+                <div className="deen-wird-total">
+                    <div className="deen-wird-bar" role="progressbar" aria-valuemin={0} aria-valuemax={target} aria-valuenow={count}>
+                        <span style={{ width: `${Math.round(overall * 100)}%` }} />
+                    </div>
+                    <p className="deen-wird-total-text">
+                        {t('الورد كله')} · {ar(count)} {t('من')} {ar(target)} {t(today.unit)}
+                    </p>
                 </div>
-                <p className="deen-wird-total-text">
-                    {t('الورد كله')} · {ar(count)} {t('من')} {ar(target)} {t(today.unit)}
-                </p>
-            </div>
+            ) : null}
 
             {phase === 'waiting' ? (
                 <p className="deen-wird-wait">{t2(`ورد النهاردة بيبدأ مع أذان الفجر · ${clockText(fajr)}`, `Today's wird starts at Fajr · ${clockText(fajr)}`)}</p>

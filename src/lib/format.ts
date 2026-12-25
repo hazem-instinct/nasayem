@@ -26,6 +26,23 @@ export function dateClockText(date: Date) {
 }
 
 /** "ساعة و١٤ دقيقة" for a millisecond gap. */
+/** صيغة العدد مع المعدود: ١ مرة، مرتين، ٣ مرات، ١١ مرة */
+const UNIT_FORMS: Record<string, { dual: string; many: string }> = {
+    'مرة': { dual: 'مرتين', many: 'مرات' },
+    'تسبيحة': { dual: 'تسبيحتين', many: 'تسبيحات' },
+    'صفحة': { dual: 'صفحتين', many: 'صفحات' },
+    'سورة': { dual: 'سورتين', many: 'سور' },
+    'ذكر': { dual: 'ذكرين', many: 'أذكار' },
+};
+
+export function countText(n: number, unit: string) {
+    const forms = UNIT_FORMS[unit];
+    if (!forms) return `${ar(n)} ${unit}`;
+    if (n === 2) return forms.dual;
+    if (n >= 3 && n <= 10) return `${ar(n)} ${forms.many}`;
+    return `${ar(n)} ${unit}`;
+}
+
 export function durationText(ms: number) {
     const minutes = Math.max(0, Math.round(ms / 60000));
     if (isEnglish()) {
