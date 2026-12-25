@@ -86,7 +86,7 @@ body {
 
 .deen-date-2 {
     margin-top: 2px;
-    font-size: 13px;
+    font-size: 14px;
 }
 
 .deen-tabs {
@@ -140,7 +140,7 @@ body {
     .deen-tabs a {
         width: 100%;
         box-sizing: border-box;
-        font-size: 13px;
+        font-size: 14px;
         padding: 0 4px;
         min-height: 40px;
     }
@@ -203,7 +203,7 @@ body {
 
 .deen-hint {
     color: var(--ds-ink-2);
-    font-size: 13px;
+    font-size: 14px;
 }
 
 /* next prayer */
@@ -254,7 +254,7 @@ body {
 
 .deen-next-where {
     margin: 10px 0 0;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--ds-ink-2);
 }
 
@@ -342,7 +342,7 @@ body {
 }
 
 .deen-tool-value {
-    font-size: 13px;
+    font-size: 14px;
     color: var(--ds-ink-2);
     line-height: 1.5;
 }
@@ -400,7 +400,7 @@ body {
 .deen-field-hint {
     display: block;
     margin-top: 6px;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--ds-ink-2);
 }
 
@@ -433,9 +433,10 @@ body {
 
 .deen-note {
     margin: 10px 2px 0;
-    font-size: 13px;
-    line-height: 1.7;
-    color: var(--ds-ink-2);
+    font-size: 14px;
+    line-height: 1.85;
+    color: var(--ds-ink);
+    opacity: 0.92;
 }
 
 .deen-listening {
@@ -554,7 +555,7 @@ body {
     background: var(--deen-card, #fff);
     color: var(--ds-ink-2);
     font: inherit;
-    font-size: 13px;
+    font-size: 14px;
     cursor: pointer;
 }
 
@@ -632,7 +633,7 @@ body {
 
 .deen-turn-sub {
     margin: 0 0 14px;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--ds-ink-2);
 }
 
@@ -727,7 +728,7 @@ body {
 }
 
 .deen-level-count {
-    font-size: 13px;
+    font-size: 14px;
     color: var(--ds-ink-3);
     flex: 0 0 auto;
 }
@@ -846,7 +847,7 @@ body {
 }
 
 .deen-offline-sub {
-    font-size: 13px;
+    font-size: 14px;
     color: var(--ds-ink-2);
 }
 
@@ -934,7 +935,7 @@ body {
 
 .deen-ayah-meta {
     margin: 0 0 8px;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--deen-accent);
     font-weight: 600;
 }
@@ -958,7 +959,7 @@ body {
 
 .deen-ayah-reciter {
     margin: 10px 0 0;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--ds-ink-2);
 }
 
@@ -977,7 +978,7 @@ body {
 /* quiz */
 .deen-quiz-progress {
     margin: 0 0 8px;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--ds-ink-2);
 }
 
@@ -1083,7 +1084,7 @@ body {
     border-radius: 999px;
     background: var(--deen-accent-soft);
     color: var(--deen-accent);
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
 }
 
@@ -1112,7 +1113,7 @@ body {
 
 .deen-dua-source {
     margin: 6px 0 0;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--ds-ink-2);
 }
 
@@ -1176,7 +1177,7 @@ body {
     border-radius: 999px;
     background: var(--deen-accent-soft);
     color: var(--deen-accent);
-    font-size: 13px;
+    font-size: 14px;
 }
 
 .deen-chapter .deen-dua-list {
@@ -1307,7 +1308,7 @@ body {
     border-radius: 50%;
     background: #f1f5f3;
     color: var(--deen-accent);
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
 }
 
@@ -1352,7 +1353,7 @@ body {
 }
 
 .deen-reader-status {
-    font-size: 13px;
+    font-size: 14px;
     color: var(--ds-ink-2);
 }
 
@@ -1763,7 +1764,7 @@ body.deen-reading .deen-leaf {
 }
 
 .deen-reader-back {
-    font-size: 13px;
+    font-size: 14px;
     color: var(--deen-accent);
     text-decoration: none;
     border: 1px solid #cfe3da;
@@ -2028,7 +2029,7 @@ body.deen-reading .deen-reader {
     background: transparent;
     color: #2f6b5e;
     font: inherit;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
 }
 
@@ -2050,7 +2051,7 @@ body.deen-reading .deen-reader {
     background: #2f6b5e;
     color: #fff;
     font: inherit;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
 }
 
@@ -2077,7 +2078,7 @@ body.deen-reading .deen-reader {
     background: transparent;
     color: #3a2c12;
     font: inherit;
-    font-size: 13px;
+    font-size: 14px;
     text-align: right;
 }
 
@@ -2112,7 +2113,7 @@ body.deen-reading .deen-reader {
 .deen-marker-top {
     margin: 0;
     font-family: 'SF Arabic', 'Geeza Pro', 'Noto Sans Arabic', system-ui, sans-serif;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
     color: #6f5219;
 }
@@ -2268,7 +2269,7 @@ body.deen-reading .deen-reader {
     background: #fdf7e6;
     color: #3f2c10;
     box-shadow: inset 0 0 0 1px #dcc287;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 2;
     white-space: nowrap;
 }
@@ -2489,7 +2490,7 @@ body.deen-reading .deen-reader {
 
 .deen-listen-meta {
     margin: 3px 0 8px;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--ds-ink-2);
 }
 
@@ -2606,7 +2607,7 @@ body.deen-reading .deen-reader {
 
 .deen-listen-error {
     margin: 8px 0 0;
-    font-size: 13px;
+    font-size: 14px;
     color: #a3372a;
 }
 
@@ -2687,7 +2688,7 @@ body.deen-reading .deen-reader {
 }
 
 .deen-listen-entry-sub {
-    font-size: 13px;
+    font-size: 14px;
     color: var(--ds-ink-2);
 }
 
@@ -2839,7 +2840,7 @@ body.deen-reading .deen-update {
     border-radius: 12px;
     background: var(--deen-card, #fff);
     box-shadow: 0 8px 20px rgba(37, 31, 33, 0.16);
-    font-size: 13px;
+    font-size: 14px;
     color: var(--ds-ink-2);
 }
 
@@ -2852,7 +2853,7 @@ body.deen-reading .deen-update {
     background: var(--deen-accent);
     color: #fff;
     font: inherit;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
 }
 
@@ -2864,7 +2865,7 @@ body.deen-reading .deen-update {
     background: var(--deen-card, #fff);
     color: var(--ds-ink-2);
     font: inherit;
-    font-size: 13px;
+    font-size: 14px;
 }
 
 /* the whole-sheikh download, beside his name */
@@ -2887,7 +2888,7 @@ body.deen-reading .deen-update {
 
 .deen-dl-sheikh-text {
     flex: 1 1 100%;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--ds-ink-2);
 }
 
@@ -2911,7 +2912,7 @@ body.deen-reading .deen-update {
     background: var(--deen-accent);
     color: #fff;
     font: inherit;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
 }
 
@@ -2950,7 +2951,7 @@ body.deen-reading .deen-update {
     align-items: center;
     gap: 10px;
     margin-bottom: 10px;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--ds-ink-2);
 }
 
@@ -3014,7 +3015,7 @@ body.deen-reading .deen-update {
     background: var(--deen-card, #fff);
     color: var(--deen-accent);
     font: inherit;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
 }
 
@@ -3181,7 +3182,7 @@ html[data-theme='dark'] body {
 
 .deen-calibrate-text {
     margin: 0 0 10px;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.7;
     color: var(--ds-ink-2);
 }
@@ -3189,7 +3190,7 @@ html[data-theme='dark'] body {
 .deen-diag {
     margin: 10px 0 6px;
     text-align: start;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--ds-ink-2);
 }
 
@@ -3215,7 +3216,7 @@ html[data-theme='dark'] body {
 .deen-calibrate-steps {
     margin: 0 0 10px;
     padding-inline-start: 18px;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.9;
     color: var(--ds-ink);
 }
@@ -3246,14 +3247,14 @@ a.deen-button {
 .deen-ask-examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .deen-ask-chip {
     border: 1px solid #cfdcd7; background: transparent; color: inherit; border-radius: 999px;
-    padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer;
+    padding: 6px 12px; font: inherit; font-size: 14px; cursor: pointer;
 }
 .deen-ask-chip:hover { background: #eef4f2; }
 .deen-ask-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 14px; }
 .deen-ask-item { border-top: 1px solid var(--deen-line, #e6e9e7); padding-top: 12px; }
 .deen-ask-item:first-child { border-top: 0; padding-top: 0; }
 .deen-ask-ayah { font-size: 19px; line-height: 2; margin: 0 0 6px; font-family: 'Amiri Quran', 'Traditional Arabic', serif; }
-.deen-ask-ref { margin: 0 0 6px; font-size: 13px; color: #2f6b5e; font-weight: 600; }
+.deen-ask-ref { margin: 0 0 6px; font-size: 14px; color: #2f6b5e; font-weight: 600; }
 .deen-ask-tafsir { margin: 0; font-size: 15px; line-height: 1.85; }
 .deen-ask-tafsir.is-muted { color: #6b7a75; }
 
@@ -3287,11 +3288,11 @@ a.deen-button {
 }
 .deen-chat-wait { margin: 0; font-size: 15px; color: #6b7a75; }
 .deen-chat-answer { display: grid; gap: 14px; }
-.deen-chat-head { margin: 0; font-size: 13px; font-weight: 700; color: #2f6b5e; letter-spacing: 0; }
+.deen-chat-head { margin: 0; font-size: 14px; font-weight: 700; color: #2f6b5e; letter-spacing: 0; }
 .deen-chat-quote { border-inline-start: 3px solid #d7e3df; padding-inline-start: 12px; }
 .deen-chat-text { margin: 0 0 6px; font-size: 16px; line-height: 1.95; }
 .deen-src-work { margin-top: 10px; border-top: 1px dashed #e6e9e7; padding-top: 8px; }
-.deen-src-name { margin: 0 0 4px; font-size: 13px; font-weight: 700; color: #2f6b5e; }
+.deen-src-name { margin: 0 0 4px; font-size: 14px; font-weight: 700; color: #2f6b5e; }
 .deen-src-quote { margin: 0 0 6px; font-size: 15px; line-height: 1.9; }
 .deen-src-lead { margin: 0; font-size: 14px; line-height: 1.85; color: #4a5a55; }
 
@@ -3316,7 +3317,7 @@ html[data-theme='night'] .deen-boot-fail button { background: #d9b45f; color: #1
 .deen-hadith-row:first-child { border-top: 0; }
 .deen-hadith-row-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px; }
 .deen-hadith-name { font-size: 17px; font-weight: 700; color: #22302c; text-decoration: none; }
-.deen-hadith-meta { font-size: 13px; color: #5b6b66; }
+.deen-hadith-meta { font-size: 14px; color: #5b6b66; }
 .deen-hadith-row-actions { display: flex; gap: 8px; margin-top: 10px; }
 .deen-hadith-row-actions .deen-button { margin: 0; }
 .deen-hadith-tools { display: flex; flex-direction: column; gap: 10px; }
@@ -3326,14 +3327,14 @@ html[data-theme='night'] .deen-boot-fail button { background: #d9b45f; color: #1
 .deen-hadith-item { border-top: 1px solid rgba(47, 107, 94, 0.14); padding: 16px 0; }
 .deen-hadith-item:first-child { border-top: 0; padding-top: 0; }
 .deen-hadith-item-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-.deen-hadith-number { font-size: 13px; font-weight: 700; color: #2f6b5e; background: rgba(47, 107, 94, 0.1); border-radius: 999px; padding: 3px 10px; }
+.deen-hadith-number { font-size: 14px; font-weight: 700; color: #2f6b5e; background: rgba(47, 107, 94, 0.1); border-radius: 999px; padding: 3px 10px; }
 .deen-hadith-grades { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
 .deen-grade { font-size: 12px; border-radius: 999px; padding: 3px 9px; background: rgba(180, 83, 9, 0.12); color: #8a4a09; display: inline-flex; gap: 5px; align-items: baseline; }
 .deen-grade.is-sound { background: rgba(47, 107, 94, 0.12); color: #235a4e; }
 .deen-grade.is-sahihayn { background: rgba(47, 107, 94, 0.08); color: #2f6b5e; }
 .deen-grade em { font-style: normal; font-size: 11px; opacity: 0.75; }
-.deen-hadith-text { font-size: 17px; line-height: 2; color: #1f2b27; margin: 0 0 10px; }
-.deen-hadith-copy { width: auto; padding: 8px 18px; font-size: 13px; }
+.deen-hadith-text { font-size: 17px; line-height: 2.05; color: #1f2b27; margin: 0 0 10px; }
+.deen-hadith-copy { width: auto; padding: 8px 18px; font-size: 14px; }
 .deen-hit-open { display: block; width: 100%; text-align: right; background: none; border: 0; padding: 0; font: inherit; color: inherit; }
 .deen-hit-open .deen-hadith-text { display: block; }
 
@@ -3390,7 +3391,7 @@ html[data-theme='night'] .deen-boot-fail button { background: #d9b45f; color: #1
 .deen-ep { border-top: 1px solid rgba(47, 107, 94, 0.14); padding: 14px 0; }
 .deen-ep:first-child { border-top: 0; }
 .deen-ep-head { display: flex; gap: 10px; align-items: flex-start; }
-.deen-ep-n { flex: 0 0 auto; min-width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; background: rgba(47, 107, 94, 0.1); color: #2f6b5e; font-size: 13px; font-weight: 700; }
+.deen-ep-n { flex: 0 0 auto; min-width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; background: rgba(47, 107, 94, 0.1); color: #2f6b5e; font-size: 14px; font-weight: 700; }
 .deen-ep-title { min-width: 0; }
 .deen-ep-title p { margin: 0; font-size: 15.5px; line-height: 1.6; color: #1f2b27; }
 .deen-ep-meta { font-size: 12.5px; color: #6b7a75; margin-top: 3px; }
@@ -3422,7 +3423,7 @@ html[data-theme='night'] .deen-boot-fail button { background: #d9b45f; color: #1
     box-shadow: 0 -6px 18px rgba(31, 43, 39, 0.08);
 }
 .deen-playbar-text { flex: 0 0 auto; font-size: 12.5px; color: var(--deen-accent); font-weight: 600; }
-.deen-playbar-title { flex: 1 1 auto; min-width: 0; font-size: 13px; color: #3c4a45; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.deen-playbar-title { flex: 1 1 auto; min-width: 0; font-size: 14px; color: #3c4a45; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .deen-playbar .deen-ep-btn { flex: 0 0 auto; min-height: 36px; }
 
 .deen-story-label { margin: 4px 2px 0; font-size: 12.5px; font-weight: 600; color: var(--deen-accent); letter-spacing: 0.2px; }
@@ -3504,7 +3505,7 @@ html[data-theme='night'] .deen-boot-fail button { background: #d9b45f; color: #1
     font-weight: 600;
     cursor: pointer;
 }
-.deen-picker-caret { color: var(--deen-accent); font-size: 13px; }
+.deen-picker-caret { color: var(--deen-accent); font-size: 14px; }
 .deen-sheet-wrap { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; }
 .deen-sheet-scrim { position: absolute; inset: 0; border: 0; background: rgba(8, 18, 15, 0.55); cursor: pointer; }
 .deen-sheet {
@@ -3584,12 +3585,12 @@ html[data-theme='night'] .deen-boot-fail button { background: #d9b45f; color: #1
 .deen-bookcard-meta { margin: 6px 0 0; font-size: 12.5px; line-height: 1.8; color: #6f6a66; }
 .deen-hadith-bab { margin: 18px 0 8px; padding: 0 0 6px; font-size: 15px; font-weight: 700; color: #8a6d2f; border-bottom: 1px solid #e6dcc4; }
 .deen-source { margin: 12px 0 0; padding: 12px 14px; border-radius: 14px; background: #f7f4ec; border: 1px solid #e8dfc9; }
-.deen-source-line { margin: 0 0 8px; font-size: 13px; color: #4a4642; }
+.deen-source-line { margin: 0 0 8px; font-size: 14px; color: #4a4642; }
 .deen-source-list { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; font-size: 12.5px; line-height: 1.7; }
 .deen-source-list dt { color: #8a6d2f; font-weight: 700; }
 .deen-source-list dd { margin: 0; color: #4a4642; word-break: break-word; }
 .deen-source-list a { color: #1f6f5c; text-decoration: underline; }
-.deen-bookcard-out { display: inline-block; margin-top: 10px; padding: 8px 14px; border-radius: 12px; border: 1px solid #1f6f5c; color: #1f6f5c; font-size: 13px; font-weight: 700; text-decoration: none; }
+.deen-bookcard-out { display: inline-block; margin-top: 10px; padding: 8px 14px; border-radius: 12px; border: 1px solid #1f6f5c; color: #1f6f5c; font-size: 14px; font-weight: 700; text-decoration: none; }
 
 /* ===== نسائم — الشكل الجديد: كحلي غامق وأخضر غامق ===== */
 .deen-shell {
@@ -3674,7 +3675,7 @@ html[data-theme='night'] .deen-boot-fail button { background: #d9b45f; color: #1
 .deen-categories { padding: 4px 0 8px; }
 .deen-cat-title { margin: 8px 0 2px; font-size: 20px; color: var(--deen-navy); }
 .deen-shell.is-dark .deen-cat-title { color: #f3ead1; }
-.deen-cat-lead { margin: 0 0 14px; font-size: 13px; line-height: 1.8; color: var(--ds-ink-3); }
+.deen-cat-lead { margin: 0 0 14px; font-size: 14px; line-height: 1.8; color: var(--ds-ink-3); }
 
 .deen-cat-grid {
     list-style: none;
@@ -3753,7 +3754,7 @@ html[data-theme='night'] .deen-boot-fail button { background: #d9b45f; color: #1
     background: none;
     border: 0;
     color: var(--ds-ink-3);
-    font-size: 13px;
+    font-size: 14px;
     font-family: inherit;
     text-decoration: underline;
 }
@@ -3783,7 +3784,7 @@ html[data-theme='night'] .deen-boot-fail button { background: #d9b45f; color: #1
     border: 1px solid var(--deen-green);
     background: var(--deen-green);
     color: #f4f8f4;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
     font-family: inherit;
 }
@@ -4101,7 +4102,7 @@ html, body { background: #f6f2e8; }
 }
 
 .deen-answer-note {
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.8;
     color: #b9c7d4;
     margin: 10px 0 0;
@@ -4247,7 +4248,7 @@ html[data-theme='dark'] {
     border-color: var(--deen-accent);
 }
 .deen-ayah-hit-ref {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
     color: var(--deen-accent);
 }
@@ -4441,7 +4442,7 @@ html[data-theme='dark'] {
 }
 
 .deen-kit-pct {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
     color: var(--deen-accent);
 }
@@ -4477,7 +4478,7 @@ html[data-theme='dark'] {
     background: transparent;
     color: inherit;
     font: inherit;
-    font-size: 13px;
+    font-size: 14px;
     cursor: pointer;
 }
 
@@ -4499,7 +4500,7 @@ html[data-theme='dark'] {
 /* --- a screen whose code did not arrive, and the moment before it does --- */
 .deen-loading {
     margin: 18px 2px;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--ds-ink-2);
 }
 
@@ -4520,7 +4521,7 @@ html[data-theme='dark'] {
 
 .deen-screen-fail-sub {
     margin: 0 0 12px;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.7;
     color: var(--ds-ink-2);
 }
@@ -4967,7 +4968,7 @@ html[data-theme='dark'] {
 
 .deen-surah-head .sh-medal b {
     font-weight: 400;
-    font-size: 13px;
+    font-size: 14px;
     color: #5a3a17;
 }
 
@@ -5198,7 +5199,7 @@ html[data-theme='dark'] {
 }
 .deen-quick-key {
     flex: 0 0 auto;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--ds-ink-2);
     white-space: nowrap;
 }
@@ -5211,7 +5212,7 @@ html[data-theme='dark'] {
     background: #fff;
     color: inherit;
     font-family: inherit;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.3;
 }
 .deen-shell.is-dark .deen-quick-select {
@@ -5224,7 +5225,7 @@ html[data-theme='dark'] {
 }
 .deen-quick-val {
     margin-inline-start: auto;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--ds-ink-2);
 }
 
@@ -5237,7 +5238,7 @@ html[data-theme='dark'] {
     margin: 2px 2px 10px;
 }
 .deen-focus-back {
-    font-size: 13px;
+    font-size: 14px;
     color: var(--ds-ink-2);
     text-decoration: none;
 }
@@ -5354,7 +5355,7 @@ html[data-theme='dark'] {
 .deen-focus-done,
 .deen-focus-play {
     font-family: inherit;
-    font-size: 13px;
+    font-size: 14px;
     border-radius: 999px;
     padding: 7px 14px;
     border: 1px solid rgba(206, 170, 92, 0.55);
@@ -5631,7 +5632,7 @@ body.deen-focusing .deen-shell {
 }
 .deen-cal-day-greg {
     margin: 3px 0 12px;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--ds-ink-2);
 }
 .deen-cal-times {
@@ -5822,7 +5823,7 @@ body.deen-focusing .deen-shell {
     background: rgba(63, 154, 114, 0.16);
     color: #eaf3ec;
     font-family: inherit;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
 }
@@ -5974,15 +5975,15 @@ body.deen-focusing .deen-shell {
 .deen-adhkar-track { border: 1px solid var(--deen-line, #2a3a35); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
 .deen-adhkar-track-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .deen-adhkar-sheikh { font-weight: 700; }
-.deen-adhkar-session { font-size: 13px; opacity: 0.8; }
-.deen-adhkar-meta { display: flex; gap: 14px; font-size: 13px; opacity: 0.85; }
+.deen-adhkar-session { font-size: 14px; opacity: 0.8; }
+.deen-adhkar-meta { display: flex; gap: 14px; font-size: 14px; opacity: 0.85; }
 .deen-adhkar-ok { color: #2f6b5e; font-weight: 700; }
 .deen-adhkar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .deen-adhkar-source { font-size: 12px; opacity: 0.75; margin: 0; }
 .deen-adhkar-source a { color: inherit; text-decoration: underline; }
 
 .deen-adhkar-title { margin: 18px 0 6px; font-weight: 700; font-size: 15px; opacity: 0.9; }
-.deen-adhkar-hint { margin: 0 0 8px; font-size: 13px; line-height: 1.6; opacity: 0.75; }
+.deen-adhkar-hint { margin: 0 0 8px; font-size: 14px; line-height: 1.6; opacity: 0.75; }
 
 /* ==========================================================================
    ثيم «ليلي» — الطراز اللي حازم بعته من «سكون»: سما داكنة بنجوم، ذهبي، وخط تركوازي.
@@ -6177,7 +6178,7 @@ html[data-theme='night'] body {
 
 .deen-night-sub {
     margin: 6px 0 0;
-    font-size: 13px;
+    font-size: 14px;
     color: #9fb0cc;
 }
 
@@ -6198,7 +6199,7 @@ html[data-theme='night'] body {
 }
 
 .deen-night-date {
-    font-size: 13px;
+    font-size: 14px;
     color: #9fb0cc;
 }
 
@@ -6274,7 +6275,7 @@ html[data-theme='night'] body {
 .deen-last-third {
     margin: 10px 0 0;
     text-align: center;
-    font-size: 13px;
+    font-size: 14px;
     color: #cbb27a;
 }
 
@@ -7127,7 +7128,7 @@ html[data-theme='night'] body {
    الألوان من متغيّرات الثيم، فالليل والنهار شغالين من غير قواعد زيادة.
    ========================================================================== */
 .deen-pd-count { font-size: 26px; font-weight: 700; color: var(--deen-gold); margin: 4px 0 6px; }
-.deen-pd-hint { font-size: 13px; line-height: 1.9; color: var(--ds-ink-2); margin: 0; }
+.deen-pd-hint { font-size: 14px; line-height: 1.9; color: var(--ds-ink-2); margin: 0; }
 .deen-pd-card.is-now { border-color: var(--deen-gold); box-shadow: 0 0 0 1px var(--deen-gold-soft); }
 .deen-pd-list { list-style: none; margin: 4px 0 0; padding: 0; }
 .deen-pd-item { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-top: 1px solid var(--deen-line); }
@@ -7143,7 +7144,7 @@ html[data-theme='night'] body {
 .deen-pd-item.is-done .deen-pd-title { color: var(--ds-ink-2); }
 .deen-pd-text { font-size: 14px; line-height: 1.95; color: var(--ds-ink-2); margin: 0 0 4px; }
 .deen-pd-src { font-size: 12px; color: var(--deen-gold); margin: 0; }
-.deen-pd-note { font-size: 13px; line-height: 1.9; color: var(--ds-ink-2); margin: 0; }
+.deen-pd-note { font-size: 14px; line-height: 1.9; color: var(--ds-ink-2); margin: 0; }
 
 .deen-qada-field { display: block; margin: 0 0 14px; }
 .deen-qada-field span { display: block; font-size: 14px; color: var(--ds-ink-2); margin-bottom: 6px; }
@@ -7154,11 +7155,11 @@ html[data-theme='night'] body {
 .deen-qada-eq { font-size: 16px; line-height: 2; color: var(--ds-ink); margin: 4px 0 10px; }
 .deen-qada-eq strong { color: var(--deen-gold); font-size: 20px; }
 .deen-qada-result { font-size: 16px; line-height: 2; color: var(--ds-ink); margin: 0 0 10px; }
-.deen-qada-note { font-size: 13px; line-height: 1.9; color: var(--ds-ink-2); margin: 0; }
+.deen-qada-note { font-size: 14px; line-height: 1.9; color: var(--ds-ink-2); margin: 0; }
 
 .deen-wird-pick { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 10px; }
 .deen-wird-chip {
-    padding: 9px 14px; border-radius: 999px; font: inherit; font-size: 13px; cursor: pointer;
+    padding: 9px 14px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer;
     color: var(--ds-ink-2); background: transparent; border: 1px solid var(--deen-line);
 }
 .deen-wird-chip.is-on { color: var(--deen-gold); border-color: var(--deen-gold); background: var(--deen-gold-soft); font-weight: 700; }
@@ -7172,7 +7173,7 @@ html[data-theme='night'] body {
 .deen-wird-more {
     display: block; margin: 12px 0 0; padding-top: 10px; text-align: center;
     border-top: 1px solid rgba(217, 180, 95, 0.16);
-    font-size: 13px; color: #d9c091; text-decoration: none;
+    font-size: 14px; color: #d9c091; text-decoration: none;
 }
 .deen-wird-home .deen-wird-title { font-size: 22px; margin: 4px 0 8px; }
 .deen-wird-home .deen-wird-tap { width: 96px; height: 96px; font-size: 19px; margin-top: 2px; }
@@ -7328,7 +7329,7 @@ html[data-theme='night'] body {
 /* v272: أكتر من ورد في اليوم (الجمعة مثلًا) */
 .deen-wird-block + .deen-wird-block { margin-top: 4px; }
 .deen-wird-block.is-primary .deen-wird-title { margin-top: 4px; }
-.deen-wird-block-done { margin: 8px 0 2px; font-size: 13px; font-weight: 700; color: #9fdc9a; }
+.deen-wird-block-done { margin: 8px 0 2px; font-size: 14px; font-weight: 700; color: #9fdc9a; }
 .deen-wird-extra { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid rgba(217, 180, 95, 0.22); }
 .deen-wird-extra-label { margin: 0 0 12px; font-size: 12.5px; font-weight: 700; color: #f2cf7a; }
 .deen-wird-extra .deen-wird-title { font-size: 20px; }
@@ -7382,7 +7383,7 @@ html[data-theme='night'] body {
 .deen-ach-stats strong { color: #f2cf7a; font-variant-numeric: tabular-nums; }
 .deen-ach-date { width: 100%; padding: 11px 13px; border-radius: 12px; font: inherit; font-size: 14px; color: #eef3fb; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(217, 180, 95, 0.3); }
 .deen-ach-history { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.deen-ach-history li { display: flex; justify-content: space-between; font-size: 13px; color: #a9b7c9; }
+.deen-ach-history li { display: flex; justify-content: space-between; font-size: 14px; color: #a9b7c9; }
 .deen-ach-history li.is-done { color: #bfe3b0; }
 .deen-ach-history-mark { font-weight: 800; }
 .deen-shell[data-theme='light'] .deen-ach-title,
@@ -7391,13 +7392,13 @@ html[data-theme='night'] body {
 .deen-shell[data-theme='light'] .deen-ach-note { color: #5a6a7c; }
 
 /* v273: إذاعة القرآن الكريم */
-.deen-radio-live { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; font-size: 13px; font-weight: 700; color: #f2cf7a; }
+.deen-radio-live { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; font-size: 14px; font-weight: 700; color: #f2cf7a; }
 .deen-radio-dot { width: 9px; height: 9px; border-radius: 50%; background: #ff5b5b; box-shadow: 0 0 0 4px rgba(255, 91, 91, 0.16); }
 .deen-radio-state { margin: 10px 0 0; font-size: 17px; font-weight: 700; color: #eef3fb; }
-.deen-radio-offline { margin: 10px 0 0; padding: 9px 12px; border-radius: 12px; font-size: 13px; font-weight: 700; color: #ffd7d7; background: rgba(255, 91, 91, 0.14); border: 1px solid rgba(255, 91, 91, 0.35); }
+.deen-radio-offline { margin: 10px 0 0; padding: 9px 12px; border-radius: 12px; font-size: 14px; font-weight: 700; color: #ffd7d7; background: rgba(255, 91, 91, 0.14); border: 1px solid rgba(255, 91, 91, 0.35); }
 .deen-radio-actions { margin: 14px 0 0; }
 .deen-radio-play { width: 100%; min-height: 56px; font-size: 18px; font-weight: 800; border-radius: 16px; }
-.deen-radio-volume { display: flex; align-items: center; gap: 12px; margin: 16px 0 0; font-size: 13px; color: #cfdcec; }
+.deen-radio-volume { display: flex; align-items: center; gap: 12px; margin: 16px 0 0; font-size: 14px; color: #cfdcec; }
 .deen-radio-volume input { flex: 1; }
 .deen-radio-note { margin: 14px 0 0; font-size: 11.5px; line-height: 1.8; color: #93a3b8; }
 /* v273: شكل شريط الصوت والتنقل بين الأيام بألوان التطبيق */
@@ -7448,7 +7449,7 @@ html[data-theme='night'] body {
 .deen-names-meaning { margin: 6px 0 0; font-size: 13.5px; line-height: 1.9; color: #eef3fb; }
 .deen-names-ev { margin: 8px 0 0; font-size: 11.5px; color: #9fdc9a; }
 .deen-names-ev.is-none { color: #93a3b8; }
-.deen-names-empty { text-align: center; font-size: 13px; color: #93a3b8; }
+.deen-names-empty { text-align: center; font-size: 14px; color: #93a3b8; }
 .deen-shell[data-theme='light'] .deen-names-meaning { color: #1d2a36; }
 .deen-shell[data-theme='light'] .deen-names-note { color: #3a4a5a; }
 
@@ -7460,17 +7461,17 @@ html[data-theme='night'] body {
 .deen-sahaba-body { display: grid; gap: 3px; padding: 10px 13px 12px; }
 .deen-sahaba-name { font-size: 1.06rem; font-weight: 700; color: #f2e4c4; }
 .deen-sahaba-role { font-size: 0.86rem; color: #d6b26e; }
-.deen-sahaba-meta { font-size: 0.78rem; color: rgba(242,228,196,0.62); }
+.deen-sahaba-meta { font-size: 0.82rem; color: rgba(242,228,196,0.62); }
 .deen-sahaba-hero { position: relative; border-radius: 18px; overflow: hidden; margin-bottom: 14px; border: 1px solid rgba(214,178,110,0.28); }
 .deen-sahaba-hero-text { position: absolute; inset: auto 0 0 0; padding: 12px 14px 13px; background: linear-gradient(to top, rgba(10,8,14,0.92), rgba(10,8,14,0.35) 60%, transparent); }
 .deen-sahaba-hero-name { margin: 0; font-size: 1.4rem; color: #f6e8c8; }
 .deen-sahaba-hero-role { margin: 2px 0 0; font-size: 0.9rem; color: #d6b26e; }
-.deen-sahaba-hero-full { margin: 4px 0 0; font-size: 0.78rem; color: rgba(246,232,200,0.72); }
-.deen-sahaba-hero-years { margin: 2px 0 0; font-size: 0.78rem; color: rgba(246,232,200,0.55); }
+.deen-sahaba-hero-full { margin: 4px 0 0; font-size: 0.82rem; color: rgba(246,232,200,0.72); }
+.deen-sahaba-hero-years { margin: 2px 0 0; font-size: 0.82rem; color: rgba(246,232,200,0.55); }
 .deen-sahaba-para + .deen-sahaba-para { margin-top: 14px; padding-top: 12px; border-top: 1px dashed rgba(214,178,110,0.22); }
-.deen-sahaba-text { margin: 0; font-size: 0.98rem; line-height: 1.95; color: #eee3cc; }
+.deen-sahaba-text { margin: 0; font-size: 0.98rem; line-height: 2.05; color: #eee3cc; }
 .deen-sahaba-src { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.deen-sahaba-src li { font-size: 0.72rem; padding: 3px 9px; border-radius: 999px; background: rgba(214,178,110,0.12); color: #d6b26e; border: 1px solid rgba(214,178,110,0.22); }
+.deen-sahaba-src li { font-size: 0.8rem; padding: 3px 9px; border-radius: 999px; background: rgba(214,178,110,0.12); color: #d6b26e; border: 1px solid rgba(214,178,110,0.22); }
 .deen-sahaba-back { text-align: center; margin: 4px 0 22px; }
 .deen-sahaba-back a { color: #d6b26e; }
 .deen-sahaba-audio { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }

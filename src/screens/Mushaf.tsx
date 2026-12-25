@@ -550,6 +550,8 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
     const [pageInput, setPageInput] = useState('');
     const [hifz, setHifz] = useState<null | { phase: 'hidden' } | { phase: 'listening' } | { phase: 'result'; result: CheckResult }>(null);
     const [hifzNote, setHifzNote] = useState<string | null>(null);
+    /* التسميع بيبدأ من الآية اللي داس عليها مطوّل، مش من أول الصفحة */
+    const [hifzFrom, setHifzFrom] = useState<{ s: number; a: number } | null>(null);
     const [rules, setRules] = useState<{ h: number; y: number } | null>(null);
     const [turn, setTurn] = useState<'next' | 'prev' | null>(null);
     /* the printed leaf turning in 3D: t is how far the page has swung (0..1) */
@@ -587,6 +589,11 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
 
     const reciter = reciterById(value.reciter);
     const verses = useMemo(() => versesOfPage(page), [page]);
+    const hifzVerses = useMemo(() => {
+        if (!hifzFrom) return verses;
+        const at = verses.findIndex((verse) => verse.s === hifzFrom.s && verse.a === hifzFrom.a);
+        return at <= 0 ? verses : verses.slice(at);
+    }, [verses, hifzFrom]);
     const firstVerse = verses[0] ?? { s: 1, a: 1 };
     const surahNow = surahByNumber(spot.s);
     const juz = juzOfPage(page);
@@ -1348,13 +1355,13 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
     const marksByVerse = useMemo(() => {
         if (!hifz || hifz.phase !== 'result') return null;
         let index = 0;
-        return verses.map((verse) => {
+        return hifzVerses.map((verse) => {
             const count = tokenize(plainVerse(verse.s, verse.a)).length;
             const slice = hifz.result.marks.slice(index, index + count);
             index += count;
             return slice;
         });
-    }, [hifz, verses]);
+    }, [hifz, hifzVerses]);
 
     // words written onto the page as he recites: matched in order, one word at a time, and the
     // page's own words are what is drawn, so the layout never jumps while the text fills in
@@ -1363,7 +1370,7 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
         const state = listen.state;
         const text = state.status === 'listening' ? `${state.heard} ${state.interim}`.trim() : '';
         const spoken = tokenize(text).map((word) => word.key);
-        const perVerse = verses.map((verse) => tokenize(plainVerse(verse.s, verse.a)));
+        const perVerse = hifzVerses.map((verse) => tokenize(plainVerse(verse.s, verse.a)));
         const flat = perVerse.reduce<{ text: string; key: string }[]>((all, words) => all.concat(words), []);
         type LiveState = 'ok' | 'wrong' | 'missed' | 'pending' | 'next';
         const states: LiveState[] = flat.map(() => 'pending');
@@ -1399,10 +1406,10 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
         if (waiting >= 0) states[waiting] = 'next';
         let cursor = 0;
         return perVerse.map((words) => words.map((word) => ({ text: word.text, state: states[cursor++] })));
-    }, [hifz, verses, listen.state]);
+    }, [hifz, hifzVerses, listen.state]);
 
     const reciteStats = useMemo(() => {
-        const total = verses.reduce((count, verse) => count + tokenize(plainVerse(verse.s, verse.a)).length, 0);
+        const total = hifzVerses.reduce((count, verse) => count + tokenize(plainVerse(verse.s, verse.a)).length, 0);
         if (hifz?.phase === 'result') {
             return { total, ok: hifz.result.correct, wrong: hifz.result.wrong, missed: hifz.result.missed };
         }
@@ -1419,7 +1426,7 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
             }
         }
         return { total, ok, wrong, missed };
-    }, [verses, liveByVerse, hifz]);
+    }, [hifzVerses, liveByVerse, hifz]);
 
     const local = useLocalReciter();
 
@@ -1436,12 +1443,12 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
     /* the same page, coloured from the on-device model's own word timings */
     const localByVerse = useMemo(() => {
         if (!hifz || hifz.phase !== 'listening' || local.status !== 'listening') return null;
-        const perVerse = verses.map((verse) => tokenize(plainVerse(verse.s, verse.a)));
+        const perVerse = hifzVerses.map((verse) => tokenize(plainVerse(verse.s, verse.a)));
         const flat = perVerse.reduce<{ text: string; key: string }[]>((all, words) => all.concat(words), []);
         const states = mapWords(flat.map((word) => word.text), local.heard);
         let cursor = 0;
         return perVerse.map((words) => words.map((word) => ({ text: word.text, state: states[cursor++] })));
-    }, [hifz, verses, local.status, local.heard]);
+    }, [hifz, hifzVerses, local.status, local.heard]);
 
     /* the bar's wave and its «أسمعك» come from the microphone itself */
     const mic = useMicLevel(hifz?.phase === 'listening' && (local.status === 'listening' || local.status === 'idle'));
@@ -1722,7 +1729,7 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
     if (hifz) {
         // one tool swapped for two keeps the bar at the same height, so the page never shifts
         const keep = tools.filter((tool) => tool.label !== t('مشاركة'));
-        keep.push({ label: t('رجّع الكلام'), icon: 'hifz', onClick: () => { setHifz(null); setHifzNote(null); setSheet(null); } });
+        keep.push({ label: t('رجّع الكلام'), icon: 'hifz', onClick: () => { setHifz(null); setHifzFrom(null); setHifzNote(null); setSheet(null); } });
         keep.push({
             label: hifz.phase === 'listening' ? t('خلصت، صحّح') : hifz.phase === 'result' ? t('صحّح تاني') : t('ابدأ التسميع'),
             icon: 'mic',
@@ -1827,6 +1834,20 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
                                     </button>
                                     <button type="button" className="deen-ayah-menu-tafsir" onClick={() => openTafsir(menu.s, menu.a)}>
                                         {t('التفسير')}
+                                    </button>
+                                    <button
+                                        type="button"
+                                        className="deen-ayah-menu-tafsir"
+                                        onClick={() => {
+                                            setHifzFrom({ s: menu.s, a: menu.a });
+                                            setMenu(null);
+                                            setHifzNote(null);
+                                            local.reset();
+                                            setHifz({ phase: 'listening' });
+                                            listen.start();
+                                        }}
+                                    >
+                                        {t('سمّع من هنا')}
                                     </button>
                                 </div>
                             ) : (
@@ -1965,6 +1986,7 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
                     onExit={() => {
                         local.reset();
                         setHifz(null);
+                        setHifzFrom(null);
                         setHifzNote(null);
                         setSheet(null);
                     }}
