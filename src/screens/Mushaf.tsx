@@ -1286,6 +1286,22 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
         setFit({ size, line: step });
     }, [page, glyphPage, fontTick, fit === null]);
 
+    /* مقاس الصفحة بيتغير بعد الرسم (شريط التنقل، السيف-إيريا، الدوران، لوحة المفاتيح)،
+       والخط بيتحسب مرة واحدة على المقاس القديم فيطلع آخر سطر مقطوع. بنعيد الحساب مع أي تغيير. */
+    useEffect(() => {
+        const el = body.current;
+        if (!el || typeof ResizeObserver === 'undefined') return undefined;
+        let last = el.clientHeight;
+        const observer = new ResizeObserver(() => {
+            const now = el.clientHeight;
+            if (Math.abs(now - last) < 2) return;
+            last = now;
+            setFontTick((tick) => tick + 1);
+        });
+        observer.observe(el);
+        return () => observer.disconnect();
+    }, [glyphPage]);
+
     useEffect(() => {
         let alive = true;
         const bump = () => {
@@ -1941,9 +1957,10 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
             {error ? <Note>{error}</Note> : null}
 
             <p className="deen-read-line">
-                {khatmaLeft === 0
-                    ? t('ختمت المصحف ✓')
-                    : `${t('قريت')} ${ar(khatmaRead)} ${t('من')} ${ar(TOTAL_PAGES)} ${t('صفحة · فاضل')} ${ar(khatmaLeft)}`}
+                {`${t('صفحة')} ${ar(page)} ${t('من')} ${ar(TOTAL_PAGES)} · ${t('فاضل')} ${ar(Math.max(0, TOTAL_PAGES - page))}`}
+                {mode === 'khatma' && khatmaRead > 0
+                    ? ` · ${t('الخاتمة')} ${ar(khatmaRead)}/${ar(TOTAL_PAGES)}`
+                    : ''}
             </p>
 
             {mode === 'khatma' ? (

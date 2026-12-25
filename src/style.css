@@ -1,4 +1,7 @@
 :root {
+    /* أندرويد WebView بيرجّع env(safe-area-inset-bottom) = صفر حتى مع شريط الإيماءات،
+       فشريط التنقل كان بينزل تحت الشاشة وأسماؤه تختفي. الأرضية دي بتضمن مساحة دايماً. */
+    --safe-b: max(env(safe-area-inset-bottom, 0px), 18px);
     --ds-page: #ffffff;
     --ds-ink: #251f21;
     --ds-ink-2: #585254;
@@ -1750,8 +1753,8 @@ body.deen-reading .deen-main {
 }
 
 body.deen-reading .deen-leaf {
-    height: calc(100vh - 118px);
-    height: calc(100dvh - 118px);
+    height: calc(100vh - 118px - var(--safe-b));
+    height: calc(100dvh - 118px - var(--safe-b));
     aspect-ratio: auto;
 }
 
@@ -1808,7 +1811,7 @@ body.deen-reading .deen-shell {
    of the reader's tools, «تسميع» among them, sits underneath it and never shows */
 body.deen-reading .deen-reader {
     box-sizing: border-box;
-    padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(80px + var(--safe-b));
 }
 
 
@@ -3654,7 +3657,7 @@ html[data-theme='night'] .deen-boot-fail button { background: #d9b45f; color: #1
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 1px;
-    padding: 8px 2px calc(8px + env(safe-area-inset-bottom, 0px));
+    padding: 8px 2px calc(6px + var(--safe-b));
     background: var(--deen-navy);
     border-top: 1px solid rgba(255, 255, 255, 0.08);
     box-shadow: 0 -8px 24px rgba(8, 16, 26, 0.28);
