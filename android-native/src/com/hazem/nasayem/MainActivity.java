@@ -80,6 +80,11 @@ public class MainActivity extends Activity {
                     request.deny();
                     return;
                 }
+                /* below Android 6 there is no runtime permission: the manifest one is enough */
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
+                    request.grant(new String[] { PermissionRequest.RESOURCE_AUDIO_CAPTURE });
+                    return;
+                }
                 if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
                     request.grant(new String[] { PermissionRequest.RESOURCE_AUDIO_CAPTURE });
                     return;
@@ -94,6 +99,12 @@ public class MainActivity extends Activity {
         web.addJavascriptInterface(new Recorder(), "NasayemRecorder");
         setContentView(web);
         web.loadDataWithBaseURL(ORIGIN, readAsset("www/index.html"), "text/html", "utf-8", null);
+        /* Android 13 hides notifications until this is granted, and the adhan's own stop button
+           lives on one: ask once, the first time the app opens */
+        if (Build.VERSION.SDK_INT >= 33
+                && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[] { "android.permission.POST_NOTIFICATIONS" }, 12);
+        }
     }
 
     /** Exact alarms: the only way the adhan can sound with the app closed. */

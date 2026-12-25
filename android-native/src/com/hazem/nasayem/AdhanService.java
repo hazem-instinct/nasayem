@@ -91,9 +91,17 @@ public class AdhanService extends Service {
     private void watchVolume() {
         if (volumeObserver != null) return;
         volumeObserver = new AudioVolumeObserver(new Handler(Looper.getMainLooper()));
+        /* only the streams a volume key moves: listening to the whole settings table would stop the
+           adhan on any unrelated setting change */
         try {
-            getContentResolver().registerContentObserver(
-                    Settings.System.CONTENT_URI, true, volumeObserver);
+            for (String name : new String[] {
+                    "volume_music",
+                    "volume_alarm",
+                    "volume_notification",
+                    "volume_ring" }) {
+                getContentResolver().registerContentObserver(
+                        Settings.System.getUriFor(name), false, volumeObserver);
+            }
         } catch (Exception ignored) {
             volumeObserver = null;
         }
@@ -155,7 +163,10 @@ public class AdhanService extends Service {
                 .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
                 .setOngoing(true)
                 .setContentIntent(openPending)
-                .addAction(new Notification.Action.Builder(null, "إيقاف الأذان", stopPending).build())
+                .addAction(new Notification.Action.Builder(
+                        android.graphics.drawable.Icon.createWithResource(this, android.R.drawable.ic_media_pause),
+                        "إيقاف الأذان",
+                        stopPending).build())
                 .build();
     }
 
