@@ -6635,3 +6635,214 @@ html[data-theme='night'] body {
 .deen-prayer-cell .deen-prayer-icon { width: 36px; height: 36px; }
 .deen-prayer-cell .deen-prayer-icon svg { width: 20px; height: 20px; }
 .deen-next-ring-inner svg { width: 24px; height: 24px; opacity: 1; }
+
+/* ==========================================================================
+   تعميم الشكل الليلي على كل الصفحات: الهيدر شريط سما، والكروت بحواف ذهبية،
+   وعناوين الكروت ذهبية بنقطة، وأيقونات التصنيفات في دواير، والشرائح المختارة ذهبية.
+   ========================================================================== */
+.deen-shell[data-theme='night'] .deen-head,
+.deen-shell[data-theme='dark'] .deen-head {
+    position: relative;
+    background:
+        radial-gradient(120% 95% at 84% -35%, rgba(38, 60, 116, 0.8) 0%, rgba(7, 13, 27, 0) 64%),
+        radial-gradient(85% 75% at 6% -25%, rgba(53, 214, 196, 0.1) 0%, rgba(7, 13, 27, 0) 62%);
+    border-bottom: 1px solid rgba(217, 180, 95, 0.28);
+}
+
+.deen-shell[data-theme='night'] .deen-card:not(.is-gold),
+.deen-shell[data-theme='dark'] .deen-card:not(.is-gold) {
+    border: 1px solid rgba(217, 180, 95, 0.26);
+    border-radius: 22px;
+    background: linear-gradient(170deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.022) 55%, rgba(255, 255, 255, 0.012) 100%);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+.deen-shell[data-theme='night'] .deen-card-title h3,
+.deen-shell[data-theme='dark'] .deen-card-title h3 {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #e8c987;
+}
+.deen-shell[data-theme='night'] .deen-card-title h3::before,
+.deen-shell[data-theme='dark'] .deen-card-title h3::before {
+    content: '';
+    flex: 0 0 auto;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #d9b45f;
+    box-shadow: 0 0 8px rgba(217, 180, 95, 0.7);
+}
+
+.deen-shell[data-theme='night'] .deen-cat-title,
+.deen-shell[data-theme='dark'] .deen-cat-title { color: #f2cf7a; }
+
+.deen-shell[data-theme='night'] { --ds-ink-3: #a7b6cb; --ds-ink-2: #c8d3e2; }
+
+.deen-shell[data-theme='night'] .deen-tile,
+.deen-shell[data-theme='dark'] .deen-tile {
+    border: 1px solid rgba(217, 180, 95, 0.24);
+    border-radius: 20px;
+    background: linear-gradient(170deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015));
+}
+.deen-shell[data-theme='night'] .deen-tile-glyph,
+.deen-shell[data-theme='dark'] .deen-tile-glyph {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(217, 180, 95, 0.1);
+    border: 1px solid rgba(217, 180, 95, 0.26);
+    color: #d9b45f;
+}
+.deen-shell[data-theme='night'] .deen-tile-name,
+.deen-shell[data-theme='dark'] .deen-tile-name { color: #f1e6cc; }
+
+.deen-shell[data-theme='night'] .deen-chip.is-on,
+.deen-shell[data-theme='dark'] .deen-chip.is-on {
+    border-color: #f6e3b4;
+    background: linear-gradient(160deg, rgba(240, 215, 154, 0.92), rgba(201, 162, 77, 0.92));
+    color: #23180a;
+    font-weight: 700;
+}
+
+/* الهيدر: تدرّج عمودي ناعم بدل الوهج، عشان مايبانش حد للصندوق */
+.deen-shell[data-theme='night'] .deen-head,
+.deen-shell[data-theme='dark'] .deen-head {
+    background: linear-gradient(180deg, rgba(38, 60, 116, 0.42) 0%, rgba(7, 13, 27, 0.06) 78%, rgba(7, 13, 27, 0) 100%);
+}
+
+/* تذييل التطبيق: كارت مرتب بدل سطور باهتة */
+.deen-shell[data-theme='night'] .deen-foot,
+.deen-shell[data-theme='dark'] .deen-foot {
+    margin: 18px 0 10px;
+    padding: 14px 16px;
+    border: 1px solid rgba(217, 180, 95, 0.18);
+    border-radius: 20px;
+    background: linear-gradient(170deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012));
+}
+.deen-shell[data-theme='night'] .deen-foot p,
+.deen-shell[data-theme='dark'] .deen-foot p {
+    margin: 0 0 8px;
+    font-size: 12px;
+    line-height: 1.85;
+    color: #a9b7c9;
+}
+.deen-shell[data-theme='night'] .deen-foot p:not(.deen-version)::before,
+.deen-shell[data-theme='dark'] .deen-foot p:not(.deen-version)::before {
+    content: '•';
+    color: #d9b45f;
+    margin-inline-end: 6px;
+}
+.deen-shell[data-theme='night'] .deen-foot .deen-version,
+.deen-shell[data-theme='dark'] .deen-foot .deen-version {
+    display: inline-block;
+    margin: 6px 0 0;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(217, 180, 95, 0.3);
+    color: #e8c987;
+    font-size: 11px;
+}
+
+/* شريط التبويبات (الأذكار، المصحف، غيرها): المختار ذهبي زي باقي الشرائح */
+.deen-shell[data-theme='night'] .deen-tabs,
+.deen-shell[data-theme='dark'] .deen-tabs {
+    background: rgba(7, 13, 27, 0.92);
+    border-bottom: 1px solid rgba(217, 180, 95, 0.18);
+    backdrop-filter: blur(8px);
+}
+.deen-shell[data-theme='night'] .deen-tabs a[aria-current='page'],
+.deen-shell[data-theme='dark'] .deen-tabs a[aria-current='page'] {
+    background: linear-gradient(160deg, rgba(240, 215, 154, 0.92), rgba(201, 162, 77, 0.92));
+    color: #23180a;
+    font-weight: 700;
+}
+
+/* التبويبات الفرعية (الأذكار وغيرها): نفس الذهبي */
+.deen-shell[data-theme='night'] .deen-subtabs,
+.deen-shell[data-theme='dark'] .deen-subtabs {
+    background: rgba(7, 13, 27, 0.92);
+    border-bottom: 1px solid rgba(217, 180, 95, 0.18);
+}
+.deen-shell[data-theme='night'] .deen-subtabs a[aria-current='page'],
+.deen-shell[data-theme='dark'] .deen-subtabs a[aria-current='page'] {
+    background: linear-gradient(160deg, rgba(240, 215, 154, 0.92), rgba(201, 162, 77, 0.92));
+    color: #23180a;
+    font-weight: 700;
+}
+
+/* الهيدر كارت سما زي الرئيسية: نجوم صغيرة، حد ذهبي، وحواف مدوّرة */
+.deen-shell[data-theme='night'] .deen-head,
+.deen-shell[data-theme='dark'] .deen-head {
+    margin: 10px 0 14px;
+    padding: 14px 16px;
+    border: 1px solid rgba(217, 180, 95, 0.24);
+    border-radius: 24px;
+    background-image:
+        radial-gradient(1.2px 1.2px at 12% 26%, rgba(255, 255, 255, 0.75) 50%, transparent 51%),
+        radial-gradient(1.4px 1.4px at 68% 18%, rgba(255, 255, 255, 0.6) 50%, transparent 51%),
+        radial-gradient(1.1px 1.1px at 38% 62%, rgba(255, 255, 255, 0.5) 50%, transparent 51%),
+        radial-gradient(1.3px 1.3px at 84% 74%, rgba(255, 255, 255, 0.55) 50%, transparent 51%),
+        radial-gradient(1px 1px at 52% 88%, rgba(255, 255, 255, 0.45) 50%, transparent 51%),
+        linear-gradient(180deg, #0c1c38 0%, #081026 70%, #060b16 100%);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+}
+
+/* التبويبات الفرعية على الشاشة الضيقة: شبكة سطرين بدل شريط بيتقطع */
+@media (max-width: 460px) {
+    .deen-shell[data-theme='night'] .deen-subtabs,
+    .deen-shell[data-theme='dark'] .deen-subtabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        overflow: visible;
+        padding: 10px;
+        border-radius: 18px;
+    }
+    .deen-shell[data-theme='night'] .deen-subtabs a,
+    .deen-shell[data-theme='dark'] .deen-subtabs a {
+        width: 100%;
+        box-sizing: border-box;
+        justify-content: center;
+    }
+}
+
+/* ===== ورد اليوم ===== */
+.deen-wird-title { margin: 6px 0 2px; font-size: 26px; font-weight: 700; color: #f2cf7a; }
+.deen-wird-text { margin: 6px 0 14px; font-size: 19px; line-height: 1.95; color: #eef3fb; }
+.deen-wird-bar { height: 10px; border-radius: 999px; background: rgba(217, 180, 95, 0.14); overflow: hidden; }
+.deen-wird-bar > span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #c9a24d, #f0d79a); }
+.deen-wird-count { margin: 10px 0 12px; text-align: center; font-size: 16px; color: #e7d4a4; font-variant-numeric: tabular-nums; }
+.deen-wird-tap {
+    display: block;
+    width: 132px;
+    height: 132px;
+    margin: 0 auto;
+    border: 1px solid #f6e3b4;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 32%, #f4dda6, #c9a24d);
+    color: #23180a;
+    font: inherit;
+    font-size: 22px;
+    font-weight: 800;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35), 0 0 0 6px rgba(217, 180, 95, 0.12);
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+}
+.deen-wird-tap:active { transform: scale(0.97); }
+.deen-wird-hint { margin: 10px 0 14px; text-align: center; font-size: 12px; color: #a9b7c9; }
+.deen-wird-finish { width: 100%; }
+.deen-wird-finish[disabled] { opacity: 0.45; }
+.deen-wird-reset { display: block; margin: 8px auto 0; border: 0; background: none; color: #a9b7c9; font: inherit; font-size: 12.5px; text-decoration: underline; }
+.deen-wird-source { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid rgba(217, 180, 95, 0.16); font-size: 11.5px; line-height: 1.8; color: #9fb0c8; }
+.deen-wird-note { margin: 6px 0 0; font-size: 11.5px; color: #d9c091; }
+.deen-wird-streak { margin: 4px 0 10px; font-size: 22px; font-weight: 700; color: #f2cf7a; }
+.deen-wird-history { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.deen-wird-history li { flex: 1; aspect-ratio: 1; display: grid; place-items: center; border: 1px solid rgba(217, 180, 95, 0.22); border-radius: 12px; color: #9fb0c8; font-size: 12px; }
+.deen-wird-history li.is-part { background: rgba(217, 180, 95, 0.12); color: #e7d4a4; }
+.deen-wird-history li.is-done { background: linear-gradient(160deg, #f0d79a, #c9a24d); color: #23180a; font-weight: 700; }
+.deen-wird-entry .deen-listen-entry-title { color: #f2cf7a; }

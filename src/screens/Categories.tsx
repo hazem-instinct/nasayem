@@ -133,6 +133,7 @@ const TILES: Tile[] = [
     { to: '/calendar/hijri', name: 'تقويم هجري', hint: 'شهور أم القرى', icon: 'calendar' },
     { to: '/calendar/gregorian', name: 'تقويم ميلادي', hint: 'ومعه التاريخ الهجري', icon: 'calendar' },
     { to: '/salah', name: 'الصلاة', hint: 'المواقيت والقبلة', icon: 'salah' },
+    { to: '/wird', name: 'الأوراد', hint: 'ورد كل يوم بعدّاد', icon: 'tasbih' },
     { to: '/tasbih', name: 'التسبيح', hint: 'عدّاد الأذكار', icon: 'tasbih' },
     { to: '/prophets', name: 'قصص الأنبياء', hint: '٢٥ نبيًا بنص وصوت', icon: 'prophets' },
     { to: '/hadith', name: 'الأحاديث', hint: 'سبعة كتب', icon: 'hadith' },

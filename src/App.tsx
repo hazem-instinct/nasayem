@@ -14,6 +14,7 @@ import Home from './screens/Home';
    else arrives the moment he opens it, so opening the app does not carry the mushaf,
    the recitation player or the adhan engine. */
 const Prayer = lazy(() => import('./screens/Prayer'));
+const Wird = lazy(() => import('./screens/Wird'));
 const Qibla = lazy(() => import('./screens/Qibla'));
 const Tasbih = lazy(() => import('./screens/Tasbih'));
 const KhatmaReader = lazy(() => import('./screens/Mushaf').then((mod) => ({ default: mod.KhatmaReader })));
@@ -269,6 +270,7 @@ function Shell() {
                             <Route path="/quran/listen" element={<Listen />} />
                             <Route path="/quran/hifz" element={<Memorise />} />
                             <Route path="/quran/quiz" element={<Quiz />} />
+                            <Route path="/wird" element={<Wird />} />
                             <Route path="/hadith" element={<HadithList />} />
                             <Route path="/hadith/:id" element={<HadithRead />} />
                             <Route path="/adhkar" element={<Adhkar />} />
