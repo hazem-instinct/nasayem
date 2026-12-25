@@ -108,6 +108,20 @@ function TileIcon({ name }: { name: string }) {
                 <circle cx="6.6" cy="8.4" r="1.7" {...common} />
             </>
         ),
+        ach: (
+            <>
+                <path d="M8 4.6h8v3.2a4 4 0 0 1-8 0z" {...common} />
+                <path d="M8 5.4H5.6v1.4A3.4 3.4 0 0 0 9 10.2M16 5.4h2.4v1.4a3.4 3.4 0 0 1-3.4 3.4" {...common} />
+                <path d="M12 11.8v3.6M8.6 19.4h6.8M10 15.4h4v4h-4z" {...common} />
+            </>
+        ),
+        radio: (
+            <>
+                <circle cx="12" cy="12" r="2.2" {...common} />
+                <path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6M15.8 15.8a5.4 5.4 0 0 0 0-7.6" {...common} />
+                <path d="M5.4 5.4a9.4 9.4 0 0 0 0 13.2M18.6 18.6a9.4 9.4 0 0 0 0-13.2" {...common} />
+            </>
+        ),
         khatma: (
             <>
                 <path d="M5 5.5h5.5A1.5 1.5 0 0 1 12 7v12a2 2 0 0 0-2-2H5z" {...common} />
@@ -166,6 +180,8 @@ const TILES: Tile[] = [
     { to: '/wird', name: 'الأوراد', hint: 'ورد كل يوم بعدّاد', icon: 'wird' },
     { to: '/prophet-day', name: 'حياة النبي ﷺ', hint: 'يوم كامل بعلامات ومصادر', icon: 'sirah' },
     { to: '/qada', name: 'قضاء الصلوات', hint: 'حاسبة تقديرية', icon: 'qada' },
+    { to: '/achievements', name: 'إنجازاتي', hint: 'أعمال اليوم', icon: 'ach' },
+    { to: '/radio', name: 'إذاعة القرآن', hint: 'بث مباشر', icon: 'radio' },
     { to: '/tasbih', name: 'التسبيح', hint: 'عدّاد الأذكار', icon: 'tasbih' },
     { to: '/prophets', name: 'قصص الأنبياء', hint: '٢٥ نبيًا بنص وصوت', icon: 'prophets' },
     { to: '/hadith', name: 'الأحاديث', hint: 'سبعة كتب', icon: 'hadith' },

@@ -39,13 +39,19 @@ export default function Achievements() {
     const [form, setForm] = React.useState<{ mode: 'add' | 'edit'; id?: string; title: string; time: string } | null>(null);
 
     const doneToday = done?.days?.[today] ?? [];
+    /* مرجع دايم لأحدث قيمة: الدوس السريع على أكتر من مربع ما يضيّعش علامة */
+    const daysRef = React.useRef<Record<string, string[]>>(done?.days ?? {});
+    daysRef.current = done?.days ?? {};
     const ordered = sortDeeds(items, times, lastThird);
     const doneCount = ordered.filter(({ deed }) => doneToday.includes(deed.id)).length;
     const percent = ordered.length ? Math.round((doneCount / ordered.length) * 100) : 0;
 
     const toggle = (id: string) => {
-        const list = doneToday.includes(id) ? doneToday.filter((entry) => entry !== id) : [...doneToday, id];
-        setDone({ days: { ...(done?.days ?? {}), [today]: list } });
+        const current = daysRef.current[today] ?? [];
+        const list = current.includes(id) ? current.filter((entry) => entry !== id) : [...current, id];
+        const nextDays = { ...daysRef.current, [today]: list };
+        daysRef.current = nextDays;
+        setDone({ days: nextDays });
     };
 
     const remove = (id: string) => {

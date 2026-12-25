@@ -7338,3 +7338,65 @@ html[data-theme='night'] body {
 .deen-wird-extra .deen-wird-source { margin-top: 10px; }
 .deen-wird-day-count { margin: 14px 0 0; text-align: center; font-size: 12.5px; font-weight: 700; color: #d9c091; }
 .deen-shell[data-theme='light'] .deen-wird-day-count { color: #6b5a2e; }
+
+/* v273: إنجازاتي */
+.deen-ach-count { margin: 6px 0 10px; font-size: 26px; font-weight: 800; color: #f2cf7a; font-variant-numeric: tabular-nums; }
+.deen-ach-sub { margin: 8px 0 0; font-size: 12.5px; color: #a9b7c9; }
+.deen-ach-tabs { display: flex; gap: 8px; margin: 4px 0 12px; }
+.deen-ach-tabs button {
+    flex: 1; min-height: 42px; border-radius: 14px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+    color: #a9b7c9; background: transparent; border: 1px solid rgba(217, 180, 95, 0.28);
+}
+.deen-ach-tabs button.is-on { color: #23180a; background: linear-gradient(180deg, #f4dda6, #c9a24d); border-color: #f6e3b4; }
+.deen-ach-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.deen-ach-list li {
+    display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px;
+    padding: 10px 12px; border: 1px solid rgba(217, 180, 95, 0.16); border-radius: 14px;
+}
+.deen-ach-list li.is-done { border-color: rgba(143, 201, 138, 0.45); background: rgba(143, 201, 138, 0.08); }
+.deen-ach-time { font-size: 12px; color: #f2cf7a; font-variant-numeric: tabular-nums; min-width: 58px; }
+.deen-ach-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.deen-ach-title { font-size: 14.5px; font-weight: 700; color: #eef3fb; }
+.deen-ach-note { font-size: 11px; line-height: 1.7; color: #93a3b8; }
+.deen-ach-check {
+    width: 38px; height: 38px; border-radius: 50%; font: inherit; font-size: 17px; font-weight: 800; cursor: pointer;
+    color: #23180a; background: transparent; border: 1px solid rgba(217, 180, 95, 0.5);
+}
+.deen-ach-list li.is-done .deen-ach-check { background: linear-gradient(160deg, #d7f0c9, #8fc98a); border-color: #8fc98a; }
+.deen-ach-actions { grid-column: 1 / -1; display: flex; gap: 14px; justify-content: flex-end; }
+.deen-ach-actions button { border: 0; background: none; font: inherit; font-size: 11.5px; color: #93a3b8; text-decoration: underline; cursor: pointer; padding: 0; }
+.deen-ach-add {
+    width: 100%; margin-top: 12px; min-height: 46px; border-radius: 14px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
+    color: #f2cf7a; background: rgba(217, 180, 95, 0.1); border: 1px dashed rgba(217, 180, 95, 0.5);
+}
+.deen-ach-form { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.deen-ach-form input {
+    padding: 11px 13px; border-radius: 12px; font: inherit; font-size: 14px; color: #eef3fb;
+    background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(217, 180, 95, 0.3);
+}
+.deen-ach-form-actions { display: flex; gap: 10px; }
+.deen-ach-form-actions .deen-button { flex: 1; }
+.deen-ach-ghost { flex: 1; border-radius: 12px; font: inherit; font-size: 14px; color: #a9b7c9; background: transparent; border: 1px solid rgba(169, 183, 201, 0.3); cursor: pointer; }
+.deen-ach-stats { list-style: none; margin: 4px 0 12px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.deen-ach-stats li { display: flex; justify-content: space-between; font-size: 13.5px; color: #cfdcec; }
+.deen-ach-stats strong { color: #f2cf7a; font-variant-numeric: tabular-nums; }
+.deen-ach-date { width: 100%; padding: 11px 13px; border-radius: 12px; font: inherit; font-size: 14px; color: #eef3fb; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(217, 180, 95, 0.3); }
+.deen-ach-history { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.deen-ach-history li { display: flex; justify-content: space-between; font-size: 13px; color: #a9b7c9; }
+.deen-ach-history li.is-done { color: #bfe3b0; }
+.deen-ach-history-mark { font-weight: 800; }
+.deen-shell[data-theme='light'] .deen-ach-title,
+.deen-shell[data-theme='light'] .deen-ach-stats li { color: #1e2f3d; }
+.deen-shell[data-theme='light'] .deen-ach-sub,
+.deen-shell[data-theme='light'] .deen-ach-note { color: #5a6a7c; }
+
+/* v273: إذاعة القرآن الكريم */
+.deen-radio-live { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; font-size: 13px; font-weight: 700; color: #f2cf7a; }
+.deen-radio-dot { width: 9px; height: 9px; border-radius: 50%; background: #ff5b5b; box-shadow: 0 0 0 4px rgba(255, 91, 91, 0.16); }
+.deen-radio-state { margin: 10px 0 0; font-size: 17px; font-weight: 700; color: #eef3fb; }
+.deen-radio-offline { margin: 10px 0 0; padding: 9px 12px; border-radius: 12px; font-size: 13px; font-weight: 700; color: #ffd7d7; background: rgba(255, 91, 91, 0.14); border: 1px solid rgba(255, 91, 91, 0.35); }
+.deen-radio-actions { margin: 14px 0 0; }
+.deen-radio-play { width: 100%; min-height: 56px; font-size: 18px; font-weight: 800; border-radius: 16px; }
+.deen-radio-volume { display: flex; align-items: center; gap: 12px; margin: 16px 0 0; font-size: 13px; color: #cfdcec; }
+.deen-radio-volume input { flex: 1; }
+.deen-radio-note { margin: 14px 0 0; font-size: 11.5px; line-height: 1.8; color: #93a3b8; }
