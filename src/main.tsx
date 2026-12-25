@@ -33,3 +33,12 @@ createRoot(document.getElementById('root')!).render(
         <App />
     </HashRouter>,
 );
+
+/* في تطبيق أندرويد: نقول للطبقة الأصلية إن الصفحة رسمت، فلو النسخة المنزّلة من الموقع
+   فشلت مرتين متتاليتين تتشال لوحدها ويرجع للتطبيق نسخة الحزمة. في المتصفح مفيش الكائن ده. */
+try {
+    const bridge = (window as unknown as { NasayemAndroid?: { ready?: () => void } }).NasayemAndroid;
+    window.setTimeout(() => bridge?.ready?.(), 1500);
+} catch {
+    /* not inside the app */
+}

@@ -23,6 +23,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
 import java.io.ByteArrayOutputStream;
+import java.io.FileInputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
@@ -36,6 +37,8 @@ import java.util.Map;
  */
 public class MainActivity extends Activity {
     private static final String ORIGIN = "https://nasayem.local/";
+    /** مجلد التحديث اللي اتنزّل من الموقع، أو null لو بنقرأ من الحزمة نفسها */
+    private File webRoot;
     private static final int MIC_REQUEST = 11;
     private WebView web;
     /** حالة الصوت من MediaService بترجع للصفحة عشان الأزرار تعرف تعرض إيه */
@@ -76,6 +79,19 @@ public class MainActivity extends Activity {
                 int q = path.indexOf('?');
                 if (q >= 0) path = path.substring(0, q);
                 if (path.isEmpty()) path = "index.html";
+                /* a downloaded update lives in the app's own storage and wins over the copy in
+                   the APK; anything it does not carry still comes from the package */
+                File overlay = webRoot;
+                if (overlay != null) {
+                    File file = new File(overlay, path);
+                    if (file.isFile()) {
+                        try {
+                            return new WebResourceResponse(mime(path), null, new FileInputStream(file));
+                        } catch (IOException ignored) {
+                            /* fall through to the packaged copy */
+                        }
+                    }
+                }
                 try {
                     InputStream in = getAssets().open("www/" + path);
                     return new WebResourceResponse(mime(path), null, in);
@@ -115,7 +131,24 @@ public class MainActivity extends Activity {
         web.addJavascriptInterface(new Recorder(), "NasayemRecorder");
         registerReceiver(mediaState, new IntentFilter(MediaService.STATE_ACTION));
         setContentView(web);
-        web.loadDataWithBaseURL(ORIGIN, readAsset("www/index.html"), "text/html", "utf-8", null);
+        /* a copy that failed to draw twice is dropped here, before it can fail a third time */
+        WebUpdate.dropBrokenCopy(this);
+        webRoot = WebUpdate.currentRoot(this);
+        loadShell();
+        /* after the first screen: ask the site whether a newer shell exists. Wi-Fi only unless the
+           user says yes to one question on mobile data; no connection means no request at all */
+        web.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                WebUpdate.check(MainActivity.this, new Runnable() {
+                    @Override
+                    public void run() {
+                        webRoot = WebUpdate.currentRoot(MainActivity.this);
+                        loadShell();
+                    }
+                });
+            }
+        }, 4000);
         /* Android 13 hides notifications until this is granted, and the adhan's own stop button
            lives on one: ask once, the first time the app opens */
         if (Build.VERSION.SDK_INT >= 33
@@ -231,6 +264,12 @@ public class MainActivity extends Activity {
     }
 
     private final class Bridge {
+        /** الصفحة رسمت فعلاً: النسخة الحالية سليمة، فعدّاد الفشل يرجع صفر */
+        @JavascriptInterface
+        public void ready() {
+            WebUpdate.markBooted(MainActivity.this);
+        }
+
         @JavascriptInterface
         public void scheduleTestAlarm(int seconds) {
             scheduleAdhan(seconds);
@@ -281,6 +320,33 @@ public class MainActivity extends Activity {
             }
             return true;
         }
+    }
+
+    /** يعيد تحميل الواجهة من النسخة الحالية (الحزمة أو التحديث المنزّل) */
+    private void loadShell() {
+        String html = null;
+        if (webRoot != null) {
+            File index = new File(webRoot, "index.html");
+            if (index.isFile()) {
+                try {
+                    html = readFile(index);
+                } catch (IOException ignored) {
+                    html = null;
+                }
+            }
+        }
+        if (html == null) html = readAsset("www/index.html");
+        web.loadDataWithBaseURL(ORIGIN, html, "text/html", "utf-8", null);
+    }
+
+    private String readFile(File file) throws IOException {
+        InputStream in = new FileInputStream(file);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        byte[] chunk = new byte[16384];
+        int read;
+        while ((read = in.read(chunk)) != -1) out.write(chunk, 0, read);
+        in.close();
+        return out.toString("UTF-8");
     }
 
     private String readAsset(String path) {

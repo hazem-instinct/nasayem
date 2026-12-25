@@ -2560,7 +2560,7 @@
       "imports": []
     },
     "src/main.tsx": {
-      "bytes": 1400,
+      "bytes": 1926,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -3988,7 +3988,7 @@
           "bytesInOutput": 107
         },
         "src/main.tsx": {
-          "bytesInOutput": 346
+          "bytesInOutput": 477
         },
         "src/App.tsx": {
           "bytesInOutput": 17747
@@ -4024,7 +4024,7 @@
           "bytesInOutput": 0
         }
       },
-      "bytes": 53610
+      "bytes": 53741
     },
     "chunk-VAW357Q4.js": {
       "imports": [
