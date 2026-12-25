@@ -7121,3 +7121,44 @@ html[data-theme='night'] body {
 .deen-update {
     bottom: calc(env(safe-area-inset-bottom, 0px) + 78px);
 }
+
+/* ==========================================================================
+   v269: حياة النبي ﷺ (قائمة يومية بعلامات ومصادر)، حاسبة القضاء، واختيار ورد اليوم.
+   الألوان من متغيّرات الثيم، فالليل والنهار شغالين من غير قواعد زيادة.
+   ========================================================================== */
+.deen-pd-count { font-size: 26px; font-weight: 700; color: var(--deen-gold); margin: 4px 0 6px; }
+.deen-pd-hint { font-size: 13px; line-height: 1.9; color: var(--ds-ink-2); margin: 0; }
+.deen-pd-card.is-now { border-color: var(--deen-gold); box-shadow: 0 0 0 1px var(--deen-gold-soft); }
+.deen-pd-list { list-style: none; margin: 4px 0 0; padding: 0; }
+.deen-pd-item { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-top: 1px solid var(--deen-line); }
+.deen-pd-item:first-child { border-top: 0; padding-top: 2px; }
+.deen-pd-check {
+    flex: 0 0 auto; width: 28px; height: 28px; margin-top: 2px; border-radius: 50%;
+    border: 1.5px solid var(--deen-line); background: transparent; color: var(--deen-gold);
+    font-size: 16px; font-weight: 700; line-height: 1; display: grid; place-items: center; cursor: pointer;
+}
+.deen-pd-item.is-done .deen-pd-check { background: var(--deen-gold); border-color: var(--deen-gold); color: #14202e; }
+.deen-pd-body { min-width: 0; }
+.deen-pd-title { font-size: 16px; font-weight: 700; color: var(--ds-ink); margin: 0 0 4px; }
+.deen-pd-item.is-done .deen-pd-title { color: var(--ds-ink-2); }
+.deen-pd-text { font-size: 14px; line-height: 1.95; color: var(--ds-ink-2); margin: 0 0 4px; }
+.deen-pd-src { font-size: 12px; color: var(--deen-gold); margin: 0; }
+.deen-pd-note { font-size: 13px; line-height: 1.9; color: var(--ds-ink-2); margin: 0; }
+
+.deen-qada-field { display: block; margin: 0 0 14px; }
+.deen-qada-field span { display: block; font-size: 14px; color: var(--ds-ink-2); margin-bottom: 6px; }
+.deen-qada-field input {
+    width: 100%; box-sizing: border-box; padding: 12px 14px; font: inherit; font-size: 18px;
+    color: var(--ds-ink); background: var(--deen-card); border: 1px solid var(--deen-line); border-radius: 14px;
+}
+.deen-qada-eq { font-size: 16px; line-height: 2; color: var(--ds-ink); margin: 4px 0 10px; }
+.deen-qada-eq strong { color: var(--deen-gold); font-size: 20px; }
+.deen-qada-result { font-size: 16px; line-height: 2; color: var(--ds-ink); margin: 0 0 10px; }
+.deen-qada-note { font-size: 13px; line-height: 1.9; color: var(--ds-ink-2); margin: 0; }
+
+.deen-wird-pick { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 10px; }
+.deen-wird-chip {
+    padding: 9px 14px; border-radius: 999px; font: inherit; font-size: 13px; cursor: pointer;
+    color: var(--ds-ink-2); background: transparent; border: 1px solid var(--deen-line);
+}
+.deen-wird-chip.is-on { color: var(--deen-gold); border-color: var(--deen-gold); background: var(--deen-gold-soft); font-weight: 700; }

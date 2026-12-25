@@ -74,11 +74,32 @@ export const WIRDS: Wird[] = [
         countNote: 'target',
         note: 'عدد الصفحات هدف يومي، والفضل ثابت في الحديث.',
     },
+    {
+        id: 'baqarah',
+        title: 'سورة البقرة',
+        text: 'اقرأ سورة البقرة',
+        target: 1,
+        unit: 'سورة',
+        source: 'صحيح مسلم: «لا تجعلوا بيوتكم مقابر، إن الشيطان ينفر من البيت الذي تُقرأ فيه سورة البقرة»',
+        countNote: 'target',
+        note: 'الهدف سورة واحدة في اليوم، والفضل ثابت في الحديث.',
+    },
+    {
+        id: 'adhkar',
+        title: 'أذكار الصباح والمساء',
+        text: 'اقرأ أذكار الصباح والمساء',
+        target: 1,
+        unit: 'جلسة',
+        source: 'حصن المسلم — باب أذكار الصباح والمساء',
+        countNote: 'target',
+        note: 'العدد هدف يومي احنا حاطينه، والأذكار نفسها من حصن المسلم.',
+    },
 ];
 
-/** ورد اليوم: بيتغيّر كل يوم بالتاريخ، وكل الناس عليهم نفس الورد في نفس اليوم. */
+/* ورد اليوم: بيتغيّر كل يوم بالتاريخ، وكل الناس عليهم نفس الورد في نفس اليوم.
+   الترتيب يوم بيوم على قائمة الأوراد، مش عشوائي، عشان يتنوّع بانتظام. */
 export function wirdFor(dayKey: string): Wird {
-    let hash = 0;
-    for (let i = 0; i < dayKey.length; i += 1) hash = (hash * 31 + dayKey.charCodeAt(i)) % 100000;
-    return WIRDS[hash % WIRDS.length];
+    const [year, month, day] = dayKey.split('-').map(Number);
+    const epoch = Math.floor(Date.UTC(year, month - 1, day) / 86_400_000);
+    return WIRDS[((epoch % WIRDS.length) + WIRDS.length) % WIRDS.length];
 }

@@ -1,10 +1,10 @@
 /** ورد اليوم محليًا: عدّاد اليوم، وسجل الأيام، وسلسلة الأيام المتتابعة. */
 import { useCallback } from 'react';
 import { useLocalState } from '../shim';
-import { wirdFor } from '../data/wirds';
+import { WIRDS, wirdFor } from '../data/wirds';
 
 export type WirdDay = { id: string; count: number; done: boolean };
-type WirdState = { days: Record<string, WirdDay> };
+type WirdState = { days: Record<string, WirdDay>; chosen?: Record<string, string> };
 
 const KEY = 'deen.wird.v1';
 const DAY_MS = 86400000;
@@ -25,7 +25,9 @@ export function useWird() {
     const [stored, setStored] = useLocalState<WirdState>(KEY, { days: {} });
     const days = stored?.days ?? {};
     const today = wirdDayKey();
-    const wird = wirdFor(today);
+    /* ورد النهاردة: اللي هو اختاره بإيده، وإلا ورد اليوم من الترتيب */
+    const chosenId = stored?.chosen?.[today];
+    const wird = (chosenId && WIRDS.find((item) => item.id === chosenId)) || wirdFor(today);
     const entry: WirdDay = days[today] ?? { id: wird.id, count: 0, done: false };
     const count = entry.id === wird.id ? entry.count : 0;
     const done = entry.id === wird.id ? entry.done : false;
@@ -43,6 +45,13 @@ export function useWird() {
             write({ id: wird.id, count: next, done: done || next >= wird.target });
         },
         [count, done, wird.id, wird.target, write],
+    );
+
+    const choose = useCallback(
+        (id: string) => {
+            setStored({ days, chosen: { ...(stored?.chosen ?? {}), [today]: id } });
+        },
+        [days, setStored, stored, today],
     );
 
     const finish = useCallback(() => {
@@ -69,5 +78,5 @@ export function useWird() {
         return { key, done: !!day?.done, count: day?.count ?? 0 };
     });
 
-    return { wird, count, done, add, finish, reset, streak, history, dayKey: today };
+    return { wird, count, done, add, finish, reset, choose, streak, history, dayKey: today };
 }

@@ -3,11 +3,12 @@ import { Card } from '../components/ui';
 import { ar } from '../lib/format';
 import { t, t2 } from '../lib/i18n';
 import { useWird } from '../lib/wird';
+import { WIRDS } from '../data/wirds';
 
 /** ورد اليوم: عدّاد، تقدّم، «انتهيت من الورد»، وسلسلة الأيام.
  *  الأرقام والصيغ كلها من data/wirds، وكل ورد معاه مصدره على الشاشة. */
 export default function Wird() {
-    const { wird, count, done, add, finish, reset, streak, history } = useWird();
+    const { wird, count, done, add, finish, reset, choose, streak, history } = useWird();
     const timer = React.useRef<number | null>(null);
     const longPressed = React.useRef(false);
     const progress = Math.min(1, count / Math.max(1, wird.target));
@@ -72,6 +73,23 @@ export default function Wird() {
 
                 <p className="deen-wird-source">{t(wird.source)}</p>
                 {wird.countNote === 'target' && wird.note ? <p className="deen-wird-note">{t(wird.note)}</p> : null}
+            </Card>
+
+            <Card>
+                <p className="deen-next-label">{t('غيّر ورد النهاردة')}</p>
+                <div className="deen-wird-pick">
+                    {WIRDS.map((item) => (
+                        <button
+                            key={item.id}
+                            type="button"
+                            className={item.id === wird.id ? 'deen-wird-chip is-on' : 'deen-wird-chip'}
+                            onClick={() => choose(item.id)}
+                        >
+                            {t(item.title)}
+                        </button>
+                    ))}
+                </div>
+                <p className="deen-wird-hint">{t('ورد اليوم بيتغيّر لوحده كل يوم، ولو عايز تختار ورد تاني النهاردة اختاره من هنا.')}</p>
             </Card>
 
             <Card>

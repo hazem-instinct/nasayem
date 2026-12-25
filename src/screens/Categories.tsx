@@ -134,6 +134,8 @@ const TILES: Tile[] = [
     { to: '/calendar/gregorian', name: 'تقويم ميلادي', hint: 'ومعه التاريخ الهجري', icon: 'calendar' },
     { to: '/salah', name: 'الصلاة', hint: 'المواقيت والقبلة', icon: 'salah' },
     { to: '/wird', name: 'الأوراد', hint: 'ورد كل يوم بعدّاد', icon: 'tasbih' },
+    { to: '/prophet-day', name: 'حياة النبي ﷺ', hint: 'يوم كامل بعلامات ومصادر', icon: 'salah' },
+    { to: '/qada', name: 'قضاء الصلوات', hint: 'حاسبة تقديرية', icon: 'khatma' },
     { to: '/tasbih', name: 'التسبيح', hint: 'عدّاد الأذكار', icon: 'tasbih' },
     { to: '/prophets', name: 'قصص الأنبياء', hint: '٢٥ نبيًا بنص وصوت', icon: 'prophets' },
     { to: '/hadith', name: 'الأحاديث', hint: 'سبعة كتب', icon: 'hadith' },

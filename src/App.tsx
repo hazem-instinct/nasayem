@@ -15,6 +15,8 @@ import Home from './screens/Home';
    the recitation player or the adhan engine. */
 const Prayer = lazy(() => import('./screens/Prayer'));
 const Wird = lazy(() => import('./screens/Wird'));
+const ProphetDay = lazy(() => import('./screens/ProphetDay'));
+const Qada = lazy(() => import('./screens/Qada'));
 const Qibla = lazy(() => import('./screens/Qibla'));
 const Tasbih = lazy(() => import('./screens/Tasbih'));
 const KhatmaReader = lazy(() => import('./screens/Mushaf').then((mod) => ({ default: mod.KhatmaReader })));
@@ -304,6 +306,8 @@ function Shell() {
                             <Route path="/quran/hifz" element={<Memorise />} />
                             <Route path="/quran/quiz" element={<Quiz />} />
                             <Route path="/wird" element={<Wird />} />
+                            <Route path="/prophet-day" element={<ProphetDay />} />
+                            <Route path="/qada" element={<Qada />} />
                             <Route path="/hadith" element={<HadithList />} />
                             <Route path="/hadith/:id" element={<HadithRead />} />
                             <Route path="/adhkar" element={<Adhkar />} />
