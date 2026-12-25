@@ -209,6 +209,14 @@ export default function Settings() {
             </Card>
 
             <Card>
+                <CardTitle>{t('تطبيق أندرويد')}</CardTitle>
+                <Note>{t('نسائم كتطبيق أندرويد: ودجت المواقيت على الشاشة. أول فتح محتاج نت، وبعد كده بيشتغل على المحتوى اللي اتحمّل.')}</Note>
+                <a href="./download/nasayem.apk" className="deen-button" download>
+                    {t('نزّل التطبيق')}
+                </a>
+            </Card>
+
+            <Card>
                 <CardTitle hint={APP_VERSION}>{t('عن نسائم')}</CardTitle>
                 <p className="deen-qibla-lead">
                     {t('نسائم: المصحف والصلاة والأذكار وكتب العلم، بتشتغل من غير نت بعد أول فتح.')}

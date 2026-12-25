@@ -42,8 +42,8 @@ export default function Adhkar() {
             <RouteTabs
                 items={[
                     { to: '/adhkar', label: t('الصباح والمساء'), end: true },
-                    { to: '/adhkar/situations', label: t('المواقف') },
-                    { to: '/adhkar/ruqyah', label: t('الرقية') },
+                    { to: '/adhkar/situations', label: t('أذكار المواقف') },
+                    { to: '/adhkar/ruqyah', label: t('الرقية الشرعية') },
                     { to: '/adhkar/duas', label: t('الأدعية') },
                 ]}
             />

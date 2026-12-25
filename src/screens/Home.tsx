@@ -281,18 +281,6 @@ export default function Home() {
                 </span>
             </Link>
 
-            <a href="./download/nasayem.apk" className="deen-listen-entry deen-app-download" download>
-                <span className="deen-listen-entry-text">
-                    <span className="deen-listen-entry-title">{t('نزّل التطبيق')}</span>
-                    <span className="deen-listen-entry-sub">{t('نسائم كتطبيق أندرويد ٢٫٣٫٠: ودجت المواقيت على الشاشة. أول فتح محتاج نت، وبعد كده بيشتغل على المحتوى اللي اتحمّل.')}</span>
-                </span>
-                <span className="deen-listen-entry-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="20" height="20" focusable="false">
-                        <path d="M12 4v10.5M12 14.5 8 10.5M12 14.5l4-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                        <path d="M5 18.5h14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                    </svg>
-                </span>
-            </a>
 
             <Card>
                 <CardTitle hint={t('اليوم')}>{t('مواعيد الصلاة')}</CardTitle>

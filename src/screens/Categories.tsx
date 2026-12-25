@@ -193,16 +193,11 @@ const TILES: Tile[] = [
     { to: '/prophets', name: 'قصص الأنبياء', hint: '٢٥ نبيًا بنص وصوت', icon: 'prophets' },
     { to: '/hadith', name: 'الأحاديث', hint: 'سبعة كتب', icon: 'hadith' },
     { to: '/library', name: 'المكتبة', hint: 'تفسير وكتب', icon: 'library' },
-    { to: '/ask', name: 'اسأل', hint: 'دور في المصادر', icon: 'ask' },
     { to: '/qibla', name: 'القبلة', hint: 'اتجاه الكعبة', icon: 'qibla' },
     { to: '/adhkar', name: 'الأذكار', hint: 'صباح ومساء', icon: 'adhkar' },
-    { to: '/adhkar/duas', name: 'الأدعية', hint: 'أدعية مأثورة', icon: 'duas' },
-    { to: '/adhkar/situations', name: 'أذكار المواقف', hint: 'قايم وقاعد وبلبس', icon: 'situations' },
-    { to: '/adhkar/ruqyah', name: 'الرقية الشرعية', hint: 'آيات وأدعية صحيحة', icon: 'ruqyah' },
     { to: '/quran/listen', name: 'الاستماع', hint: 'تلاوة صوتية', icon: 'listen' },
     { to: '/quran/hifz', name: 'التحفيظ', hint: 'سماع وتصحيح', icon: 'hifz' },
     { to: '/quran/quiz', name: 'الاختبار', hint: 'أسئلة ومراجعة', icon: 'quiz' },
-    { to: '/quran/mushaf', name: 'المصحف', hint: 'قراءة بالصفحة', icon: 'mushaf' },
 ];
 
 export default function Categories() {
