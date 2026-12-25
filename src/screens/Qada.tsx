@@ -15,6 +15,14 @@ const KEY = 'deen.qada.v1';
 const DAYS_PER_YEAR = 365;
 const PER_DAY = 5;
 
+/* الرقم الواحد لوحده (زي ٥) بيتلبس على الصفر في الخط العربي-هندي، فبنكتبه بكلمة
+   في المعادلة والنتيجة. الأرقام الكبيرة (٣٦٥، ١٨٢٥٠) مالهاش لبس فبتفضل أرقام. */
+const WORD = ['', 'واحدة', 'اتنين', 'تلات', 'أربع', 'خمس', 'ست', 'سبع', 'تمان', 'تسع', 'عشر'];
+const yearsText = (n: number) =>
+    Number.isInteger(n) && n >= 1 && n <= 10 ? (n === 1 ? 'سنة واحدة' : n === 2 ? 'سنتين' : `${WORD[n]} سنين`) : `${ar(n)} سنة`;
+const prayersText = (n: number) =>
+    Number.isInteger(n) && n >= 1 && n <= 10 ? `${WORD[n]} صلوات` : `${ar(n)} صلاة`;
+
 export default function Qada() {
     const [state, setState] = useLocalState<State>(KEY, { years: '', perDay: '10' });
     const years = Math.max(0, Number(state.years.replace(/[^\d.]/g, '')) || 0);
@@ -22,6 +30,7 @@ export default function Qada() {
 
     const total = Math.round(years * DAYS_PER_YEAR * PER_DAY);
     const days = total > 0 ? Math.ceil(total / perDay) : 0;
+    const aroundYears = Math.round((days / 365) * 10) / 10;
     const finish = React.useMemo(() => {
         if (!days) return null;
         const date = new Date();
@@ -61,18 +70,18 @@ export default function Qada() {
             <Card className="deen-next is-gold">
                 <p className="deen-next-label">{t('الحساب')}</p>
                 <p className="deen-qada-eq">
-                    {ar(years)} {t('سنة')} × {ar(DAYS_PER_YEAR)} {t('يوم')} × {ar(PER_DAY)} {t('صلوات')} = <strong>{ar(total)}</strong> {t('صلاة')}
+                    {yearsText(years)} × {ar(DAYS_PER_YEAR)} {t('يوم')} × {prayersText(PER_DAY)} = <strong>{ar(total)}</strong> {t('صلاة')}
                 </p>
                 <p className="deen-qada-result">
                     {total > 0
                         ? t2(
-                              `لو صليت ${ar(perDay)} في اليوم، تخلص بعد ${ar(days)} يوم — يعني حوالي ${ar(Math.round((days / 365) * 10) / 10)} سنة، وتكون خلّصت في ${dateText}.`,
+                              `لو صليت ${prayersText(perDay)} في اليوم، تخلص بعد ${ar(days)} يوم — يعني حوالي ${yearsText(aroundYears)}، وتكون خلّصت في ${dateText}.`,
                               `At ${perDay} a day you finish in ${days} days, around ${Math.round((days / 365) * 10) / 10} years, on ${dateText}.`,
                           )
                         : t('اكتب عدد السنين الأول عشان يطلعلك الحساب.')}
                 </p>
                 <p className="deen-qada-note">
-                    {t('الحساب تقديري (٣٦٥ يوم في السنة، ٥ صلوات في اليوم)، والفتوى في القضاء وطريقته ترجع لأهل العلم.')}
+                    {t('الحساب تقديري (٣٦٥ يوم في السنة، وخمس صلوات في اليوم)، والفتوى في القضاء وطريقته ترجع لأهل العلم.')}
                 </p>
             </Card>
         </>
