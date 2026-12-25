@@ -22,6 +22,13 @@ function dayKeyOf(date: Date) {
     return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
+/** التاريخ بالأرقام العربية زي باقي التطبيق: ٢٥ / ١٢ / ٢٠٢٦ */
+function arabicDayLabel(key: string) {
+    const [year, month, day] = key.split('-').map(Number);
+    const toAr = (value: number) => String(value).replace(/[0-9]/g, (digit) => '٠١٢٣٤٥٦٧٨٩'[Number(digit)]);
+    return `${toAr(day)} / ${toAr(month)} / ${toAr(year)}`;
+}
+
 export default function Achievements() {
     const now = useNow(30_000);
     const { settings } = useSettings();
@@ -215,13 +222,28 @@ export default function Achievements() {
 
                     <Card>
                         <p className="deen-next-label">{t('سجل بالأيام')}</p>
-                        <input
-                            type="date"
-                            className="deen-ach-date"
-                            value={historyDay}
-                            max={today}
-                            onChange={(event) => setHistoryDay(event.target.value || today)}
-                        />
+                        <div className="deen-ach-daynav">
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    const [y, m, d] = historyDay.split('-').map(Number);
+                                    setHistoryDay(dayKeyOf(new Date(y, m - 1, d - 1)));
+                                }}
+                            >
+                                {t('اليوم اللي قبله')}
+                            </button>
+                            <span className="deen-ach-daylabel">{arabicDayLabel(historyDay)}</span>
+                            <button
+                                type="button"
+                                disabled={historyDay >= today}
+                                onClick={() => {
+                                    const [y, m, d] = historyDay.split('-').map(Number);
+                                    setHistoryDay(dayKeyOf(new Date(y, m - 1, d + 1)));
+                                }}
+                            >
+                                {t('اليوم اللي بعده')}
+                            </button>
+                        </div>
                         <p className="deen-ach-sub">
                             {ar(historyList.length)} {t('من')} {ar(items.length)}
                         </p>

@@ -23,12 +23,12 @@ export default function Radio() {
     return (
         <>
             <Card className="deen-next is-gold deen-radio">
-                <p className="deen-next-label">{t('إذاعة القرآن الكريم')}</p>
+                <p className="deen-next-label">{t('إذاعة القرآن الكريم من القاهرة')}</p>
                 <p className="deen-radio-live">
                     <span className="deen-radio-dot" aria-hidden="true" /> {t('بث مباشر')}
                 </p>
                 <p className="deen-radio-state">
-                    {status.playing ? t('شغّالة دلوقتي') : status.failed ? t('البث ما اشتغلش، جرّب تاني') : t('متوقفة')}
+                    {status.playing ? t('شغّالة دلوقتي') : status.failed ? t('البث مش شغال دلوقتي') : t('متوقفة')}
                 </p>
 
                 {online ? null : <p className="deen-radio-offline">{t('لا يوجد اتصال إنترنت')}</p>}

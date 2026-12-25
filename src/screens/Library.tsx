@@ -126,7 +126,13 @@ export function LibraryList() {
                                     </Link>
                                     {book.readAt ? (
                                         <a className="deen-bookcard-out" href={book.readAt.url} target="_blank" rel="noopener noreferrer">
-                                            {isOffline() ? `${t(book.readAt.label)} · ${t(OFFLINE_TEXT)}` : t(book.readAt.label)}
+                                            {book.reader === 'tafsir' && tafsirSaved !== null && tafsirSaved < TAFSIR_TOTAL
+                                                ? `${t(book.readAt.label)} · ${
+                                                      isOffline()
+                                                          ? t('التفسير لسه بيتنزّل — محتاج نت أول مرة')
+                                                          : `${t('التفسير لسه بيتنزّل')} ${ar(tafsirSaved)} ${t('من')} ${ar(TAFSIR_TOTAL)} ${t('سورة')}`
+                                                  }`
+                                                : t(book.readAt.label)}
                                         </a>
                                     ) : null}
                                 </>
@@ -139,7 +145,13 @@ export function LibraryList() {
                                     <p className="deen-bookcard-why">{t(book.why ?? '')}</p>
                                     {book.readAt ? (
                                         <a className="deen-bookcard-out" href={book.readAt.url} target="_blank" rel="noopener noreferrer">
-                                            {isOffline() ? `${t(book.readAt.label)} · ${t(OFFLINE_TEXT)}` : t(book.readAt.label)}
+                                            {book.reader === 'tafsir' && tafsirSaved !== null && tafsirSaved < TAFSIR_TOTAL
+                                                ? `${t(book.readAt.label)} · ${
+                                                      isOffline()
+                                                          ? t('التفسير لسه بيتنزّل — محتاج نت أول مرة')
+                                                          : `${t('التفسير لسه بيتنزّل')} ${ar(tafsirSaved)} ${t('من')} ${ar(TAFSIR_TOTAL)} ${t('سورة')}`
+                                                  }`
+                                                : t(book.readAt.label)}
                                         </a>
                                     ) : null}
                                 </>
