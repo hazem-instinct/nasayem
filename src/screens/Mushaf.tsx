@@ -1259,13 +1259,22 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
             container.style.fontSize = beforeSize;
             return;
         }
-        let step = contentHeight / lines.length;
+        /* ترويسة السورة والبسملة سطور ثابتة جوه نفس الصندوق: بنطرح ارتفاعهم قبل ما نقسم
+           المساحة على سطور الآيات، وإلا آخر سطر بيتقطع في صفحات أوائل السور القصيرة */
+        let extraHeight = 0;
+        for (const child of Array.from(container.children)) {
+            if (child.classList.contains('deen-pline')) continue;
+            extraHeight += child.getBoundingClientRect().height;
+        }
+        let step = Math.max(1, contentHeight - extraHeight) / lines.length;
         let size = (contentWidth / widest) * 100;
         container.style.fontSize = `${size}px`;
         container.style.lineHeight = `${step}px`;
         /* the print fills the leaf's width and still fits fifteen lines: if the lines come out taller
            than the print's, the leaf's own top and bottom margins give way first, and only then the
            letters shrink */
+        /* الهوامش بتدي الأول، وبعدها بنقيس فعليًا ونصغّر لحد ما الفايض يبقى صفر.
+           معامل واحد مش كفاية: سطر فيه تشكيل عريض بيخرج أطول من الحساب، وآخر سطر بيتقطع. */
         let over = el.scrollHeight - el.clientHeight;
         if (over > 0) {
             const padTop = parseFloat(box.paddingTop);
@@ -1280,7 +1289,28 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
                 over = el.scrollHeight - el.clientHeight;
             }
         }
-        if (over > 0) size *= Math.max(0.6, el.clientHeight / (el.clientHeight + over));
+        /* بحث ثنائي على حجم الخط: أصغر حجم بيسيب فايض صفر، وأكبر حجم لسه بيدخل */
+        let low = 4;
+        let high = size;
+        container.style.fontSize = `${high}px`;
+        if (el.scrollHeight > el.clientHeight) {
+            for (let pass = 0; pass < 14; pass += 1) {
+                const mid = (low + high) / 2;
+                container.style.fontSize = `${mid}px`;
+                if (el.scrollHeight > el.clientHeight) high = mid;
+                else low = mid;
+            }
+            size = low;
+        }
+        container.style.fontSize = `${size}px`;
+        /* لو لسه فيه فايض (سطر أطول من ارتفاع السطر نفسه)، بنقص ارتفاع السطر كمان */
+        /* لو لسه فيه فايض، بنصغّر الخط نفسه لحد ما يدخل (ارتفاع السطر بيتحسب من الخط) */
+        let guard = 0;
+        while (el.scrollHeight > el.clientHeight && guard < 60 && size > 4) {
+            size *= 0.98;
+            container.style.fontSize = `${size}px`;
+            guard += 1;
+        }
         container.style.fontSize = beforeSize;
         container.style.lineHeight = beforeLine;
         setFit({ size, line: step });
