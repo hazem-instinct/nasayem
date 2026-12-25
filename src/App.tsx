@@ -5,6 +5,7 @@ import { SettingsProvider, useSettings } from './lib/settings';
 import { gregorianText, hijriText } from './lib/format';
 import { setLang, t, isEnglish } from './lib/i18n';
 import { useNow } from './lib/useNow';
+import { skyAt } from './lib/sky';
 import { APP_VERSION, useAppUpdate } from './lib/updates';
 import { repairStorage } from './lib/repair';
 import Home from './screens/Home';
@@ -198,13 +199,18 @@ function Shell() {
     // already in the chosen language
     setLang(lang);
 
+    /* السما بتتغير مع الوقت الحقيقي: فجر، نهار، مغرب، ليل — من مواقيتنا المحسوبة.
+       now بيتحدّث كل دقيقة، فالحالة بتتقلب لوحدها أول ما يدخل وقت صلاة. */
+    const sky = skyAt(now, settings, settings.method, settings.asr, settings.tz);
+
     useEffect(() => {
         document.documentElement.lang = lang;
         document.documentElement.dir = dir;
         document.documentElement.setAttribute('data-theme', settings.theme);
+        document.documentElement.setAttribute('data-sky', sky);
         const theme = document.querySelector('meta[name="theme-color"]');
         if (theme) theme.setAttribute('content', settings.theme === 'light' ? '#2f6b5e' : settings.theme === 'night' ? '#070d1b' : '#0f1412');
-    }, [lang, dir, settings.theme]);
+    }, [lang, dir, settings.theme, sky]);
 
     if (!onboarded) {
         return (

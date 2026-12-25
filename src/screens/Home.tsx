@@ -53,12 +53,49 @@ import { qiblaBearing } from '../lib/qibla';
 import { settingsZone, useSettings } from '../lib/settings';
 import { CITIES } from '../data/cities';
 import { useNow } from '../lib/useNow';
+import { skyAt, type Sky } from '../lib/sky';
 import { todayKey, useKhatma, useTasbih, TOTAL_PAGES } from '../lib/store';
 import { LEVELS } from '../data/quiz';
 import { SITUATIONS } from '../data/situations';
 import { t, t2 } from '../lib/i18n';
 import PrayerAudioCard from '../components/PrayerAudioCard';
 import KitProgress from '../components/KitProgress';
+
+function SkyOrnament({ sky }: { sky: Sky }) {
+    if (sky === 'fajr') {
+        return (
+            <svg viewBox="0 0 24 24" width="26" height="26" focusable="false">
+                <path d="M16.2 3.6a8.6 8.6 0 1 0 4.6 11.4A6.9 6.9 0 0 1 16.2 3.6z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+                <circle cx="6.6" cy="6.4" r="0.9" fill="currentColor" opacity="0.8" />
+            </svg>
+        );
+    }
+    if (sky === 'day') {
+        return (
+            <svg viewBox="0 0 24 24" width="26" height="26" focusable="false">
+                <circle cx="12" cy="12" r="4.4" fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="1.7" />
+                <path d="M12 2.6v2.6M12 18.8v2.6M2.6 12h2.6M18.8 12h2.6M5.4 5.4l1.9 1.9M16.7 16.7l1.9 1.9M18.6 5.4l-1.9 1.9M7.3 16.7l-1.9 1.9" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+            </svg>
+        );
+    }
+    if (sky === 'sunset') {
+        return (
+            <svg viewBox="0 0 24 24" width="26" height="26" focusable="false">
+                <path d="M7.4 16.2a4.6 4.6 0 0 1 9.2 0" fill="currentColor" fillOpacity="0.2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                <path d="M12 4.6v2.6M6.2 7.6l1.7 2M17.8 7.6l-1.7 2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                <path d="M2.6 16.2h18.8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+        );
+    }
+    return (
+        <svg viewBox="0 0 24 24" width="26" height="26" focusable="false">
+            <circle cx="11.4" cy="12.8" r="6" fill="currentColor" fillOpacity="0.16" stroke="currentColor" strokeWidth="1.5" />
+            <circle cx="9.2" cy="10.8" r="1.4" fill="currentColor" opacity="0.4" />
+            <circle cx="13" cy="14.8" r="0.9" fill="currentColor" opacity="0.32" />
+            <path d="M17.6 5l.7 1.5 1.5.7-1.5.7-.7 1.5-.7-1.5-1.5-.7 1.5-.7z" fill="currentColor" opacity="0.85" />
+        </svg>
+    );
+}
 
 export default function Home() {
     const now = useNow();
@@ -104,10 +141,18 @@ export default function Home() {
     const lastThird = nightStart + ((nightEnd - nightStart) * 2) / 3;
     const lastThirdText = clockText(((lastThird % 24) + 24) % 24);
 
+    /* السما اللي فوق الصفحة بتتبع الوقت الحقيقي: فجر، نهار، مغرب، ليل */
+    const sky = skyAt(now, settings, settings.method, settings.asr, settings.tz);
+
     return (
         <>
             {/* ثيم ليلي: العنوان الكبير والساعة، زي الطراز اللي حازم بعته */}
             <div className="deen-night-hero">
+                {settings.theme === 'night' ? (
+                    <span className={`deen-sky-ornament is-${sky}`} aria-hidden="true">
+                        <SkyOrnament sky={sky} />
+                    </span>
+                ) : null}
                 <h1 className="deen-night-title">{t('نسائم')}</h1>
                 <p className="deen-night-sub">{t('مواقيت الصلاة والقرآن والقبلة')}</p>
             </div>

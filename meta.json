@@ -211,6 +211,17 @@
       ],
       "format": "esm"
     },
+    "src/lib/sky.ts": {
+      "bytes": 1854,
+      "imports": [
+        {
+          "path": "src/lib/prayer.ts",
+          "kind": "import-statement",
+          "original": "./prayer"
+        }
+      ],
+      "format": "esm"
+    },
     "src/lib/updates.ts": {
       "bytes": 2923,
       "imports": [
@@ -406,7 +417,7 @@
       "format": "esm"
     },
     "src/screens/Home.tsx": {
-      "bytes": 18385,
+      "bytes": 20908,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -452,6 +463,11 @@
           "path": "src/lib/useNow.ts",
           "kind": "import-statement",
           "original": "../lib/useNow"
+        },
+        {
+          "path": "src/lib/sky.ts",
+          "kind": "import-statement",
+          "original": "../lib/sky"
         },
         {
           "path": "src/lib/store.ts",
@@ -1727,7 +1743,7 @@
       "format": "esm"
     },
     "src/App.tsx": {
-      "bytes": 19758,
+      "bytes": 20216,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -1763,6 +1779,11 @@
           "path": "src/lib/useNow.ts",
           "kind": "import-statement",
           "original": "./lib/useNow"
+        },
+        {
+          "path": "src/lib/sky.ts",
+          "kind": "import-statement",
+          "original": "./lib/sky"
         },
         {
           "path": "src/lib/updates.ts",
@@ -1952,7 +1973,7 @@
       "imports": []
     },
     "src/style.css": {
-      "bytes": 451359,
+      "bytes": 453022,
       "imports": [
         {
           "path": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.4l2.3 5.2 5.3-2.2-2.2 5.3 5.2 2.3-5.2 2.3 2.2 5.3-5.3-2.2L12 21.6l-2.3-5.2-5.3 2.2 2.2-5.3L1.4 11l5.2-2.3-2.2-5.3 5.3 2.2z' fill='none' stroke='%23b5944a' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E",
@@ -2893,13 +2914,16 @@
           "bytesInOutput": 346
         },
         "src/App.tsx": {
-          "bytesInOutput": 15797
+          "bytesInOutput": 15884
+        },
+        "src/lib/sky.ts": {
+          "bytesInOutput": 522
         },
         "src/lib/repair.ts": {
           "bytesInOutput": 3157
         },
         "src/screens/Home.tsx": {
-          "bytesInOutput": 14494
+          "bytesInOutput": 16626
         },
         "src/components/PrayerAudioCard.tsx": {
           "bytesInOutput": 6232
@@ -2920,7 +2944,7 @@
           "bytesInOutput": 0
         }
       },
-      "bytes": 49012
+      "bytes": 51753
     },
     "chunk-MFYEJZ2J.js": {
       "imports": [
@@ -3822,10 +3846,10 @@
       ],
       "inputs": {
         "src/style.css": {
-          "bytesInOutput": 405646
+          "bytesInOutput": 406708
         }
       },
-      "bytes": 405647
+      "bytes": 406709
     }
   }
 }

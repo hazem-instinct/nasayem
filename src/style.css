@@ -5988,25 +5988,56 @@ html[data-theme='night'] {
     background: #070d1b;
 }
 
+html[data-theme='night'] {
+    /* نجوم السما: نفس الطبقات في الأربع حالات، اللي بيتغيّر شفافيتها مع الوقت */
+    --star-a: 0.55;
+    --deen-stars:
+        radial-gradient(1.4px 1.4px at 14% 9%, rgba(255, 255, 255, var(--star-a)) 50%, transparent 51%),
+        radial-gradient(1.2px 1.2px at 76% 6%, rgba(255, 255, 255, var(--star-a)) 50%, transparent 51%),
+        radial-gradient(1.6px 1.6px at 42% 17%, rgba(255, 255, 255, var(--star-a)) 50%, transparent 51%),
+        radial-gradient(1.2px 1.2px at 88% 24%, rgba(255, 255, 255, var(--star-a)) 50%, transparent 51%),
+        radial-gradient(1.1px 1.1px at 24% 31%, rgba(255, 255, 255, var(--star-a)) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 62% 38%, rgba(255, 255, 255, var(--star-a)) 50%, transparent 51%),
+        radial-gradient(1.2px 1.2px at 8% 46%, rgba(255, 255, 255, var(--star-a)) 50%, transparent 51%),
+        radial-gradient(1.3px 1.3px at 92% 52%, rgba(255, 255, 255, var(--star-a)) 50%, transparent 51%),
+        radial-gradient(1.1px 1.1px at 34% 63%, rgba(255, 255, 255, var(--star-a)) 50%, transparent 51%),
+        radial-gradient(1.4px 1.4px at 70% 71%, rgba(255, 255, 255, var(--star-a)) 50%, transparent 51%),
+        radial-gradient(1.2px 1.2px at 18% 82%, rgba(255, 255, 255, var(--star-a)) 50%, transparent 51%),
+        radial-gradient(1.1px 1.1px at 82% 90%, rgba(255, 255, 255, var(--star-a)) 50%, transparent 51%);
+    --sky-grad: radial-gradient(120% 70% at 82% -8%, #1a2a55 0%, #101a36 38%, #070d1b 100%);
+}
+
+/* فجر: بنفسجي/كحلي، نجوم خفيفة */
+html[data-theme='night'][data-sky='fajr'] {
+    --star-a: 0.26;
+    --sky-grad: linear-gradient(180deg, #2c2050 0%, #241a44 30%, #151735 68%, #0a1024 100%);
+}
+
+/* نهار: سما أزرق أفتح، مفيش نجوم */
+html[data-theme='night'][data-sky='day'] {
+    --star-a: 0;
+    --sky-grad: linear-gradient(180deg, #17395f 0%, #112b4a 45%, #0a1626 100%);
+}
+
+/* مغرب: برتقالي/ذهبي عند الأفق بيسيح لكحلي */
+html[data-theme='night'][data-sky='sunset'] {
+    --star-a: 0.08;
+    --sky-grad: radial-gradient(120% 62% at 78% -4%, #8a4a22 0%, #6a3a2a 26%, #3d2438 58%, #101426 100%);
+}
+
+/* ليل: كحلي غامق بنجوم */
+html[data-theme='night'][data-sky='night'] {
+    --star-a: 0.58;
+    --sky-grad: radial-gradient(120% 70% at 82% -8%, #1a2a55 0%, #101a36 38%, #070d1b 100%);
+}
+
 html[data-theme='night'] body {
     color: #e9eef7;
     background-color: #070d1b;
-    background-image:
-        radial-gradient(1.4px 1.4px at 14% 9%, rgba(255, 255, 255, 0.7) 50%, transparent 51%),
-        radial-gradient(1.2px 1.2px at 76% 6%, rgba(255, 255, 255, 0.55) 50%, transparent 51%),
-        radial-gradient(1.6px 1.6px at 42% 17%, rgba(255, 255, 255, 0.45) 50%, transparent 51%),
-        radial-gradient(1.2px 1.2px at 88% 24%, rgba(255, 255, 255, 0.6) 50%, transparent 51%),
-        radial-gradient(1.1px 1.1px at 24% 31%, rgba(255, 255, 255, 0.5) 50%, transparent 51%),
-        radial-gradient(1.5px 1.5px at 62% 38%, rgba(255, 255, 255, 0.4) 50%, transparent 51%),
-        radial-gradient(1.2px 1.2px at 8% 46%, rgba(255, 255, 255, 0.5) 50%, transparent 51%),
-        radial-gradient(1.3px 1.3px at 92% 52%, rgba(255, 255, 255, 0.45) 50%, transparent 51%),
-        radial-gradient(1.1px 1.1px at 34% 63%, rgba(255, 255, 255, 0.4) 50%, transparent 51%),
-        radial-gradient(1.4px 1.4px at 70% 71%, rgba(255, 255, 255, 0.35) 50%, transparent 51%),
-        radial-gradient(1.2px 1.2px at 18% 82%, rgba(255, 255, 255, 0.45) 50%, transparent 51%),
-        radial-gradient(1.1px 1.1px at 82% 90%, rgba(255, 255, 255, 0.4) 50%, transparent 51%),
-        radial-gradient(120% 70% at 82% -8%, #1a2a55 0%, #101a36 38%, #070d1b 100%);
+    background-image: var(--deen-stars), var(--sky-grad);
     background-attachment: fixed;
     background-repeat: no-repeat;
+    transition: background-color 600ms ease;
 }
 
 .deen-shell[data-theme='night'] {
@@ -6312,4 +6343,18 @@ html[data-theme='night'] body {
 
 .deen-shell[data-theme='night'] .deen-resume-line {
     color: #eaf1fb;
+}
+
+/* زينة السما فوق العنوان: هلال الفجر، شمس النهار، شمس على الأفق في المغرب، قمر الليل */
+.deen-sky-ornament {
+    display: flex;
+    justify-content: center;
+    color: var(--deen-gold);
+    opacity: 0.9;
+    margin-bottom: 2px;
+}
+
+.deen-sky-ornament.is-day {
+    color: #f2cf7a;
+    opacity: 0.95;
 }
