@@ -7475,3 +7475,4 @@ html[data-theme='night'] body {
 .deen-sahaba-back a { color: #d6b26e; }
 .deen-sahaba-audio { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
 .deen-sahaba-audio audio { display: none; }
+.deen-grade-kind { font-style: normal; font-size: 0.68rem; padding: 1px 5px; border-radius: 6px; background: rgba(214,178,110,0.18); color: #d6b26e; margin-inline-end: 4px; }

@@ -17,6 +17,8 @@ import {
     download,
     downloadAll,
     gradeArabic,
+    gradeKind,
+    graderArabic,
     isSound,
     read,
     removeAll,
@@ -39,12 +41,18 @@ function GradeChips({ collection, hadith }: { collection: { id: string; graded: 
     }
     return (
         <>
-            {hadith.grades.map((grade, index) => (
-                <span key={`${grade.name}-${index}`} className={isSound(grade.grade) ? 'deen-grade is-sound' : 'deen-grade'}>
-                    {gradeArabic(grade.grade)}
-                    {grade.name ? <em>{grade.name}</em> : null}
-                </span>
-            ))}
+            {hadith.grades.map((grade, index) => {
+                const text = gradeArabic(grade.grade);
+                const kind = gradeKind(grade.grade);
+                if (!text) return null;
+                return (
+                    <span key={`${grade.name}-${index}`} className={isSound(grade.grade) ? 'deen-grade is-sound' : 'deen-grade'}>
+                        {kind === 'marfu' ? null : <em className="deen-grade-kind">{kind === 'mawquf' ? t('موقوف') : t('مقطوع')}</em>}
+                        {text}
+                        {grade.name ? <em>{t(graderArabic(grade.name))}</em> : null}
+                    </span>
+                );
+            })}
         </>
     );
 }

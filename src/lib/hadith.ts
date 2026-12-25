@@ -66,10 +66,10 @@ export const TEXTS: Collection[] = [
     { id: 'qudsi', name: 'الأحاديث القدسية', count: 40, mb: '٠', graded: false, sizeLabel: '٥٠ ك.ب', source: { edition: 'hadith-api، النسخة العربية ara-qudsi، مثبّتة على الالتزام df5790 (يونيو ٢٠٢٦)', pageUrl: 'https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@df57907be35291c91ad6a6691180e22ca9920784/editions/ara-qudsi.min.json', licence: 'Unlicense (ملكية عامة)', licenceUrl: 'https://unlicense.org/', changes: 'النص زي ما هو من المصدر، من غير أي تحرير.', completeness: '٤٠ حديثًا، وهي كل الكتاب.' } },
     { id: 'tahawiyya', name: 'العقيدة الطحاوية', count: 89, mb: '٢٤ ك.ب', graded: false, sizeLabel: '٢٤ ك.ب', file: 'assets/books/tahawiyya.json', unit: 'مقطع', credit: 'العقيدة الطحاوية، أبو جعفر الطحاوي.', source: { edition: 'نسخة ويكي مصدر، مراجعة مثبّتة (oldid) في الرابط، نُسخت في ١٧ ديسمبر ٢٠٢٦', pageUrl: 'https://ar.wikisource.org/w/index.php?oldid=611017', licence: 'CC BY-SA 4.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/deed.ar', changes: 'تنضيف تنسيق الويكي (قوالب ووسوم وأقواس) وتقسيم النص مقاطع؛ مفيش تحرير في النص.', completeness: 'المتن كامل كما في نسخة ويكي مصدر، ٨٩ مقطعًا.' } },
     { id: 'wasitiyya', name: 'العقيدة الواسطية', count: 104, mb: '٥٥ ك.ب', graded: false, sizeLabel: '٥٥ ك.ب', file: 'assets/books/wasitiyya.json', unit: 'مقطع', credit: 'العقيدة الواسطية، شيخ الإسلام ابن تيمية.', source: { edition: 'نسخة ويكي مصدر، مراجعة مثبّتة (oldid) في الرابط، نُسخت في ١٧ ديسمبر ٢٠٢٦', pageUrl: 'https://ar.wikisource.org/w/index.php?oldid=305171', licence: 'CC BY-SA 4.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/deed.ar', changes: 'تنضيف تنسيق الويكي (قوالب ووسوم وأقواس) وتقسيم النص مقاطع؛ مفيش تحرير في النص.', completeness: 'المتن كامل كما في نسخة ويكي مصدر، ١٠٤ مقاطع.' } },
-    { id: 'riyad', name: 'رياض الصالحين', count: 1895, mb: '١٫٢', graded: false, file: 'assets/books/riyad.json', credit: 'رياض الصالحين، يحيى بن شرف النووي.', source: { edition: 'نسخة ويكي مصدر، مراجعة مثبّتة (oldid) في الرابط، نُسخت في ١٧ ديسمبر ٢٠٢٦', pageUrl: 'https://ar.wikisource.org/w/index.php?oldid=302507', licence: 'CC BY-SA 4.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/deed.ar', changes: 'تنضيف تنسيق الويكي (قوالب ووسوم وأقواس) واستخراج نص الحديث من الصفحات؛ مفيش تحرير في نص الحديث نفسه.', completeness: 'كل النص المتاح في نسخة ويكي مصدر: ١٨٩٥ حديثًا. الأرقام ٩٠ و٤٥٦ و٥٢١ و١٦٣٨ و١٦٥٤ مش موجودة في المصدر نفسه.' } },
+    { id: 'riyad', name: 'رياض الصالحين', count: 1894, mb: '١٫٢', graded: false, file: 'assets/books/riyad.json', credit: 'رياض الصالحين، يحيى بن شرف النووي.', source: { edition: 'نسخة ويكي مصدر، مراجعة مثبّتة (oldid) في الرابط، نُسخت في ١٧ ديسمبر ٢٠٢٦', pageUrl: 'https://ar.wikisource.org/w/index.php?oldid=302507', licence: 'CC BY-SA 4.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/deed.ar', changes: 'تنضيف تنسيق الويكي (قوالب ووسوم وأقواس) واستخراج نص الحديث من الصفحات؛ مفيش تحرير في نص الحديث نفسه.', completeness: 'كل النص المتاح في نسخة ويكي مصدر: ١٨٩٤ حديثًا بعد ما شيلنا نسخة مكررة بالحرف من حديث ٤٤٣. الأرقام ٩٠ و٤٥٦ و٥٢١ و١٦٣٨ و١٦٥٤ مش موجودة في المصدر نفسه، والأرقام ٥٢٠ و١٦٣٥ و١٦٥١ مكررة في المصدر على حديثين مختلفين وسايبينها زي ما هي.' } },
 ];
 
-export const NUMBER_NOTE = 'الأرقام على ترقيم sunnah.com، وفيه أرقام محجوزة بلا نص في المصدر فمش ظاهرة.';
+export const NUMBER_NOTE = 'الأرقام على ترقيم المصدر الرقمي (hadith-api)، مش ترقيم sunnah.com المطبوع؛ الرقمين مش دايمًا متساويين، فلو بتستشهد برقم من sunnah دوّر بالنص. وفيه أرقام محجوزة بلا نص في المصدر فمش ظاهرة.';
 export const SOURCE_NOTE = 'الأحاديث من hadith-api بترخيص الملكية العامة (Unlicense)، والنص العربي مصدره sunnah.com.';
 export const SAHIHAYN_NOTE = 'من الصحيحين';
 
@@ -345,41 +345,145 @@ export async function remove(id: string): Promise<void> {
 }
 
 /** The corpus grades in English; the screen says them in Arabic and keeps the scholar's name. */
-export function gradeArabic(grade: string): string {
-    const key = grade.trim().toLowerCase();
-    const table: Record<string, string> = {
-        sahih: 'صحيح',
-        'sahih - bukhari and muslim': 'صحيح، متفق عليه',
-        'sahih - agreed upon': 'صحيح، متفق عليه',
-        'sahih muslim': 'صحيح، رواه مسلم',
-        'sahih bukhari': 'صحيح، رواه البخاري',
-        'hasan sahih': 'حسن صحيح',
-        'hasan saheeh': 'حسن صحيح',
-        hasan: 'حسن',
-        'sahih lighairihi': 'صحيح لغيره',
-        'hasan lighairihi': 'حسن لغيره',
-        'daif isnaad': 'ضعيف الإسناد',
-        'daif isnad': 'ضعيف الإسناد',
-        'very daif': 'ضعيف جداً',
-        daif: 'ضعيف',
-        munkar: 'منكر',
-        mawdu: 'موضوع',
-        shadh: 'شاذ',
-        'isnaad sahih': 'إسناده صحيح',
-        'sahih isnaad': 'إسناده صحيح',
-        'isnaad hasan': 'إسناده حسن',
-        'hasan isnaad': 'إسناده حسن',
-        'sahih hadith': 'حديث صحيح',
-        'sahih mutawatir': 'صحيح متواتر',
-    };
-    if (table[key]) return table[key];
-    // A wording we have not met: keep the source's own words rather than guess a translation.
-    return grade;
+/** درجات الحديث جاية من sunnah.com بالإنجليزي وبصيغ مركّبة (Sahih Isnaad Maqtu،
+ *  Mauquf Sahih، Sahih Muslim (1480)...). بنترجمها كلمة كلمة بدل جدول ثابت،
+ *  عشان أي صيغة جديدة تطلع عربي مش إنجليزي. */
+const GRADE_WORDS: Record<string, string> = {
+    sahih: 'صحيح',
+    saheeh: 'صحيح',
+    hasan: 'حسن',
+    daif: 'ضعيف',
+    'very daif': 'ضعيف جدًا',
+    mauquf: 'موقوف',
+    muquf: 'موقوف',
+    maqtu: 'مقطوع',
+    mursal: 'مرسل',
+    isnaad: 'إسناده',
+    isnad: 'إسناده',
+    sanad: 'سنده',
+    matn: 'متنه',
+    shadh: 'شاذ',
+    munkar: 'منكر',
+    mawdu: 'موضوع',
+    batil: 'باطل',
+    mutawatir: 'متواتر',
+    hadith: 'حديث',
+    malool: 'معلول',
+    mukhtasar: 'مختصر',
+    mursal: 'مرسل',
+    lighairihi: 'لغيره',
+    'agreed upon': 'متفق عليه',
+    'bukhari and muslim': 'متفق عليه',
+};
+
+/** الصيغ الكاملة الشائعة، بتتقدم على الترجمة كلمة كلمة عشان تطلع بعبارة عربية طبيعية. */
+const GRADE_EXACT: Record<string, string> = {
+    'sahih - bukhari and muslim': 'صحيح، متفق عليه',
+    'sahih - agreed upon': 'صحيح، متفق عليه',
+    'sahih bukhari': 'صحيح، رواه البخاري',
+    'sahih muslim': 'صحيح، رواه مسلم',
+    'isnaad sahih': 'إسناده صحيح',
+    'sahih isnaad': 'إسناده صحيح',
+    'isnaad hasan': 'إسناده حسن',
+    'hasan isnaad': 'إسناده حسن',
+    'daif isnaad': 'إسناده ضعيف',
+    'daif isnad': 'إسناده ضعيف',
+    'very daif isnaad': 'إسناده ضعيف جدًا',
+    'sanad daif': 'سنده ضعيف',
+    'sahih isnaad mauquf': 'إسناده صحيح، موقوف',
+    'sahih isnaad maqtu': 'إسناده صحيح، مقطوع',
+    'sahih isnaad mursal': 'إسناده صحيح، مرسل',
+    'daif isnaad maqtu': 'إسناده ضعيف، مقطوع',
+    'isnaad sahih agreed upon': 'إسناده صحيح، متفق عليه',
+    'isnaad sahih sahih muslim': 'إسناده صحيح، رواه مسلم',
+    'isnaad sahih sahih bukhari': 'إسناده صحيح، رواه البخاري',
+    'hasan sahih isnaad': 'حسن صحيح الإسناد',
+    'sahih matn': 'صحيح المتن',
+};
+
+const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+function arabicDigits(text: string): string {
+    return text.replace(/[0-9]/g, (digit) => AR_DIGITS[Number(digit)]);
 }
 
-/** True when the grade reads as authentic enough for the «صحيح وحسن بس» filter. */
+export function gradeArabic(grade: string): string {
+    const raw = grade.trim();
+    if (!raw || raw === '-') return '';
+    /* الأرقام بين قوسين هي مراجع الكتب في المصدر: بنفصلها، نترجم الكلام، ونرجّعها في الآخر */
+    const refs: string[] = [];
+    const masked = raw.replace(/\(([^)]*)\)/g, (_all, inner: string) => {
+        refs.push(inner.trim());
+        return ' ';
+    });
+    const key = masked.trim().toLowerCase().replace(/[,;]+/g, ' ').replace(/\s+/g, ' ');
+    let base = GRADE_EXACT[key];
+    if (!base) {
+        const words = key.split(' ').filter(Boolean);
+        const hasBukhari = words.includes('bukhari');
+        const hasMuslim = words.includes('muslim');
+        if (hasBukhari && hasMuslim) {
+            base = 'صحيح، متفق عليه';
+        } else {
+            const out: string[] = [];
+            for (let i = 0; i < words.length; i += 1) {
+                const two = `${words[i]} ${words[i + 1] ?? ''}`.trim();
+                if (GRADE_WORDS[two]) {
+                    out.push(GRADE_WORDS[two]);
+                    i += 1;
+                    continue;
+                }
+                if (words[i] === 'bukhari') out.push('رواه البخاري');
+                else if (words[i] === 'muslim') out.push('رواه مسلم');
+                else out.push(GRADE_WORDS[words[i]] ?? words[i]);
+            }
+            base = out.join(' ').replace(/\s+([،])/g, '$1');
+        }
+    }
+    if (!refs.length) return base;
+    const shown = refs.map((ref) =>
+        arabicDigits(ref)
+            .replace(/\bafter\b/gi, 'إلى')
+            .replace(/\bbefore\b/gi, 'قبل')
+            .replace(/\bmukhtasar\b/gi, 'مختصر')
+            .replace(/\bthrough last\b/gi, 'إلى آخره'),
+    );
+    return `${base} (${shown.join('، ')})`;
+}
+
+/** أسماء اللي حكموا على الحديث في المصدر (sunnah.com) — بالعربي عشان الشارة تبقى مفهومة. */
+const GRADER_NAMES: Record<string, string> = {
+    'al-albani': 'الألباني',
+    'zubair ali zai': 'زبير علي زئي',
+    'shuaib al arnaut': 'شعيب الأرناؤوط',
+    'abu ghuddah': 'أبو غدة',
+    'muhammad muhyi al-din abdul hamid': 'محمد محيي الدين عبد الحميد',
+    'muhammad fouad abd al-baqi': 'محمد فؤاد عبد الباقي',
+    'ahmad muhammad shakir': 'أحمد محمد شاكر',
+    'bashar awad maarouf': 'بشار عواد معروف',
+    'salim al-hilali': 'سالم الهلالي',
+    darussalam: 'دار السلام',
+};
+
+export function graderArabic(name: string): string {
+    const key = name.trim().toLowerCase();
+    if (!key) return '';
+    return GRADER_NAMES[key] ?? name;
+}
+
+/** موقوف = قول صحابي، ومقطوع = قول تابعي: مش حديث مرفوع للنبي ﷺ، فبيتعرضوا بشارة. */
+export function gradeKind(grade: string): 'marfu' | 'mawquf' | 'maqtu' {
+    const key = grade.trim().toLowerCase();
+    if (key.includes('maqtu')) return 'maqtu';
+    if (key.includes('mauquf') || key.includes('muquf')) return 'mawquf';
+    return 'marfu';
+}
+
+/** True when the grade reads as authentic enough for the «صحيح وحسن بس» filter.
+ *  الموقوف والمقطوع خارج الفلتر: الفلتر بيسأل عن حديث النبي ﷺ، والاتنين مش حديث مرفوع. */
 export function isSound(grade: string): boolean {
     const key = grade.trim().toLowerCase();
+    if (!key || key === '-') return false;
+    if (gradeKind(grade) !== 'marfu') return false;
     if (key.includes('daif') || key.includes('mawdu') || key.includes('munkar') || key.includes('shadh') || key.includes('batil')) return false;
     return key.includes('sahih') || key.includes('hasan');
 }
