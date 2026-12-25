@@ -2077,7 +2077,7 @@
       "imports": []
     },
     "src/style.css": {
-      "bytes": 487364,
+      "bytes": 488864,
       "imports": [
         {
           "path": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.4l2.3 5.2 5.3-2.2-2.2 5.3 5.2 2.3-5.2 2.3 2.2 5.3-5.3-2.2L12 21.6l-2.3-5.2-5.3 2.2 2.2-5.3L1.4 11l5.2-2.3-2.2-5.3 5.3 2.2z' fill='none' stroke='%23b5944a' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E",
@@ -4023,10 +4023,10 @@
       ],
       "inputs": {
         "src/style.css": {
-          "bytesInOutput": 428880
+          "bytesInOutput": 429800
         }
       },
-      "bytes": 428881
+      "bytes": 429801
     }
   }
 }

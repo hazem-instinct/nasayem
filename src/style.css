@@ -7050,3 +7050,39 @@ html[data-theme='night'] body {
 }
 .deen-shell[data-theme='night'] select option,
 .deen-shell[data-theme='dark'] select option { background: #0b1622; color: #e9eef7; }
+
+/* زرّ القايمة (المكتبة وغيرها): كان أخضر غامق على كحلي، تباين 1.32:1 */
+.deen-shell[data-theme='night'] .deen-picker {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(217, 180, 95, 0.26);
+    color: #e9eef7;
+}
+.deen-shell[data-theme='night'] .deen-picker-caret { color: #f2cf7a; }
+
+/* تباين مقيس بالآلة: أزرار ومدخلات كانت فاتحة على فاتح أو غامقة على غامق */
+.deen-shell[data-theme='night'] .deen-bookcard-open {
+    background: linear-gradient(160deg, #f0d79a, #c9a24d);
+    color: #23180a;
+}
+.deen-shell[data-theme='night'] .deen-bookcard-out { color: #8fe3d4; border-color: rgba(53, 214, 196, 0.4); }
+.deen-shell[data-theme='night'] .deen-choice.is-on {
+    background: rgba(217, 180, 95, 0.16);
+    border-color: rgba(217, 180, 95, 0.5);
+    color: #f2cf7a;
+}
+.deen-shell[data-theme='night'] input,
+.deen-shell[data-theme='night'] textarea {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(217, 180, 95, 0.24);
+    color: #e9eef7;
+}
+.deen-shell[data-theme='night'] input::placeholder,
+.deen-shell[data-theme='night'] textarea::placeholder { color: #9fb0c8; }
+
+/* آخر اتنين من قياس التباين */
+.deen-shell[data-theme='night'] .deen-prophet-link { color: #e9eef7; }
+.deen-shell[data-theme='night'] .deen-compass-pill {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(217, 180, 95, 0.26);
+    color: #e9eef7;
+}
