@@ -180,7 +180,7 @@
       "format": "esm"
     },
     "src/lib/i18n.ts": {
-      "bytes": 31713,
+      "bytes": 31766,
       "imports": [],
       "format": "esm"
     },
@@ -454,7 +454,7 @@
       "format": "esm"
     },
     "src/screens/Home.tsx": {
-      "bytes": 22709,
+      "bytes": 22705,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -2208,10 +2208,10 @@
     }
   },
   "outputs": {
-    "chunk-WAYSFIJK.js": {
+    "chunk-NH4ZJBE4.js": {
       "imports": [
         {
-          "path": "chunk-7YQFSBPB.js",
+          "path": "chunk-2H7GIVMR.js",
           "kind": "import-statement"
         },
         {
@@ -2231,11 +2231,11 @@
           "kind": "import-statement"
         },
         {
-          "path": "chunk-V3VW3I3N.js",
+          "path": "chunk-V3LQGP4V.js",
           "kind": "import-statement"
         },
         {
-          "path": "chunk-MLEKRP4U.js",
+          "path": "chunk-GJF33NWO.js",
           "kind": "import-statement"
         },
         {
@@ -2259,7 +2259,7 @@
       },
       "bytes": 14120
     },
-    "chunk-FL52655X.js": {
+    "chunk-BZR2KS4B.js": {
       "imports": [
         {
           "path": "chunk-KMWEJ3RC.js",
@@ -2270,11 +2270,11 @@
           "kind": "import-statement"
         },
         {
-          "path": "chunk-V3VW3I3N.js",
+          "path": "chunk-V3LQGP4V.js",
           "kind": "import-statement"
         },
         {
-          "path": "chunk-MLEKRP4U.js",
+          "path": "chunk-GJF33NWO.js",
           "kind": "import-statement"
         },
         {
@@ -2306,7 +2306,7 @@
       },
       "bytes": 1068268
     },
-    "chunk-XZRYUWVN.js": {
+    "chunk-LRQKBZKS.js": {
       "imports": [
         {
           "path": "chunk-KJMYIXQC.js",
@@ -2321,11 +2321,11 @@
           "kind": "import-statement"
         },
         {
-          "path": "chunk-V3VW3I3N.js",
+          "path": "chunk-V3LQGP4V.js",
           "kind": "import-statement"
         },
         {
-          "path": "chunk-MLEKRP4U.js",
+          "path": "chunk-GJF33NWO.js",
           "kind": "import-statement"
         },
         {
@@ -2353,10 +2353,10 @@
       },
       "bytes": 39797
     },
-    "chunk-5N56W27T.js": {
+    "chunk-62W7D3N7.js": {
       "imports": [
         {
-          "path": "chunk-MLEKRP4U.js",
+          "path": "chunk-GJF33NWO.js",
           "kind": "import-statement"
         },
         {
@@ -2375,7 +2375,7 @@
       },
       "bytes": 8721
     },
-    "chunk-R4GPKH6W.js": {
+    "chunk-KKS4OKX2.js": {
       "imports": [
         {
           "path": "chunk-7XE3SKQ5.js",
@@ -2390,11 +2390,11 @@
           "kind": "import-statement"
         },
         {
-          "path": "chunk-V3VW3I3N.js",
+          "path": "chunk-V3LQGP4V.js",
           "kind": "import-statement"
         },
         {
-          "path": "chunk-MLEKRP4U.js",
+          "path": "chunk-GJF33NWO.js",
           "kind": "import-statement"
         },
         {
@@ -2421,7 +2421,7 @@
       },
       "bytes": 9185
     },
-    "chunk-YK3KNZ6I.js": {
+    "chunk-MDE7KSI4.js": {
       "imports": [
         {
           "path": "chunk-CHDPK6BW.js",
@@ -2440,11 +2440,11 @@
           "kind": "import-statement"
         },
         {
-          "path": "chunk-V3VW3I3N.js",
+          "path": "chunk-V3LQGP4V.js",
           "kind": "import-statement"
         },
         {
-          "path": "chunk-MLEKRP4U.js",
+          "path": "chunk-GJF33NWO.js",
           "kind": "import-statement"
         },
         {
@@ -2481,18 +2481,18 @@
       },
       "bytes": 7974
     },
-    "chunk-B75DFGWG.js": {
+    "chunk-PSR4CWCS.js": {
       "imports": [
         {
           "path": "chunk-RU7XT4VW.js",
           "kind": "import-statement"
         },
         {
-          "path": "chunk-V3VW3I3N.js",
+          "path": "chunk-V3LQGP4V.js",
           "kind": "import-statement"
         },
         {
-          "path": "chunk-MLEKRP4U.js",
+          "path": "chunk-GJF33NWO.js",
           "kind": "import-statement"
         },
         {
@@ -2518,7 +2518,7 @@
       },
       "bytes": 58748
     },
-    "chunk-35I7CHDZ.js": {
+    "chunk-QZ4W2U6M.js": {
       "imports": [
         {
           "path": "chunk-KMWEJ3RC.js",
@@ -2541,11 +2541,11 @@
           "kind": "import-statement"
         },
         {
-          "path": "chunk-V3VW3I3N.js",
+          "path": "chunk-V3LQGP4V.js",
           "kind": "import-statement"
         },
         {
-          "path": "chunk-MLEKRP4U.js",
+          "path": "chunk-GJF33NWO.js",
           "kind": "import-statement"
         },
         {
@@ -2571,7 +2571,7 @@
       },
       "bytes": 21852
     },
-    "chunk-E5Q5B4BK.js": {
+    "chunk-HLXLF3MK.js": {
       "imports": [
         {
           "path": "chunk-ZPUDQYZO.js",
@@ -2586,11 +2586,11 @@
           "kind": "import-statement"
         },
         {
-          "path": "chunk-V3VW3I3N.js",
+          "path": "chunk-V3LQGP4V.js",
           "kind": "import-statement"
         },
         {
-          "path": "chunk-MLEKRP4U.js",
+          "path": "chunk-GJF33NWO.js",
           "kind": "import-statement"
         },
         {
@@ -2616,7 +2616,7 @@
       },
       "bytes": 9924
     },
-    "chunk-LU4UMC4N.js": {
+    "chunk-4JPIAW32.js": {
       "imports": [
         {
           "path": "chunk-ZPUDQYZO.js",
@@ -2627,11 +2627,11 @@
           "kind": "import-statement"
         },
         {
-          "path": "chunk-V3VW3I3N.js",
+          "path": "chunk-V3LQGP4V.js",
           "kind": "import-statement"
         },
         {
-          "path": "chunk-MLEKRP4U.js",
+          "path": "chunk-GJF33NWO.js",
           "kind": "import-statement"
         },
         {
@@ -2679,7 +2679,7 @@
       },
       "bytes": 5706
     },
-    "chunk-QOQH4F5Z.js": {
+    "chunk-DQS5NLSN.js": {
       "imports": [
         {
           "path": "chunk-YXTC4MMN.js",
@@ -2690,11 +2690,11 @@
           "kind": "import-statement"
         },
         {
-          "path": "chunk-V3VW3I3N.js",
+          "path": "chunk-V3LQGP4V.js",
           "kind": "import-statement"
         },
         {
-          "path": "chunk-MLEKRP4U.js",
+          "path": "chunk-GJF33NWO.js",
           "kind": "import-statement"
         },
         {
@@ -2717,7 +2717,7 @@
       },
       "bytes": 2982
     },
-    "chunk-RR7LK53D.js": {
+    "chunk-ERZ5HZDH.js": {
       "imports": [
         {
           "path": "chunk-R2T75MB3.js",
@@ -2732,11 +2732,11 @@
           "kind": "import-statement"
         },
         {
-          "path": "chunk-V3VW3I3N.js",
+          "path": "chunk-V3LQGP4V.js",
           "kind": "import-statement"
         },
         {
-          "path": "chunk-MLEKRP4U.js",
+          "path": "chunk-GJF33NWO.js",
           "kind": "import-statement"
         },
         {
@@ -2759,7 +2759,7 @@
       },
       "bytes": 5777
     },
-    "chunk-65RE2CZ5.js": {
+    "chunk-5SHLUUVH.js": {
       "imports": [
         {
           "path": "chunk-YXTC4MMN.js",
@@ -2770,11 +2770,11 @@
           "kind": "import-statement"
         },
         {
-          "path": "chunk-V3VW3I3N.js",
+          "path": "chunk-V3LQGP4V.js",
           "kind": "import-statement"
         },
         {
-          "path": "chunk-MLEKRP4U.js",
+          "path": "chunk-GJF33NWO.js",
           "kind": "import-statement"
         },
         {
@@ -2800,7 +2800,7 @@
       },
       "bytes": 11131
     },
-    "chunk-J4IO6I2H.js": {
+    "chunk-7SYNRSW3.js": {
       "imports": [
         {
           "path": "chunk-KJMYIXQC.js",
@@ -2823,11 +2823,11 @@
           "kind": "import-statement"
         },
         {
-          "path": "chunk-V3VW3I3N.js",
+          "path": "chunk-V3LQGP4V.js",
           "kind": "import-statement"
         },
         {
-          "path": "chunk-MLEKRP4U.js",
+          "path": "chunk-GJF33NWO.js",
           "kind": "import-statement"
         },
         {
@@ -2868,7 +2868,7 @@
     "main.js": {
       "imports": [
         {
-          "path": "chunk-7YQFSBPB.js",
+          "path": "chunk-2H7GIVMR.js",
           "kind": "import-statement"
         },
         {
@@ -2916,11 +2916,11 @@
           "kind": "import-statement"
         },
         {
-          "path": "chunk-V3VW3I3N.js",
+          "path": "chunk-V3LQGP4V.js",
           "kind": "import-statement"
         },
         {
-          "path": "chunk-MLEKRP4U.js",
+          "path": "chunk-GJF33NWO.js",
           "kind": "import-statement"
         },
         {
@@ -2932,115 +2932,115 @@
           "kind": "import-statement"
         },
         {
-          "path": "chunk-6NGZ5CH6.js",
+          "path": "chunk-D6TZ3SYZ.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-WGUFX2IH.js",
+          "path": "chunk-PXQHH3U4.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-V5QZCUM5.js",
+          "path": "chunk-FIONMTN2.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-KDPJXN6F.js",
+          "path": "chunk-WG3HANEO.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-E7OV2MSN.js",
+          "path": "chunk-7ODIW2DV.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-PV66X2NQ.js",
+          "path": "chunk-6COXLY4Z.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-B75DFGWG.js",
+          "path": "chunk-PSR4CWCS.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-E7OV2MSN.js",
+          "path": "chunk-7ODIW2DV.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-E7OV2MSN.js",
+          "path": "chunk-7ODIW2DV.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-35I7CHDZ.js",
+          "path": "chunk-QZ4W2U6M.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-E5Q5B4BK.js",
+          "path": "chunk-HLXLF3MK.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-LU4UMC4N.js",
+          "path": "chunk-4JPIAW32.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-QOQH4F5Z.js",
+          "path": "chunk-DQS5NLSN.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-RR7LK53D.js",
+          "path": "chunk-ERZ5HZDH.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-65RE2CZ5.js",
+          "path": "chunk-5SHLUUVH.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-J4IO6I2H.js",
+          "path": "chunk-7SYNRSW3.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-WAYSFIJK.js",
+          "path": "chunk-NH4ZJBE4.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-WAYSFIJK.js",
+          "path": "chunk-NH4ZJBE4.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-FL52655X.js",
+          "path": "chunk-BZR2KS4B.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-FL52655X.js",
+          "path": "chunk-BZR2KS4B.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-FL52655X.js",
+          "path": "chunk-BZR2KS4B.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-XZRYUWVN.js",
+          "path": "chunk-LRQKBZKS.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-XZRYUWVN.js",
+          "path": "chunk-LRQKBZKS.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-XZRYUWVN.js",
+          "path": "chunk-LRQKBZKS.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-5N56W27T.js",
+          "path": "chunk-62W7D3N7.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-R4GPKH6W.js",
+          "path": "chunk-KKS4OKX2.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-R4GPKH6W.js",
+          "path": "chunk-KKS4OKX2.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-YK3KNZ6I.js",
+          "path": "chunk-MDE7KSI4.js",
           "kind": "dynamic-import"
         },
         {
@@ -3072,7 +3072,7 @@
           "bytesInOutput": 3160
         },
         "src/screens/Home.tsx": {
-          "bytesInOutput": 17759
+          "bytesInOutput": 17747
         },
         "src/lib/weather.ts": {
           "bytesInOutput": 1253
@@ -3096,9 +3096,9 @@
           "bytesInOutput": 0
         }
       },
-      "bytes": 54381
+      "bytes": 54369
     },
-    "chunk-7YQFSBPB.js": {
+    "chunk-2H7GIVMR.js": {
       "imports": [
         {
           "path": "chunk-KJMYIXQC.js",
@@ -3109,7 +3109,7 @@
           "kind": "import-statement"
         },
         {
-          "path": "chunk-MLEKRP4U.js",
+          "path": "chunk-GJF33NWO.js",
           "kind": "import-statement"
         },
         {
@@ -3274,7 +3274,7 @@
       },
       "bytes": 6564
     },
-    "chunk-6NGZ5CH6.js": {
+    "chunk-D6TZ3SYZ.js": {
       "imports": [
         {
           "path": "chunk-LNIHDGMO.js",
@@ -3297,11 +3297,11 @@
           "kind": "import-statement"
         },
         {
-          "path": "chunk-V3VW3I3N.js",
+          "path": "chunk-V3LQGP4V.js",
           "kind": "import-statement"
         },
         {
-          "path": "chunk-MLEKRP4U.js",
+          "path": "chunk-GJF33NWO.js",
           "kind": "import-statement"
         },
         {
@@ -3341,7 +3341,7 @@
       },
       "bytes": 226
     },
-    "chunk-WGUFX2IH.js": {
+    "chunk-PXQHH3U4.js": {
       "imports": [
         {
           "path": "chunk-O5E5RFEF.js",
@@ -3352,11 +3352,11 @@
           "kind": "import-statement"
         },
         {
-          "path": "chunk-V3VW3I3N.js",
+          "path": "chunk-V3LQGP4V.js",
           "kind": "import-statement"
         },
         {
-          "path": "chunk-MLEKRP4U.js",
+          "path": "chunk-GJF33NWO.js",
           "kind": "import-statement"
         },
         {
@@ -3399,7 +3399,7 @@
       },
       "bytes": 6662
     },
-    "chunk-V5QZCUM5.js": {
+    "chunk-FIONMTN2.js": {
       "imports": [
         {
           "path": "chunk-US3XWPSA.js",
@@ -3418,11 +3418,11 @@
           "kind": "import-statement"
         },
         {
-          "path": "chunk-V3VW3I3N.js",
+          "path": "chunk-V3LQGP4V.js",
           "kind": "import-statement"
         },
         {
-          "path": "chunk-MLEKRP4U.js",
+          "path": "chunk-GJF33NWO.js",
           "kind": "import-statement"
         },
         {
@@ -3511,7 +3511,7 @@
       },
       "bytes": 7762
     },
-    "chunk-KDPJXN6F.js": {
+    "chunk-WG3HANEO.js": {
       "imports": [
         {
           "path": "chunk-ZSOGFXE7.js",
@@ -3522,11 +3522,11 @@
           "kind": "import-statement"
         },
         {
-          "path": "chunk-V3VW3I3N.js",
+          "path": "chunk-V3LQGP4V.js",
           "kind": "import-statement"
         },
         {
-          "path": "chunk-MLEKRP4U.js",
+          "path": "chunk-GJF33NWO.js",
           "kind": "import-statement"
         },
         {
@@ -3549,7 +3549,7 @@
       },
       "bytes": 4105
     },
-    "chunk-E7OV2MSN.js": {
+    "chunk-7ODIW2DV.js": {
       "imports": [
         {
           "path": "chunk-KMWEJ3RC.js",
@@ -3580,11 +3580,11 @@
           "kind": "import-statement"
         },
         {
-          "path": "chunk-V3VW3I3N.js",
+          "path": "chunk-V3LQGP4V.js",
           "kind": "import-statement"
         },
         {
-          "path": "chunk-MLEKRP4U.js",
+          "path": "chunk-GJF33NWO.js",
           "kind": "import-statement"
         },
         {
@@ -3658,7 +3658,7 @@
       },
       "bytes": 2367
     },
-    "chunk-PV66X2NQ.js": {
+    "chunk-6COXLY4Z.js": {
       "imports": [
         {
           "path": "chunk-VZNKFL6L.js",
@@ -3681,11 +3681,11 @@
           "kind": "import-statement"
         },
         {
-          "path": "chunk-V3VW3I3N.js",
+          "path": "chunk-V3LQGP4V.js",
           "kind": "import-statement"
         },
         {
-          "path": "chunk-MLEKRP4U.js",
+          "path": "chunk-GJF33NWO.js",
           "kind": "import-statement"
         },
         {
@@ -3832,10 +3832,10 @@
       },
       "bytes": 1495
     },
-    "chunk-V3VW3I3N.js": {
+    "chunk-V3LQGP4V.js": {
       "imports": [
         {
-          "path": "chunk-MLEKRP4U.js",
+          "path": "chunk-GJF33NWO.js",
           "kind": "import-statement"
         },
         {
@@ -3857,7 +3857,7 @@
       },
       "bytes": 1753
     },
-    "chunk-MLEKRP4U.js": {
+    "chunk-GJF33NWO.js": {
       "imports": [],
       "exports": [
         "a",
@@ -3867,10 +3867,10 @@
       ],
       "inputs": {
         "src/lib/i18n.ts": {
-          "bytesInOutput": 54943
+          "bytesInOutput": 55026
         }
       },
-      "bytes": 54980
+      "bytes": 55063
     },
     "chunk-RLUOGTYI.js": {
       "imports": [],

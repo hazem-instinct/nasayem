@@ -73,6 +73,7 @@ const EN: Record<string, string> = {
     'أدوات': 'Tools',
     'اضغط للفتح': 'Tap to open',
     'ورد النهاردة': "Today's portion",
+    'ورد الختمة': "Today's khatma portion",
     'خلصت ورد النهاردة ✓': 'Today\u2019s portion is done ✓',
     'لسه ما بدأتش الختمة': 'The khatma has not started',
     'اختار وردك وأنا أحسب لك كل يوم': 'Pick your portion and I will spread it over the days',

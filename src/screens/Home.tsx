@@ -246,7 +246,7 @@ export default function Home() {
             </Link>
 
             <Card className="deen-today">
-                <p className="deen-next-label">{t('ورد النهاردة')}</p>
+                <p className="deen-next-label">{t('ورد الختمة')}</p>
                 <p className="deen-today-main">
                     {khatmaStarted
                         ? todayLeft === 0
