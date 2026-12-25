@@ -586,6 +586,9 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
     /* the printed page is one size, not a fixed number of pixels: the widest line of this page is
        made to fill the leaf's width, and fifteen lines share its height, exactly like the print */
     const [fit, setFit] = useState<{ size: number; line: number } | null>(null);
+    /* تصغير الصفحة كلها لو محتواها أطول أو أعرض من صندوقها. transform مش بيعيد تخطيط
+       أي حاجة، فمفيش خطر يكسر النص — بس بيصغّر لحد ما يدخل. */
+    const [leafScale, setLeafScale] = useState(1);
 
     const reciter = reciterById(value.reciter);
     const verses = useMemo(() => versesOfPage(page), [page]);
@@ -1302,6 +1305,35 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
         return () => observer.disconnect();
     }, [glyphPage]);
 
+    /* fit-to-box: نقيس المحتوى الفعلي (بدون أي transform سابق) ونصغّر بنسبة واحدة */
+    useEffect(() => {
+        const el = body.current?.querySelector<HTMLElement>('.deen-plines');
+        if (!el) {
+            setLeafScale(1);
+            return;
+        }
+        const previous = el.style.transform;
+        el.style.transform = 'none';
+        const box = el.getBoundingClientRect();
+        let top = Infinity;
+        let bottom = -Infinity;
+        let left = Infinity;
+        let right = -Infinity;
+        for (const kid of Array.from(el.children) as HTMLElement[]) {
+            const rect = kid.getBoundingClientRect();
+            top = Math.min(top, rect.top);
+            bottom = Math.max(bottom, rect.bottom);
+            left = Math.min(left, rect.left);
+            right = Math.max(right, rect.right);
+        }
+        el.style.transform = previous;
+        const height = bottom - top;
+        const width = right - left;
+        if (!Number.isFinite(height) || !Number.isFinite(width) || height <= 0 || width <= 0) return;
+        const ratio = Math.min(1, box.height / height, box.width / width);
+        setLeafScale(Math.max(0.6, Math.min(1, Math.round(ratio * 1000) / 1000)));
+    }, [fit, page, glyphPage, fontTick]);
+
     useEffect(() => {
         let alive = true;
         const bump = () => {
@@ -1588,6 +1620,8 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
                           fontFamily: `"${qcfFamily(page)}", 'KFGQPC Naskh', serif`,
                           fontSize: fit ? `${fit.size}px` : undefined,
                           lineHeight: fit ? `${fit.line}px` : undefined,
+                          transform: leafScale < 1 ? `scale(${leafScale})` : undefined,
+                          transformOrigin: 'top center',
                       }
                     : undefined
             }
