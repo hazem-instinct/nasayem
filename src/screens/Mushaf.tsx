@@ -1456,6 +1456,12 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
     /* With the page font on the device the leaf is drawn the way the print draws it: this page's
        own glyph codes in this page's own font, word by word, so a tap still knows its ayah. */
     const coded = glyphPage === page ? QURAN_CODES[page - 1] : undefined;
+    /* ست صفحات البيانات المكتوبة بتقول إنها بتبدأ سورة، والرموز بتقول إن آخر السورة اللي قبلها
+       لسه عليها. لما الاتنين يختلفوا بنمشي على اللي بيترسم فعلًا (الرموز) عشان مايبقاش فيه
+       عنوانين للسورة في نفس الصفحة. */
+    const codedFirstKey = coded?.[0]?.[0]?.[1] ?? '';
+    const codedStartsSurah = !coded || codedFirstKey.split(':')[1] === '1';
+    const showPageHead = startsSurah && codedStartsSurah;
     if (coded) {
         /* the Fatiha page draws its basmala small inside the page font, so it is set here at the
            page's own size with its own marker, and its glyph line is skipped */
@@ -1468,13 +1474,20 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
                 </p>,
             );
         }
+        /* Surah of the word the previous line ended on. A head belongs to the line where the surah
+           actually changes, not to every line that happens to start with a word of ayah 1, which
+           is what doubled «سورة الكهف» and its basmala on page 293 (18:1 runs over two lines). */
+        let previousLineSurah = 0;
         coded.forEach((line, lineIndex) => {
             if (fatihaBasmala && lineIndex === 0) return;
             /* a surah that opens in the middle of the page takes its name and its basmala with it,
                on their own lines, the way the printed leaf does */
             const firstKey = line[0]?.[1] ?? '';
             const [headSurah, headAyah] = firstKey.split(':').map(Number);
-            if (headAyah === 1 && headSurah && headSurah !== 1 && lineIndex === 0) {
+            const lastKey = line[line.length - 1]?.[1] ?? firstKey;
+            const lastLineSurah = Number(lastKey.split(':')[0]) || headSurah;
+            const opensSurah = Boolean(headSurah) && headAyah === 1 && headSurah !== previousLineSurah;
+            if (opensSurah && headSurah !== 1 && lineIndex === 0) {
                 const surah = surahByNumber(headSurah);
                 if (surah.basmala && headSurah !== 9) {
                     printedLines.push(
@@ -1484,7 +1497,7 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
                     );
                 }
             }
-            if (headAyah === 1 && headSurah && headSurah !== 1 && lineIndex > 0) {
+            if (opensSurah && headSurah !== 1 && lineIndex > 0) {
                 const surah = surahByNumber(headSurah);
                 printedLines.push(<SurahHead n={headSurah} small key={`cart-${headSurah}-${lineIndex}`} />);
                 if (surah.basmala && headSurah !== 9) {
@@ -1512,6 +1525,7 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
                     })}
                 </div>,
             );
+            previousLineSurah = lastLineSurah;
         });
     }
     if (!coded)
@@ -1734,7 +1748,7 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
             </div>
 
             <div
-                className={`deen-leaf${flip ? ' is-flipping' : ''}${hifz ? ' is-hifz-mode' : ''}${hifz && hifz.phase === 'hidden' ? ' is-hifz' : ''}${!hifz && startsSurah ? ' is-surah-start' : ''}${!hifz ? ' is-printed' : ''}`}
+                className={`deen-leaf${flip ? ' is-flipping' : ''}${hifz ? ' is-hifz-mode' : ''}${hifz && hifz.phase === 'hidden' ? ' is-hifz' : ''}${!hifz && showPageHead ? ' is-surah-start' : ''}${!hifz ? ' is-printed' : ''}`}
                 ref={frame}
                 onPointerDown={onPointerDown}
                 onPointerMove={onPointerMove}
@@ -1780,7 +1794,7 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
                             }}
                         />
                     ) : null}
-                    {!hifz && startsSurah ? <SurahHead n={pageSurah} large key={`head-${page}`} /> : null}
+                    {!hifz && showPageHead ? <SurahHead n={pageSurah} large key={`head-${page}`} /> : null}
                     {hifz ? leafItems : lineItems}
                     {!hifz && startsSurah ? (
                         <div className="deen-leaf-foot" key={`foot-${page}`}>

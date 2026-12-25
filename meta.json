@@ -853,7 +853,7 @@
       "format": "esm"
     },
     "src/screens/Mushaf.tsx": {
-      "bytes": 103859,
+      "bytes": 105049,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -2799,7 +2799,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-3FE3MTI6.js",
+          "path": "chunk-HEGESNQP.js",
           "kind": "dynamic-import"
         },
         {
@@ -2811,11 +2811,11 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-3FE3MTI6.js",
+          "path": "chunk-HEGESNQP.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-3FE3MTI6.js",
+          "path": "chunk-HEGESNQP.js",
           "kind": "dynamic-import"
         },
         {
@@ -3339,7 +3339,7 @@
       },
       "bytes": 4105
     },
-    "chunk-3FE3MTI6.js": {
+    "chunk-HEGESNQP.js": {
       "imports": [
         {
           "path": "chunk-KMWEJ3RC.js",
@@ -3394,7 +3394,7 @@
       "entryPoint": "src/screens/Mushaf.tsx",
       "inputs": {
         "src/screens/Mushaf.tsx": {
-          "bytesInOutput": 54607
+          "bytesInOutput": 54860
         },
         "src/data/quranPages.json": {
           "bytesInOutput": 4652
@@ -3421,7 +3421,7 @@
           "bytesInOutput": 1634
         }
       },
-      "bytes": 6128338
+      "bytes": 6128591
     },
     "chunk-KMWEJ3RC.js": {
       "imports": [],
