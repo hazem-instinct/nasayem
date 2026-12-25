@@ -233,6 +233,32 @@
       ],
       "format": "esm"
     },
+    "src/data/tour.ts": {
+      "bytes": 3609,
+      "imports": [],
+      "format": "esm"
+    },
+    "src/components/Guide.tsx": {
+      "bytes": 5925,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/lib/i18n.ts",
+          "kind": "import-statement",
+          "original": "../lib/i18n"
+        },
+        {
+          "path": "src/data/tour.ts",
+          "kind": "import-statement",
+          "original": "../data/tour"
+        }
+      ],
+      "format": "esm"
+    },
     "src/lib/repair.ts": {
       "bytes": 7468,
       "imports": [
@@ -323,6 +349,17 @@
           "path": "src/lib/useNow.ts",
           "kind": "import-statement",
           "original": "./useNow"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/lib/name.ts": {
+      "bytes": 1233,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
         }
       ],
       "format": "esm"
@@ -541,7 +578,7 @@
       "format": "esm"
     },
     "src/screens/Home.tsx": {
-      "bytes": 21013,
+      "bytes": 21350,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -587,6 +624,11 @@
           "path": "src/lib/wird.ts",
           "kind": "import-statement",
           "original": "../lib/wird"
+        },
+        {
+          "path": "src/lib/name.ts",
+          "kind": "import-statement",
+          "original": "../lib/name"
         },
         {
           "path": "src/data/cities.ts",
@@ -647,7 +689,7 @@
       "format": "esm"
     },
     "src/screens/Onboarding.tsx": {
-      "bytes": 6183,
+      "bytes": 8248,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -663,6 +705,11 @@
           "path": "src/lib/settings.tsx",
           "kind": "import-statement",
           "original": "../lib/settings"
+        },
+        {
+          "path": "src/lib/name.ts",
+          "kind": "import-statement",
+          "original": "../lib/name"
         }
       ],
       "format": "esm"
@@ -2186,7 +2233,7 @@
       "format": "esm"
     },
     "src/screens/Settings.tsx": {
-      "bytes": 11849,
+      "bytes": 13685,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -2232,12 +2279,22 @@
           "path": "src/lib/i18n.ts",
           "kind": "import-statement",
           "original": "../lib/i18n"
+        },
+        {
+          "path": "src/lib/name.ts",
+          "kind": "import-statement",
+          "original": "../lib/name"
+        },
+        {
+          "path": "src/components/Guide.tsx",
+          "kind": "import-statement",
+          "original": "../components/Guide"
         }
       ],
       "format": "esm"
     },
     "src/App.tsx": {
-      "bytes": 22721,
+      "bytes": 22788,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -2283,6 +2340,11 @@
           "path": "src/lib/updates.ts",
           "kind": "import-statement",
           "original": "./lib/updates"
+        },
+        {
+          "path": "src/components/Guide.tsx",
+          "kind": "import-statement",
+          "original": "./components/Guide"
         },
         {
           "path": "src/lib/repair.ts",
@@ -2507,7 +2569,7 @@
       "imports": []
     },
     "src/style.css": {
-      "bytes": 517788,
+      "bytes": 521042,
       "imports": [
         {
           "path": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.4l2.3 5.2 5.3-2.2-2.2 5.3 5.2 2.3-5.2 2.3 2.2 5.3-5.3-2.2L12 21.6l-2.3-5.2-5.3 2.2 2.2-5.3L1.4 11l5.2-2.3-2.2-5.3 5.3 2.2z' fill='none' stroke='%23b5944a' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E",
@@ -2753,10 +2815,10 @@
       },
       "bytes": 9185
     },
-    "chunk-DFLKXFCC.js": {
+    "chunk-O4CI3G3E.js": {
       "imports": [
         {
-          "path": "chunk-FLWABIPZ.js",
+          "path": "chunk-IH33QSWA.js",
           "kind": "import-statement"
         },
         {
@@ -2794,13 +2856,13 @@
       "entryPoint": "src/screens/Settings.tsx",
       "inputs": {
         "src/screens/Settings.tsx": {
-          "bytesInOutput": 11602
+          "bytesInOutput": 12985
         },
         "src/lib/backup.ts": {
           "bytesInOutput": 1607
         }
       },
-      "bytes": 13588
+      "bytes": 14992
     },
     "chunk-SDUOAXVF.js": {
       "imports": [],
@@ -3795,7 +3857,7 @@
     "main.js": {
       "imports": [
         {
-          "path": "chunk-FLWABIPZ.js",
+          "path": "chunk-IH33QSWA.js",
           "kind": "import-statement"
         },
         {
@@ -3999,7 +4061,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-DFLKXFCC.js",
+          "path": "chunk-O4CI3G3E.js",
           "kind": "dynamic-import"
         },
         {
@@ -4019,19 +4081,19 @@
           "bytesInOutput": 107
         },
         "src/main.tsx": {
-          "bytesInOutput": 519
+          "bytesInOutput": 520
         },
         "src/App.tsx": {
-          "bytesInOutput": 17747
+          "bytesInOutput": 17782
         },
         "src/lib/sky.ts": {
           "bytesInOutput": 522
         },
         "src/lib/repair.ts": {
-          "bytesInOutput": 3163
+          "bytesInOutput": 3161
         },
         "src/screens/Home.tsx": {
-          "bytesInOutput": 15327
+          "bytesInOutput": 15592
         },
         "src/lib/weather.ts": {
           "bytesInOutput": 1253
@@ -4046,7 +4108,7 @@
           "bytesInOutput": 599
         },
         "src/screens/Onboarding.tsx": {
-          "bytesInOutput": 5235
+          "bytesInOutput": 7055
         },
         "src/lib/prefetch.ts": {
           "bytesInOutput": 509
@@ -4061,10 +4123,14 @@
           "bytesInOutput": 0
         }
       },
-      "bytes": 56788
+      "bytes": 58931
     },
-    "chunk-FLWABIPZ.js": {
+    "chunk-IH33QSWA.js": {
       "imports": [
+        {
+          "path": "chunk-GJF33NWO.js",
+          "kind": "import-statement"
+        },
         {
           "path": "chunk-E7ON7U3H.js",
           "kind": "import-statement"
@@ -4072,14 +4138,27 @@
       ],
       "exports": [
         "a",
-        "b"
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
       ],
       "inputs": {
         "src/lib/updates.ts": {
           "bytesInOutput": 1157
+        },
+        "src/components/Guide.tsx": {
+          "bytesInOutput": 3988
+        },
+        "src/data/tour.ts": {
+          "bytesInOutput": 6347
+        },
+        "src/lib/name.ts": {
+          "bytesInOutput": 564
         }
       },
-      "bytes": 1227
+      "bytes": 12194
     },
     "chunk-R2T75MB3.js": {
       "imports": [],
@@ -4892,10 +4971,10 @@
       ],
       "inputs": {
         "src/style.css": {
-          "bytesInOutput": 451167
+          "bytesInOutput": 453560
         }
       },
-      "bytes": 451168
+      "bytes": 453561
     }
   }
 }

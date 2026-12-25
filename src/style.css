@@ -7620,3 +7620,99 @@ html[data-theme='light'] .deen-drow { border-color: rgba(0, 0, 0, 0.12); backgro
     opacity: 0.75;
     cursor: pointer;
 }
+
+/* الترحيب بالاسم: سطر هادي تحت عنوان الرئيسية */
+.deen-hello {
+    margin: 2px 4px 10px;
+    font-size: 13px;
+    line-height: 1.8;
+    opacity: 0.78;
+    text-align: center;
+}
+
+/* خانة الاسم: في أول فتح وفي الإعدادات */
+.deen-name-input {
+    width: 100%;
+    margin: 0 0 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--deen-line);
+    border-radius: 14px;
+    background: var(--deen-input);
+    color: inherit;
+    font: inherit;
+    font-size: 15px;
+    text-align: center;
+}
+.deen-name-input::placeholder { color: inherit; opacity: 0.45; }
+
+/* الشخصية اللي بتشرح: فانوس أو هلال في الركن، من غير ما تلمس المحتوى */
+.deen-guide {
+    position: fixed;
+    inset-inline-start: 12px;
+    bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+    z-index: 45;
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    max-width: min(78vw, 320px);
+    pointer-events: none;
+}
+.deen-guide-bubble {
+    pointer-events: auto;
+    display: block;
+    padding: 10px 13px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px 16px 16px 4px;
+    background: #101c28;
+    color: #efe6d3;
+    font: inherit;
+    font-size: 12.5px;
+    line-height: 1.75;
+    text-align: start;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    animation: deen-guide-in 260ms ease-out both;
+}
+.deen-shell[data-theme='light'] .deen-guide-bubble,
+html[data-theme='light'] .deen-guide-bubble { background: #fffdfb; color: #1d2a33; border-color: rgba(0, 0, 0, 0.12); }
+.deen-guide-text { display: block; }
+.deen-guide-tap { display: block; margin-top: 3px; font-size: 10.5px; opacity: 0.5; }
+.deen-guide-char {
+    pointer-events: auto;
+    display: block;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--deen-gold);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+.deen-guide-art { display: block; width: 58px; height: 58px; animation: deen-guide-float 3.4s ease-in-out infinite; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35)); }
+.deen-guide-flame { animation: deen-guide-flicker 1.9s ease-in-out infinite; transform-origin: 32px 40px; }
+.deen-guide-glow { animation: deen-guide-pulse 2.6s ease-in-out infinite; }
+.deen-guide-star-a { animation: deen-guide-twinkle 2.2s ease-in-out infinite; }
+.deen-guide-star-b { animation: deen-guide-twinkle 2.8s ease-in-out 0.6s infinite; }
+
+@keyframes deen-guide-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes deen-guide-float {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-5px) rotate(2deg); }
+}
+@keyframes deen-guide-flicker {
+    0%, 100% { opacity: 0.95; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(0.92); }
+}
+@keyframes deen-guide-pulse {
+    0%, 100% { opacity: 0.1; }
+    50% { opacity: 0.2; }
+}
+@keyframes deen-guide-twinkle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .deen-guide-art, .deen-guide-flame, .deen-guide-glow, .deen-guide-star-a, .deen-guide-star-b, .deen-guide-bubble { animation: none; }
+}

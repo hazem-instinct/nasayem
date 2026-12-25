@@ -53,6 +53,7 @@ import { qiblaBearing } from '../lib/qibla';
 import { settingsZone, useSettings } from '../lib/settings';
 import { useTemperature } from '../lib/weather';
 import { useWird } from '../lib/wird';
+import { useName } from '../lib/name';
 import { CITIES } from '../data/cities';
 import { useNow } from '../lib/useNow';
 import { skyAt } from '../lib/sky';
@@ -126,11 +127,14 @@ export default function Home() {
     const sky = skyAt(now, settings, settings.method, settings.asr, settings.tz);
     const temperature = useTemperature(settings.lat, settings.lon);
     const wird = useWird();
+    const myName = useName();
 
     return (
         <>
             {/* السما بقت جوه الكارت نفسه: نجوم وقمر بالليل، وشمس بالنهار، والتاريخ والمكان
                 والحرارة تحت الساعة، بمحتوى تطبيقنا. */}
+            {/* الترحيب تحت الذكر اللي فوق خالص، وفوق كارت السما */}
+            <p className="deen-hello">{myName ? t2(`أهلاً ${myName} في نسائم`, `Welcome, ${myName}`) : t('أهلاً بيك في نسائم')}</p>
             <div className="deen-sky-hero" data-sky={sky}>
                 {sky === 'day' || sky === 'sunset' ? (
                     <span className="deen-sky-sun" aria-hidden="true" />

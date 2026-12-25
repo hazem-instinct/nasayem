@@ -7,6 +7,8 @@ import { ar } from '../lib/format';
 import { exportBackup, importBackup, takeImportResult } from '../lib/backup';
 import { muyassarReady } from '../lib/tafsir';
 import { t } from '../lib/i18n';
+import { useName, writeName } from '../lib/name';
+import { resetTour } from '../components/Guide';
 
 export default function Settings() {
     const { settings, update } = useSettings();
@@ -18,6 +20,11 @@ export default function Settings() {
         return `رجّعت ${ar(done.restored)} حاجة من الملف. الباقي زي ما هو.`;
     });
     const [muyassar, setMuyassar] = React.useState<boolean | null>(null);
+    const myName = useName();
+    const [nameDraft, setNameDraft] = React.useState(myName);
+    const [nameSaved, setNameSaved] = React.useState(false);
+    React.useEffect(() => { setNameDraft(myName); }, [myName]);
+    const [tourReset, setTourReset] = React.useState(false);
     React.useEffect(() => {
         let alive = true;
         const check = () => void muyassarReady().then((ok) => { if (alive) setMuyassar(ok); });
@@ -72,6 +79,37 @@ export default function Settings() {
 
     return (
         <>
+            <Card>
+                <CardTitle hint={t('على تليفونك بس')}>{t('اسمك')}</CardTitle>
+                <input
+                    className="deen-name-input"
+                    type="text"
+                    value={nameDraft}
+                    maxLength={24}
+                    autoComplete="off"
+                    placeholder={t('اكتب اسمك')}
+                    aria-label={t('اسمك')}
+                    onChange={(e) => { setNameDraft(e.target.value); setNameSaved(false); }}
+                />
+                <div className="deen-choice-row">
+                    <button
+                        type="button"
+                        className="deen-button is-quiet"
+                        onClick={() => { writeName(nameDraft); setNameSaved(true); }}
+                    >
+                        {nameSaved ? t('اتحفظ') : t('حفظ الاسم')}
+                    </button>
+                    <button
+                        type="button"
+                        className="deen-button is-quiet"
+                        onClick={() => { resetTour(); setTourReset(true); }}
+                    >
+                        {tourReset ? t('الشرح رجع تاني') : t('رجّع الشرح تاني')}
+                    </button>
+                </div>
+                <Note>{t('مفيش حساب ولا إيميل: الاسم بيتخزن على جهازك وبس.')}</Note>
+            </Card>
+
             <Card>
                 <CardTitle>{t('الشكل')}</CardTitle>
                 <div className="deen-choice-row">
