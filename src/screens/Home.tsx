@@ -157,6 +157,9 @@ export default function Home() {
                     </p>
                 </div>
             </div>
+            {/* ورد النهاردة أول حاجة في الرئيسية: الورد بيتحدد لوحده، والعدّاد
+                و«انتهيت من الورد» هنا، مش مدخل لصفحة تانية. */}
+            <WirdCard wird={wird} compact />
             {/* أول فتح: حالة تنزيل المحتوى وسطر الواي فاي لازم يبانوا على الرئيسية */}
             <KitProgress />
             {/* مدخل الأذكار: حازم طلبه ١:٠٠م — «أذكار لكل حاجة وكل الأدعية» */}
@@ -229,9 +232,6 @@ export default function Home() {
                 <p className="deen-weather-credit">{t2('حرارة الجو من Open-Meteo', 'Temperature from Open-Meteo')}</p>
             ) : null}
 
-            {/* ورد النهاردة على الرئيسية: الورد بيتحدد لوحده، والعدّاد و«انتهيت من الورد» هنا
-                نفس الكارت اللي في صفحة الأوراد، مش مدخل لصفحة تانية. */}
-            <WirdCard wird={wird} compact />
 
             <Card className="deen-today">
                 <p className="deen-next-label">{t('ورد الختمة')}</p>

@@ -103,3 +103,22 @@ export function wirdFor(dayKey: string): Wird {
     const epoch = Math.floor(Date.UTC(year, month - 1, day) / 86_400_000);
     return WIRDS[((epoch % WIRDS.length) + WIRDS.length) % WIRDS.length];
 }
+
+/** سطر تحفيزي بيتغيّر كل يوم تحت كارت الورد، وكل سطر بنصه ومصدره.
+ *  النصوص دي كلها موجودة عندنا في التطبيق ومصادرها معروفة، ومفيش نص من غير مصدر. */
+export const WIRD_LINES: { text: string; source: string }[] = [
+    { text: '«اقرأوا القرآن فإنه يأتي يوم القيامة شفيعًا لأصحابه»', source: 'صحيح مسلم' },
+    {
+        text: '«كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن: سبحان الله وبحمده، سبحان الله العظيم»',
+        source: 'صحيح البخاري وصحيح مسلم',
+    },
+    { text: '«من قال سبحان الله وبحمده في يوم مئة مرة حُطّت خطاياه وإن كانت مثل زبد البحر»', source: 'صحيح مسلم' },
+    { text: '﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾', source: 'القرآن — سورة الرعد، الآية ٢٨' },
+];
+
+/** سطر اليوم: بيتغيّر مع اليوم، ومش عشوائي عشان يفضل ثابت طول اليوم */
+export function wirdLineFor(dayKey: string) {
+    const [year, month, day] = dayKey.split('-').map(Number);
+    const epoch = Math.floor(Date.UTC(year, month - 1, day) / 86_400_000);
+    return WIRD_LINES[((epoch % WIRD_LINES.length) + WIRD_LINES.length) % WIRD_LINES.length];
+}

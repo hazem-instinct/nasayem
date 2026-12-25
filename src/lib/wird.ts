@@ -34,11 +34,11 @@ function zoneDayKey(date: Date, timeZone: string) {
     return `${year}-${pad(month)}-${pad(day)}`;
 }
 
-/** الساعة الحالية بتوقيت المدينة (٥.٥ يعني ٥:٣٠) */
+/** الساعة الحالية بتوقيت المدينة (٥.٥ يعني ٥:٣٠)، بالثواني عشان العدّ التنازلي يبقى مظبوط */
 function zoneHours(date: Date, timeZone: string) {
-    const parts = new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(date);
+    const parts = new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).formatToParts(date);
     const get = (type: string) => Number(parts.find((part) => part.type === type)?.value ?? 0);
-    return get('hour') + get('minute') / 60;
+    return get('hour') + get('minute') / 60 + get('second') / 3600;
 }
 
 function shift(key: string, days: number) {
@@ -48,12 +48,14 @@ function shift(key: string, days: number) {
 
 export function useWird() {
     const { settings } = useSettings();
-    /* كل ٢٠ ثانية كفاية: الحالتين اللي بتتغيّر (الفجر والمغرب) مش ثانية بثانية */
-    const now = useNow(20_000);
+    /* كل ثانية: العدّ التنازلي للمغرب على الكارت بيتحدّث لوحده */
+    const now = useNow(1000);
     const tz = settingsZone(settings);
     const times = prayerHours(now, settings, settings.method, settings.asr, tz);
     const hours = zoneHours(now, tz);
     const phase: WirdPhase = hours < times.fajr ? 'waiting' : hours >= times.maghrib ? 'closed' : 'open';
+    /* فاضل قد إيه على المغرب (صفر لو الوقت خلص أو لسه ما بدأش) */
+    const maghribLeftMs = phase === 'open' ? Math.max(0, (times.maghrib - hours) * 3_600_000) : 0;
 
     const [stored, setStored] = useLocalState<WirdState>(KEY, { days: {} });
     const days = stored?.days ?? {};
@@ -120,5 +122,6 @@ export function useWird() {
         phase,
         fajr: times.fajr,
         maghrib: times.maghrib,
+        maghribLeftMs,
     };
 }
