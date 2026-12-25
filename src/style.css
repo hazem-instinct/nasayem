@@ -7494,3 +7494,18 @@ html[data-theme='night'] body {
 .deen-sahaba-audio { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
 .deen-sahaba-audio audio { display: none; }
 .deen-grade-kind { font-style: normal; font-size: 0.68rem; padding: 1px 5px; border-radius: 6px; background: rgba(214,178,110,0.18); color: #d6b26e; margin-inline-end: 4px; }
+
+/* سطر المبدع: تحت الذكر في الرئيسية بس، صغير وهادي وبنفس ألوان الصفحة */
+.deen-credit {
+    margin: -2px 0 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    text-align: center;
+    color: var(--ds-ink-3);
+    opacity: 0.85;
+}
+
+.deen-shell[data-theme='night'] .deen-credit {
+    color: rgba(255, 255, 255, 0.6);
+}
