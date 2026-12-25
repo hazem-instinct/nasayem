@@ -203,7 +203,7 @@ function Shell() {
         document.documentElement.dir = dir;
         document.documentElement.setAttribute('data-theme', settings.theme);
         const theme = document.querySelector('meta[name="theme-color"]');
-        if (theme) theme.setAttribute('content', settings.theme === 'dark' ? '#0f1412' : '#2f6b5e');
+        if (theme) theme.setAttribute('content', settings.theme === 'light' ? '#2f6b5e' : settings.theme === 'night' ? '#070d1b' : '#0f1412');
     }, [lang, dir, settings.theme]);
 
     if (!onboarded) {

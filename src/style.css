@@ -5974,3 +5974,338 @@ body.deen-focusing .deen-shell {
 
 .deen-adhkar-title { margin: 18px 0 6px; font-weight: 700; font-size: 15px; opacity: 0.9; }
 .deen-adhkar-hint { margin: 0 0 8px; font-size: 13px; line-height: 1.6; opacity: 0.75; }
+
+/* ==========================================================================
+   ثيم «ليلي» — الطراز اللي حازم بعته من «سكون»: سما داكنة بنجوم، ذهبي، وخط تركوازي.
+   كل الميزات زي ما هي؛ اللي بيتغير هو اللغة البصرية بس.
+   ========================================================================== */
+
+html[data-theme='night'] {
+    background: #070d1b;
+}
+
+html[data-theme='night'] body {
+    color: #e9eef7;
+    background-color: #070d1b;
+    background-image:
+        radial-gradient(1.4px 1.4px at 14% 9%, rgba(255, 255, 255, 0.7) 50%, transparent 51%),
+        radial-gradient(1.2px 1.2px at 76% 6%, rgba(255, 255, 255, 0.55) 50%, transparent 51%),
+        radial-gradient(1.6px 1.6px at 42% 17%, rgba(255, 255, 255, 0.45) 50%, transparent 51%),
+        radial-gradient(1.2px 1.2px at 88% 24%, rgba(255, 255, 255, 0.6) 50%, transparent 51%),
+        radial-gradient(1.1px 1.1px at 24% 31%, rgba(255, 255, 255, 0.5) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 62% 38%, rgba(255, 255, 255, 0.4) 50%, transparent 51%),
+        radial-gradient(1.2px 1.2px at 8% 46%, rgba(255, 255, 255, 0.5) 50%, transparent 51%),
+        radial-gradient(1.3px 1.3px at 92% 52%, rgba(255, 255, 255, 0.45) 50%, transparent 51%),
+        radial-gradient(1.1px 1.1px at 34% 63%, rgba(255, 255, 255, 0.4) 50%, transparent 51%),
+        radial-gradient(1.4px 1.4px at 70% 71%, rgba(255, 255, 255, 0.35) 50%, transparent 51%),
+        radial-gradient(1.2px 1.2px at 18% 82%, rgba(255, 255, 255, 0.45) 50%, transparent 51%),
+        radial-gradient(1.1px 1.1px at 82% 90%, rgba(255, 255, 255, 0.4) 50%, transparent 51%),
+        radial-gradient(120% 70% at 82% -8%, #1a2a55 0%, #101a36 38%, #070d1b 100%);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+.deen-shell[data-theme='night'] {
+    --deen-gold: #d9b45f;
+    --deen-gold-soft: rgba(217, 180, 95, 0.16);
+    --deen-accent: #35d6c4;
+    --deen-accent-soft: rgba(53, 214, 196, 0.14);
+    --deen-paper: #070d1b;
+    --deen-line: rgba(217, 180, 95, 0.26);
+    --deen-card: rgba(255, 255, 255, 0.045);
+    --ds-ink: #e9eef7;
+    color: #e9eef7;
+}
+
+/* العناوين والفقرات: نص فاتح، والتركواز للأرقام والعناوين المميزة */
+.deen-shell[data-theme='night'] .deen-card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.025));
+    border: 1px solid rgba(217, 180, 95, 0.26);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    color: #e9eef7;
+}
+
+.deen-shell[data-theme='night'] .deen-card-title,
+.deen-shell[data-theme='night'] .deen-next-name,
+.deen-shell[data-theme='night'] .deen-next-time,
+.deen-shell[data-theme='night'] .deen-today-main {
+    color: #f4f8ff;
+}
+
+.deen-shell[data-theme='night'] .deen-hint,
+.deen-shell[data-theme='night'] .deen-note,
+.deen-shell[data-theme='night'] .deen-next-count,
+.deen-shell[data-theme='night'] .deen-next-where,
+.deen-shell[data-theme='night'] .deen-credit,
+.deen-shell[data-theme='night'] .deen-listen-entry-sub,
+.deen-shell[data-theme='night'] .deen-next-label {
+    color: #9fb0cc;
+}
+
+.deen-shell[data-theme='night'] .deen-next-label,
+.deen-shell[data-theme='night'] .deen-listen-entry-title {
+    color: var(--deen-gold);
+}
+
+/* شريط التقدّم: ذهبي على أرضية شفافة */
+.deen-shell[data-theme='night'] .deen-bar {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.deen-shell[data-theme='night'] .deen-bar > span {
+    background: linear-gradient(90deg, #b8913f, #e7c877);
+}
+
+/* مداخل الأقسام */
+.deen-shell[data-theme='night'] .deen-listen-entry,
+.deen-shell[data-theme='night'] .deen-focus-entry {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+    border: 1px solid rgba(217, 180, 95, 0.26);
+    border-radius: 18px;
+    color: #e9eef7;
+}
+
+.deen-shell[data-theme='night'] .deen-listen-entry-icon,
+.deen-shell[data-theme='night'] .deen-focus-entry-arrow {
+    color: var(--deen-gold);
+}
+
+/* الشريط السفلي */
+.deen-shell[data-theme='night'] .deen-bottomnav {
+    background: rgba(7, 13, 27, 0.92);
+    border-top: 1px solid rgba(217, 180, 95, 0.22);
+    backdrop-filter: blur(14px);
+}
+
+.deen-shell[data-theme='night'] .deen-bottomnav-item {
+    color: #8fa2c0;
+}
+
+.deen-shell[data-theme='night'] .deen-bottomnav-item.active,
+.deen-shell[data-theme='night'] .deen-bottomnav-item[aria-current='page'] {
+    color: var(--deen-gold);
+}
+
+/* التابات الفرعية والشرائح */
+.deen-shell[data-theme='night'] .deen-subtabs,
+.deen-shell[data-theme='night'] .deen-chips {
+    border-color: rgba(217, 180, 95, 0.22);
+}
+
+.deen-shell[data-theme='night'] .deen-chip,
+.deen-shell[data-theme='night'] .deen-subtabs a {
+    color: #9fb0cc;
+    border-color: rgba(217, 180, 95, 0.22);
+}
+
+.deen-shell[data-theme='night'] .deen-chip.is-on {
+    background: rgba(217, 180, 95, 0.16);
+    border-color: rgba(217, 180, 95, 0.55);
+    color: #f0d79a;
+}
+
+/* الأزرار */
+.deen-shell[data-theme='night'] .deen-button {
+    background: linear-gradient(180deg, rgba(217, 180, 95, 0.22), rgba(217, 180, 95, 0.12));
+    border: 1px solid rgba(217, 180, 95, 0.5);
+    color: #f6e3b4;
+}
+
+.deen-shell[data-theme='night'] .deen-button.is-quiet {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #cfd9ea;
+}
+
+/* ---- الرئيسية: العنوان الكبير، الساعة، كارت الصلاة بدايرة العدّاد ---- */
+
+.deen-night-hero {
+    text-align: center;
+    padding: 6px 0 10px;
+}
+
+.deen-night-title {
+    margin: 0;
+    font-size: 34px;
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--deen-accent);
+    text-shadow: 0 0 24px rgba(53, 214, 196, 0.25);
+}
+
+.deen-night-sub {
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: #9fb0cc;
+}
+
+.deen-night-clock {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    margin: 4px 0 12px;
+}
+
+.deen-night-time {
+    font-size: 30px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #f4f8ff;
+    letter-spacing: 1px;
+}
+
+.deen-night-date {
+    font-size: 13px;
+    color: #9fb0cc;
+}
+
+.deen-next-ring-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin: 6px 0 2px;
+}
+
+.deen-next-ring {
+    position: relative;
+    width: 108px;
+    height: 108px;
+    flex: 0 0 auto;
+}
+
+.deen-next-ring svg {
+    width: 108px;
+    height: 108px;
+    transform: rotate(-90deg);
+}
+
+.deen-next-ring-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--deen-gold);
+    letter-spacing: 0.5px;
+}
+
+.deen-prayer-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin: 14px 0 4px;
+}
+
+.deen-prayer-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 2px;
+    border-radius: 14px;
+    color: #9fb0cc;
+    font-size: 12px;
+}
+
+.deen-prayer-cell.is-next {
+    background: rgba(217, 180, 95, 0.14);
+    border: 1px solid rgba(217, 180, 95, 0.5);
+    color: #f6e3b4;
+}
+
+.deen-prayer-cell .deen-prayer-time {
+    font-variant-numeric: tabular-nums;
+    font-size: 12px;
+    color: inherit;
+}
+
+.deen-prayer-icon {
+    color: var(--deen-gold);
+    display: flex;
+}
+
+.deen-last-third {
+    margin: 10px 0 0;
+    text-align: center;
+    font-size: 13px;
+    color: #cbb27a;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .deen-night-title {
+        animation: deen-night-glow 6s ease-in-out infinite;
+    }
+}
+
+@keyframes deen-night-glow {
+    0%, 100% { text-shadow: 0 0 18px rgba(53, 214, 196, 0.18); }
+    50% { text-shadow: 0 0 30px rgba(53, 214, 196, 0.38); }
+}
+
+/* ---- ليل: التصنيفات وقائمة السور ---- */
+
+.deen-shell[data-theme='night'] .deen-cat-title {
+    color: #f0d79a;
+}
+
+.deen-shell[data-theme='night'] .deen-cat-lead {
+    color: #9fb0cc;
+}
+
+.deen-shell[data-theme='night'] .deen-tile {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.035));
+    border-color: rgba(217, 180, 95, 0.18);
+    color: #eaf1fb;
+    box-shadow: none;
+}
+
+.deen-shell[data-theme='night'] .deen-tile-glyph {
+    color: var(--deen-gold);
+}
+
+.deen-shell[data-theme='night'] .deen-tile-hint {
+    color: #9fb0cc;
+}
+
+.deen-shell[data-theme='night'] .deen-search {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #eef4ff;
+}
+
+.deen-shell[data-theme='night'] .deen-search::placeholder {
+    color: #8296b3;
+}
+
+.deen-shell[data-theme='night'] .deen-search-clear {
+    background: rgba(255, 255, 255, 0.1);
+    color: #cfd9ea;
+}
+
+.deen-shell[data-theme='night'] .deen-surah {
+    color: #e8f0fb;
+}
+
+.deen-shell[data-theme='night'] .deen-surah.is-current {
+    background: rgba(53, 214, 196, 0.12);
+}
+
+.deen-shell[data-theme='night'] .deen-surah-number {
+    background: rgba(255, 255, 255, 0.09);
+    color: var(--deen-accent);
+}
+
+.deen-shell[data-theme='night'] .deen-surah-count {
+    color: #9fb0cc;
+}
+
+.deen-shell[data-theme='night'] .deen-resume-line {
+    color: #eaf1fb;
+}

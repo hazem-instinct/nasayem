@@ -1,8 +1,54 @@
+const PRAYER_ICON_STROKE = 1.6;
+
+function PrayerIcon({ which }: { which: PrayerKey }) {
+    if (which === 'fajr') {
+        return (
+            <svg viewBox="0 0 24 24" width="18" height="18" focusable="false">
+                <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" strokeWidth={PRAYER_ICON_STROKE} strokeLinejoin="round" />
+                <circle cx="18.6" cy="5.6" r="1" fill="currentColor" />
+            </svg>
+        );
+    }
+    if (which === 'dhuhr') {
+        return (
+            <svg viewBox="0 0 24 24" width="18" height="18" focusable="false">
+                <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" strokeWidth={PRAYER_ICON_STROKE} />
+                <path d="M12 4.6v1.8M12 17.6v1.8M4.6 12h1.8M17.6 12h1.8M6.8 6.8l1.3 1.3M15.9 15.9l1.3 1.3M17.2 6.8l-1.3 1.3M8.1 15.9l-1.3 1.3" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+            </svg>
+        );
+    }
+    if (which === 'asr') {
+        return (
+            <svg viewBox="0 0 24 24" width="18" height="18" focusable="false">
+                <circle cx="12" cy="12" r="4.2" fill="currentColor" fillOpacity="0.18" stroke="currentColor" strokeWidth="1.9" />
+                <path d="M12 2.4v3.2M12 18.4v3.2M2.4 12h3.2M18.4 12h3.2M5.2 5.2l2.3 2.3M16.5 16.5l2.3 2.3M18.8 5.2l-2.3 2.3M7.5 16.5l-2.3 2.3" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
+            </svg>
+        );
+    }
+    if (which === 'maghrib') {
+        return (
+            <svg viewBox="0 0 24 24" width="18" height="18" focusable="false">
+                <path d="M7.6 16.4a4.4 4.4 0 0 1 8.8 0" fill="none" stroke="currentColor" strokeWidth={PRAYER_ICON_STROKE} strokeLinecap="round" />
+                <path d="M12 5.4v2.6M6.4 8.2l1.6 1.9M17.6 8.2l-1.6 1.9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                <path d="M2.8 16.4h18.4" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" />
+            </svg>
+        );
+    }
+    return (
+        <svg viewBox="0 0 24 24" width="18" height="18" focusable="false">
+            <circle cx="11.6" cy="12.6" r="6.2" fill="currentColor" fillOpacity="0.16" stroke="currentColor" strokeWidth={PRAYER_ICON_STROKE} />
+            <circle cx="9.4" cy="10.6" r="1.5" fill="currentColor" opacity="0.42" />
+            <circle cx="13.2" cy="14.6" r="1" fill="currentColor" opacity="0.32" />
+            <path d="M17.6 5.4l.7 1.5 1.5.7-1.5.7-.7 1.5-.7-1.5-1.5-.7 1.5-.7z" fill="currentColor" opacity="0.85" />
+        </svg>
+    );
+}
+
 import React from 'react';
 import { Link } from '../shim';
 import { Card, CardTitle, Bar } from '../components/ui';
 import { ar, clockText, durationText, percentText } from '../lib/format';
-import { FIVE, METHODS, PRAYER_NAMES, nextPrayer, prayerHours } from '../lib/prayer';
+import { FIVE, METHODS, PRAYER_NAMES, nextPrayer, prayerHours, type PrayerKey } from '../lib/prayer';
 import { qiblaBearing } from '../lib/qibla';
 import { settingsZone, useSettings } from '../lib/settings';
 import { CITIES } from '../data/cities';
@@ -37,8 +83,36 @@ export default function Home() {
     };
     const bearing = Math.round(qiblaBearing(settings.lat, settings.lon));
 
+    /* الساعة الرقمية والعدّاد: بيتحدّثوا كل ثانية من useNow */
+    const pad2 = (value: number) => String(value).padStart(2, '0');
+    const clockSeconds = `${pad2(now.getHours())}:${pad2(now.getMinutes())}:${pad2(now.getSeconds())}`;
+    const leftMs = Math.max(0, next.at.getTime() - now.getTime());
+    const leftHours = Math.floor(leftMs / 3_600_000);
+    const leftMinutes = Math.floor(leftMs / 60_000) % 60;
+    const leftSeconds = Math.floor(leftMs / 1000) % 60;
+    const ringText = `${pad2(leftHours)}:${pad2(leftMinutes)}:${pad2(leftSeconds)}`;
+    const ringRadius = 44;
+    const ringLength = 2 * Math.PI * ringRadius;
+    const ringOffset = ringLength * (1 - Math.min(1, Math.max(0, next.progress)));
+
+    /* الثلث الأخير من الليل: من العشاء لحد فجر بكرة */
+    const tomorrowHours = prayerHours(new Date(now.getTime() + 86_400_000), settings, settings.method, settings.asr, tz);
+    const nightStart = times.isha;
+    const nightEnd = 24 + tomorrowHours.fajr;
+    const lastThird = nightStart + ((nightEnd - nightStart) * 2) / 3;
+    const lastThirdText = clockText(((lastThird % 24) + 24) % 24);
+
     return (
         <>
+            {/* ثيم ليلي: العنوان الكبير والساعة، زي الطراز اللي حازم بعته */}
+            <div className="deen-night-hero">
+                <h1 className="deen-night-title">{t('نسائم')}</h1>
+                <p className="deen-night-sub">{t('مواقيت الصلاة والقرآن والقبلة')}</p>
+            </div>
+            <div className="deen-night-clock">
+                <span className="deen-night-time">{clockSeconds}</span>
+            </div>
+
             {/* أول فتح: حالة تنزيل المحتوى وسطر الواي فاي لازم يبانوا على الرئيسية */}
             <KitProgress />
             {/* مدخل الأذكار: حازم طلبه ١:٠٠م — «أذكار لكل حاجة وكل الأدعية» */}
@@ -63,12 +137,48 @@ export default function Home() {
 
             <Card className="deen-next">
                 <p className="deen-next-label">{t('الصلاة القادمة')}</p>
-                <div className="deen-next-row">
-                    <p className="deen-next-name">{t(PRAYER_NAMES[next.key])}</p>
-                    <p className="deen-next-time">{clockText(times[next.key])}</p>
+                <div className="deen-next-ring-wrap">
+                    <div>
+                        <p className="deen-next-name">{t(PRAYER_NAMES[next.key])}</p>
+                        <p className="deen-next-time">{clockText(times[next.key])}</p>
+                    </div>
+                    <div className="deen-next-ring">
+                        <svg viewBox="0 0 108 108" aria-hidden="true">
+                            <circle cx="54" cy="54" r={ringRadius} fill="none" stroke="rgba(217,180,95,0.18)" strokeWidth="6" />
+                            <circle
+                                cx="54"
+                                cy="54"
+                                r={ringRadius}
+                                fill="none"
+                                stroke="url(#deen-ring-gold)"
+                                strokeWidth="6"
+                                strokeLinecap="round"
+                                strokeDasharray={ringLength}
+                                strokeDashoffset={ringOffset}
+                            />
+                            <defs>
+                                <linearGradient id="deen-ring-gold" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stopColor="#b8913f" />
+                                    <stop offset="100%" stopColor="#f0d79a" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <span className="deen-next-ring-text">{ringText}</span>
+                    </div>
                 </div>
-                <p className="deen-next-count">{t2('بعد', 'in')} {durationText(next.at.getTime() - now.getTime())}</p>
-                <Bar value={next.progress} label={t('ما مضى من الوقت بين الصلاتين')} />
+                <p className="deen-next-count">{t2('بعد', 'in')} {durationText(leftMs)}</p>
+                <div className="deen-prayer-row">
+                    {FIVE.map((key) => (
+                        <div key={key} className={`deen-prayer-cell ${key === next.key ? 'is-next' : ''}`}>
+                            <span className="deen-prayer-icon" aria-hidden="true">
+                                <PrayerIcon which={key} />
+                            </span>
+                            <span>{t(PRAYER_NAMES[key])}</span>
+                            <span className="deen-prayer-time">{clockText(times[key])}</span>
+                        </div>
+                    ))}
+                </div>
+                <p className="deen-last-third">{t('الثلث الأخير من الليل')} · {lastThirdText}</p>
                 <p className="deen-next-where">{settings.label} · {settings.cityId === 'current' ? t('بتوقيت جهازك') : t('بتوقيت المدينة')}</p>
             </Card>
 

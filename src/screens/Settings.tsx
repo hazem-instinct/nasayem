@@ -75,7 +75,7 @@ export default function Settings() {
             <Card>
                 <CardTitle>{t('الشكل')}</CardTitle>
                 <div className="deen-choice-row">
-                    {(['dark', 'light'] as const).map((theme) => (
+                    {(['night', 'dark', 'light'] as const).map((theme) => (
                         <button
                             key={theme}
                             type="button"
@@ -89,7 +89,7 @@ export default function Settings() {
                                 update({ theme });
                             }}
                         >
-                            {theme === 'dark' ? t('كحلي غامق') : t('فاتح')}
+                            {theme === 'night' ? t('ليلي') : theme === 'dark' ? t('كحلي غامق') : t('فاتح')}
                         </button>
                     ))}
                 </div>
