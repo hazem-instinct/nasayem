@@ -62,6 +62,7 @@ import { SITUATIONS } from '../data/situations';
 import { t, t2 } from '../lib/i18n';
 import PrayerAudioCard from '../components/PrayerAudioCard';
 import KitProgress from '../components/KitProgress';
+import WirdCard from '../components/WirdCard';
 
 /** أيقونة المسجد اللي جوه دايرة العدّاد: قبة ومنارتين، رسمناها هنا. */
 function MosqueIcon() {
@@ -228,22 +229,9 @@ export default function Home() {
                 <p className="deen-weather-credit">{t2('حرارة الجو من Open-Meteo', 'Temperature from Open-Meteo')}</p>
             ) : null}
 
-            <Link to="/wird" className="deen-listen-entry deen-wird-entry">
-                <span className="deen-listen-entry-text">
-                    <span className="deen-listen-entry-title">{t('ورد اليوم')} · {t(wird.wird.title)}</span>
-                    <span className="deen-listen-entry-sub">
-                        {wird.done
-                            ? t('خلصته النهاردة ✓')
-                            : t2(`${ar(Math.min(wird.count, wird.wird.target))} من ${ar(wird.wird.target)} ${t(wird.wird.unit)}`, `${Math.min(wird.count, wird.wird.target)} of ${wird.wird.target}`)}
-                    </span>
-                </span>
-                <span className="deen-listen-entry-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="20" height="20" focusable="false">
-                        <circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" strokeWidth="1.7" />
-                        <path d="M12 7.6v4.8l3.2 1.9" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-                    </svg>
-                </span>
-            </Link>
+            {/* ورد النهاردة على الرئيسية: الورد بيتحدد لوحده، والعدّاد و«انتهيت من الورد» هنا
+                نفس الكارت اللي في صفحة الأوراد، مش مدخل لصفحة تانية. */}
+            <WirdCard wird={wird} compact />
 
             <Card className="deen-today">
                 <p className="deen-next-label">{t('ورد الختمة')}</p>

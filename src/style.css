@@ -7162,3 +7162,42 @@ html[data-theme='night'] body {
     color: var(--ds-ink-2); background: transparent; border: 1px solid var(--deen-line);
 }
 .deen-wird-chip.is-on { color: var(--deen-gold); border-color: var(--deen-gold); background: var(--deen-gold-soft); font-weight: 700; }
+
+/* v271: ورد النهاردة كارت في الرئيسية، وصفحة الأوراد قائمة من غير اختيار */
+.deen-wird-done {
+    margin: 12px 0 4px; padding: 10px 12px; border-radius: 14px; text-align: center;
+    font-size: 15px; font-weight: 700; color: #1d2a1c;
+    background: linear-gradient(160deg, #bfe3b0, #8fc98a);
+}
+.deen-wird-more {
+    display: block; margin: 12px 0 0; padding-top: 10px; text-align: center;
+    border-top: 1px solid rgba(217, 180, 95, 0.16);
+    font-size: 13px; color: #d9c091; text-decoration: none;
+}
+.deen-wird-home .deen-wird-title { font-size: 22px; margin: 4px 0 8px; }
+.deen-wird-home .deen-wird-tap { width: 96px; height: 96px; font-size: 19px; margin-top: 2px; }
+.deen-wird-home .deen-wird-hint { margin: 8px 0 10px; font-size: 11.5px; }
+.deen-wird-home .deen-wird-count { margin: 8px 0 10px; }
+.deen-wird-home .deen-wird-source { margin-top: 10px; padding-top: 8px; font-size: 11px; }
+.deen-wird-list { margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.deen-wird-list li {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+    padding: 9px 11px; border: 1px solid rgba(217, 180, 95, 0.16); border-radius: 12px;
+    font-size: 13.5px; color: #dfe8f4;
+}
+.deen-wird-list li.is-today { border-color: rgba(217, 180, 95, 0.55); background: rgba(217, 180, 95, 0.1); }
+.deen-wird-list li.is-today .deen-wird-list-title { color: #f2cf7a; font-weight: 700; }
+.deen-wird-list-title { flex: 1; min-width: 0; }
+.deen-wird-list-meta { flex: 0 0 auto; font-size: 11.5px; color: #a9b7c9; font-variant-numeric: tabular-nums; }
+.deen-shell[data-theme='light'] .deen-wird-list li { color: #24313f; }
+.deen-shell[data-theme='light'] .deen-wird-list-meta { color: #5a6a7c; }
+.deen-shell[data-theme='light'] .deen-wird-more { color: #6b5a2e; }
+.deen-wird-wait, .deen-wird-closed {
+    margin: 10px 0 6px; padding: 10px 12px; border-radius: 14px; text-align: center;
+    font-size: 13.5px; font-weight: 700; line-height: 1.7;
+}
+.deen-wird-wait { color: #cfdcec; background: rgba(255, 255, 255, 0.06); border: 1px dashed rgba(217, 180, 95, 0.4); }
+.deen-wird-closed { color: #f0d79a; background: rgba(217, 180, 95, 0.12); border: 1px solid rgba(217, 180, 95, 0.4); }
+.deen-wird-window { margin: 8px 0 0; text-align: center; font-size: 11.5px; line-height: 1.7; color: #a9b7c9; }
+.deen-shell[data-theme='light'] .deen-wird-window { color: #5a6a7c; }
+.deen-shell[data-theme='light'] .deen-wird-wait { color: #2b3a4a; background: rgba(0, 0, 0, 0.04); }
