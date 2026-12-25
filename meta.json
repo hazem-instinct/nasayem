@@ -1043,7 +1043,7 @@
       "format": "esm"
     },
     "src/screens/Sahaba.tsx": {
-      "bytes": 10654,
+      "bytes": 10591,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -3235,7 +3235,7 @@
       },
       "bytes": 33321
     },
-    "chunk-DLV74SHM.js": {
+    "chunk-6LOVFBRB.js": {
       "imports": [
         {
           "path": "chunk-WC5YJCLP.js",
@@ -3273,7 +3273,7 @@
       "entryPoint": "src/screens/Sahaba.tsx",
       "inputs": {
         "src/screens/Sahaba.tsx": {
-          "bytesInOutput": 8398
+          "bytesInOutput": 8219
         },
         "src/data/sahaba.json": {
           "bytesInOutput": 52098
@@ -3285,7 +3285,7 @@
           "bytesInOutput": 1207
         }
       },
-      "bytes": 62201
+      "bytes": 62022
     },
     "chunk-QFYQWYI3.js": {
       "imports": [
@@ -3860,11 +3860,11 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-DLV74SHM.js",
+          "path": "chunk-6LOVFBRB.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-DLV74SHM.js",
+          "path": "chunk-6LOVFBRB.js",
           "kind": "dynamic-import"
         },
         {

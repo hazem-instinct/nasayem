@@ -100,7 +100,7 @@ function NarrationPlayer({ url, mb, seconds }: { url: string; mb: number; second
         try {
             await downloadNarration(url, setProgress);
             setSaved(true);
-            setNote('اتحفظ على تليفونك، بيشتغل من غير نت.');
+            setNote(null);
         } catch {
             setNote('التنزيل ما كملش، جرّب تاني والنت شغال.');
         } finally {
