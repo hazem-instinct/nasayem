@@ -235,7 +235,7 @@ final class WebUpdate {
             while ((read = in.read(buffer)) > 0) digest.update(buffer, 0, read);
         }
         StringBuilder out = new StringBuilder();
-        for (byte b : digest.digest()) out.append(String.format("%02x", b));
+        for (byte b : digest.digest()) out.append(String.format("%02x", b & 0xff));
         return out.toString();
     }
 
