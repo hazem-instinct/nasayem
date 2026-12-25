@@ -1842,7 +1842,7 @@
       "format": "esm"
     },
     "src/App.tsx": {
-      "bytes": 20429,
+      "bytes": 21740,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -2077,7 +2077,7 @@
       "imports": []
     },
     "src/style.css": {
-      "bytes": 490531,
+      "bytes": 489118,
       "imports": [
         {
           "path": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.4l2.3 5.2 5.3-2.2-2.2 5.3 5.2 2.3-5.2 2.3 2.2 5.3-5.3-2.2L12 21.6l-2.3-5.2-5.3 2.2 2.2-5.3L1.4 11l5.2-2.3-2.2-5.3 5.3 2.2z' fill='none' stroke='%23b5944a' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E",
@@ -2421,10 +2421,10 @@
       },
       "bytes": 9185
     },
-    "chunk-UMPLFUA6.js": {
+    "chunk-GZ5ZVEYH.js": {
       "imports": [
         {
-          "path": "chunk-UJSE2QG4.js",
+          "path": "chunk-RF763SSW.js",
           "kind": "import-statement"
         },
         {
@@ -2872,7 +2872,7 @@
           "kind": "import-statement"
         },
         {
-          "path": "chunk-UJSE2QG4.js",
+          "path": "chunk-RF763SSW.js",
           "kind": "import-statement"
         },
         {
@@ -3040,7 +3040,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-UMPLFUA6.js",
+          "path": "chunk-GZ5ZVEYH.js",
           "kind": "dynamic-import"
         },
         {
@@ -3063,7 +3063,7 @@
           "bytesInOutput": 346
         },
         "src/App.tsx": {
-          "bytesInOutput": 16082
+          "bytesInOutput": 16764
         },
         "src/lib/sky.ts": {
           "bytesInOutput": 522
@@ -3096,7 +3096,7 @@
           "bytesInOutput": 0
         }
       },
-      "bytes": 54369
+      "bytes": 55051
     },
     "chunk-2H7GIVMR.js": {
       "imports": [
@@ -3134,7 +3134,7 @@
       },
       "bytes": 6264
     },
-    "chunk-UJSE2QG4.js": {
+    "chunk-RF763SSW.js": {
       "imports": [
         {
           "path": "chunk-E7ON7U3H.js",
@@ -4023,10 +4023,10 @@
       ],
       "inputs": {
         "src/style.css": {
-          "bytesInOutput": 430735
+          "bytesInOutput": 429344
         }
       },
-      "bytes": 430736
+      "bytes": 429345
     }
   }
 }

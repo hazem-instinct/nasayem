@@ -62,6 +62,39 @@ const DHIKR = ['لا إله إلا الله', 'اللهم صلّ على محمد
 /** A screen whose own code fails to arrive leaves an empty page: the shell and the footer with
  *  nothing between them, and the tabs look dead because every screen they open is missing too.
  *  This says what happened and offers a reload that skips the service worker's copy. */
+/** A screen whose code is still on its way shows «بحمّل…». If it never arrives the page used to
+ *  sit there for ever; now it reloads itself once (a fresh load asks the new service worker for
+ *  the file), and after that offers a button instead of looping. */
+function LoadGuard() {
+    const [stuck, setStuck] = React.useState(false);
+    React.useEffect(() => {
+        const timer = window.setTimeout(() => setStuck(true), 8000);
+        return () => window.clearTimeout(timer);
+    }, []);
+    React.useEffect(() => {
+        if (!stuck) return;
+        try {
+            const last = Number(window.sessionStorage.getItem('nasayem-lazy-retry') || '0');
+            if (Date.now() - last > 30000) {
+                window.sessionStorage.setItem('nasayem-lazy-retry', String(Date.now()));
+                window.location.reload();
+            }
+        } catch {
+            /* no storage: the button below is the way out */
+        }
+    }, [stuck]);
+    return (
+        <div className="deen-loading is-stuck" role="status">
+            <p className="deen-loading-text">{t('بحمّل…')}</p>
+            {stuck && (
+                <button type="button" className="deen-button" onClick={() => window.location.reload()}>
+                    {t('حاول تاني')}
+                </button>
+            )}
+        </div>
+    );
+}
+
 class ScreenBoundary extends React.Component<{ children: React.ReactNode }, { failed: boolean; reason: string }> {
     state = { failed: false, reason: '' };
     static getDerivedStateFromError(error: unknown) {
@@ -256,7 +289,7 @@ function Shell() {
                         <PrayerAudioEngine />
                     </Suspense>
                     <ScreenBoundary key={location.pathname}>
-                    <Suspense fallback={<p className="deen-loading">{t('بحمّل…')}</p>}>
+                    <Suspense fallback={<LoadGuard />}>
                         <Routes>
                             <Route path="/" element={<Home />} />
                             <Route path="/salah" element={<Prayer />} />

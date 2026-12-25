@@ -112,12 +112,12 @@
         shown = true;
         var box = document.createElement('div');
         box.setAttribute('dir', 'rtl');
-        box.style.cssText = 'font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:30px 22px;color:#22302c;background:#f4f7f5;min-height:100vh;box-sizing:border-box';
+        box.style.cssText = 'font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:30px 22px;color:#e9eef7;background:#070d1b;min-height:100vh;box-sizing:border-box';
         box.innerHTML =
-            '<h1 style="font-size:21px;margin:0 0 12px">التطبيق ما فتحش</h1>' +
-            '<p style="font-size:15px;line-height:1.9;color:#4a5a55;margin:0 0 20px">جرّب الزرار اللي تحت. لو لسه ما فتحش، امسح الملفات المؤقتة القديمة.</p>' +
-            '<button id="nasayem-retry" style="display:block;width:100%;margin:0 0 10px;padding:13px;border:0;border-radius:999px;background:#2f6b5e;color:#fff;font-size:15px;font-weight:600">جرّب تاني</button>' +
-            '<button id="nasayem-reset" style="display:block;width:100%;padding:13px;border:1px solid #2f6b5e;border-radius:999px;background:#fff;color:#2f6b5e;font-size:15px;font-weight:600">امسح الملفات المؤقتة وحاول تاني</button>';
+            '<h1 style="font-size:21px;margin:0 0 12px;color:#f3e6c4">التطبيق ما فتحش</h1>' +
+            '<p style="font-size:15px;line-height:1.9;color:#9fb0cc;margin:0 0 20px">جرّب الزرار اللي تحت. لو لسه ما فتحش، امسح الملفات المؤقتة القديمة.</p>' +
+            '<button id="nasayem-retry" style="display:block;width:100%;margin:0 0 10px;padding:13px;border:0;border-radius:999px;background:#d9b45f;color:#14202e;font-size:15px;font-weight:700">جرّب تاني</button>' +
+            '<button id="nasayem-reset" style="display:block;width:100%;padding:13px;border:1px solid rgba(217,180,95,0.55);border-radius:999px;background:rgba(255,255,255,0.05);color:#f3e6c4;font-size:15px;font-weight:600">امسح الملفات المؤقتة وحاول تاني</button>';
         document.body.appendChild(box);
         document.getElementById('nasayem-retry').onclick = function () {
             location.replace(location.pathname + '?fresh=' + Date.now() + location.hash);
@@ -152,7 +152,7 @@
     setTimeout(panel, 7000);
 })();
 </script>
-<link rel="stylesheet" href="./main.css?v=266">
+<link rel="stylesheet" href="./main.css?v=267">
 </head>
 <body>
 <div id="root"><div class="seo-intro" dir="rtl" style="font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;max-width:680px;margin:0 auto;padding:26px 20px;color:#22302c;background:#f4f7f5;min-height:100vh">
@@ -168,6 +168,6 @@
         <p style="line-height:1.9;margin:0"><a href="./download/nasayem.apk">نزّل تطبيق نسائم (APK)</a></p>
     </div>
 </noscript>
-<script type="module" src="./main.js?v=266" onerror="window.__nasayemBoot && window.__nasayemBoot()"></script>
+<script type="module" src="./main.js?v=267" onerror="window.__nasayemBoot && window.__nasayemBoot()"></script>
 </body>
 </html>

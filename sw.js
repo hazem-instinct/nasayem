@@ -1,4 +1,4 @@
-const VERSION = 'v266';
+const VERSION = 'v267';
 const CACHE = `nasayem-${VERSION}`;
 // Kept across updates: what he has already listened to and read stays on the device.
 /* Every cache whose name starts with `deen-` holds content he downloaded (the hadith, the two
@@ -78,7 +78,8 @@ self.addEventListener('activate', (event) => {
                         .map((key) => caches.delete(key)),
                 ),
             )
-            .then(() => self.clients.claim())
+            /* بلا clients.claim(): الصفحة اللي شغالة تفضل على النسخة اللي بدأت بيها، والـworker
+               الجديد ياخد السيطرة على أول فتحة جديدة — عشان ما يحصلش سباق وسط التحميل */
             .then(() => {
                 // a short delay keeps the first paint free of the extra fetches
                 setTimeout(warmLazyChunks, 4000);
