@@ -1,3 +1,4 @@
+import { ar } from './format';
 /** Surah downloads: the recitation kept in Cache Storage so it plays with no connection. */
 import { audioUrl, folderBitrate, keepUrls, writeSurahTimes } from './quranAudio';
 
@@ -233,10 +234,10 @@ export async function deleteSurah(folder: string, surah: number, count: number):
 }
 
 export function formatSize(bytes: number): string {
-    if (!bytes) return '0 م.ب';
+    if (!bytes) return `${ar(0)} م.ب`;
     const mb = bytes / (1024 * 1024);
-    if (mb < 1) return `${Math.max(1, Math.round(mb * 1024))} ك.ب`;
-    return `${mb < 10 ? mb.toFixed(1) : Math.round(mb)} م.ب`;
+    if (mb < 1) return `${ar(Math.max(1, Math.round(mb * 1024)))} ك.ب`;
+    return `${ar(mb < 10 ? mb.toFixed(1) : Math.round(mb))} م.ب`;
 }
 
 /* ---- the whole sheikh: every surah, resumable ---- */

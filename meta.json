@@ -1007,8 +1007,13 @@
       "format": "esm"
     },
     "src/lib/offline.ts": {
-      "bytes": 18045,
+      "bytes": 18091,
       "imports": [
+        {
+          "path": "src/lib/format.ts",
+          "kind": "import-statement",
+          "original": "./format"
+        },
         {
           "path": "src/lib/quranAudio.ts",
           "kind": "import-statement",
@@ -1018,7 +1023,7 @@
       "format": "esm"
     },
     "src/data/sahaba.json": {
-      "bytes": 25156,
+      "bytes": 25737,
       "imports": []
     },
     "src/lib/sahaba.ts": {
@@ -1038,7 +1043,7 @@
       "format": "esm"
     },
     "src/screens/Sahaba.tsx": {
-      "bytes": 10678,
+      "bytes": 10654,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -3230,10 +3235,10 @@
       },
       "bytes": 33321
     },
-    "chunk-5VFC5QXT.js": {
+    "chunk-DLV74SHM.js": {
       "imports": [
         {
-          "path": "chunk-EFIAGQW4.js",
+          "path": "chunk-WC5YJCLP.js",
           "kind": "import-statement"
         },
         {
@@ -3268,10 +3273,10 @@
       "entryPoint": "src/screens/Sahaba.tsx",
       "inputs": {
         "src/screens/Sahaba.tsx": {
-          "bytesInOutput": 8402
+          "bytesInOutput": 8398
         },
         "src/data/sahaba.json": {
-          "bytesInOutput": 51787
+          "bytesInOutput": 52098
         },
         "src/lib/sahaba.ts": {
           "bytesInOutput": 161
@@ -3280,7 +3285,7 @@
           "bytesInOutput": 1207
         }
       },
-      "bytes": 61889
+      "bytes": 62201
     },
     "chunk-QFYQWYI3.js": {
       "imports": [
@@ -3585,10 +3590,10 @@
       },
       "bytes": 58745
     },
-    "chunk-PVNRNGWZ.js": {
+    "chunk-54USO3CI.js": {
       "imports": [
         {
-          "path": "chunk-EFIAGQW4.js",
+          "path": "chunk-WC5YJCLP.js",
           "kind": "import-statement"
         },
         {
@@ -3647,10 +3652,14 @@
       },
       "bytes": 15847
     },
-    "chunk-EFIAGQW4.js": {
+    "chunk-WC5YJCLP.js": {
       "imports": [
         {
           "path": "chunk-3NAZXP77.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "chunk-DBFZCK3C.js",
           "kind": "import-statement"
         }
       ],
@@ -3674,10 +3683,10 @@
       ],
       "inputs": {
         "src/lib/offline.ts": {
-          "bytesInOutput": 6129
+          "bytesInOutput": 6143
         }
       },
-      "bytes": 6317
+      "bytes": 6373
     },
     "chunk-KMWEJ3RC.js": {
       "imports": [],
@@ -3851,11 +3860,11 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-5VFC5QXT.js",
+          "path": "chunk-DLV74SHM.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-5VFC5QXT.js",
+          "path": "chunk-DLV74SHM.js",
           "kind": "dynamic-import"
         },
         {
@@ -3887,7 +3896,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-PVNRNGWZ.js",
+          "path": "chunk-54USO3CI.js",
           "kind": "dynamic-import"
         },
         {

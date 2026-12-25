@@ -16,7 +16,7 @@ export type Companion = {
     summary: string;
     sections: Section[];
     /** صوت راوي عادي بيقرا السيرة المكتوبة، بيتحفظ على الجهاز لما يطلبه */
-    narration?: { url: string; mb: number; minutes: number };
+    narration?: { url: string; mb: number; seconds: number };
 };
 
 export const SAHABA_NOTE = raw.note as string;

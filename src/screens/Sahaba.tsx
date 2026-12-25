@@ -58,7 +58,7 @@ function Cover({ palette, tall }: { palette: Companion['palette']; tall?: boolea
 
 /** مشغل صوت الراوي: بيشتغل من الملف المحفوظ على الجهاز لو موجود،
  *  وفيه زرار تنزيل للاستماع من غير نت. */
-function NarrationPlayer({ url, title, minutes, mb }: { url: string; title: string; minutes: number; mb: number }) {
+function NarrationPlayer({ url, mb, seconds }: { url: string; mb: number; seconds: number }) {
     const audio = React.useRef<HTMLAudioElement | null>(null);
     const [playing, setPlaying] = React.useState(false);
     const [saved, setSaved] = React.useState(false);
@@ -116,7 +116,7 @@ function NarrationPlayer({ url, title, minutes, mb }: { url: string; title: stri
 
     return (
         <Card>
-            <CardTitle hint={`${countText(minutes, 'دقيقة')} · ${formatSize(mb * 1024 * 1024)}`}>{t('الصوت')}</CardTitle>
+            <CardTitle hint={`${ar(Math.floor(seconds / 60))}:${ar(String(seconds % 60).padStart(2, '0'))} · ${formatSize(mb * 1024 * 1024)}`}>{t('الصوت')}</CardTitle>
             <audio ref={audio} preload="none" onEnded={() => setPlaying(false)} onPause={() => setPlaying(false)} onPlay={() => setPlaying(true)} />
             <div className="deen-sahaba-audio">
                 <button type="button" className="deen-button" onClick={toggle}>
@@ -204,8 +204,7 @@ export function SahabaRead() {
             {companion.narration ? (
                 <NarrationPlayer
                     url={companion.narration.url}
-                    title={companion.name}
-                    minutes={companion.narration.minutes}
+                    seconds={companion.narration.seconds}
                     mb={companion.narration.mb}
                 />
             ) : null}
