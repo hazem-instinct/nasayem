@@ -138,7 +138,7 @@ export default function Guide() {
         <div className="deen-guide" dir="rtl">
             <button type="button" className="deen-guide-bubble" onClick={() => hide(true)} aria-label={line}>
                 <span className="deen-guide-text">{line}</span>
-                <span className="deen-guide-tap">{t('دوس للقفل')}</span>
+                <span className="deen-guide-tap">{t('دوس تقفلها')}</span>
             </button>
             <button type="button" className="deen-guide-char" onClick={() => hide(true)} aria-hidden="true" tabIndex={-1}>
                 {variant === 'moon' ? <Moon /> : <Lantern />}
