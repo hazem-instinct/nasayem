@@ -1242,7 +1242,7 @@
       "imports": []
     },
     "src/lib/qcfFont.ts": {
-      "bytes": 3495,
+      "bytes": 4252,
       "imports": [
         {
           "path": "src/data/quranCodes.json",
@@ -2722,10 +2722,10 @@
       },
       "bytes": 9185
     },
-    "chunk-MB5JVHQY.js": {
+    "chunk-4D7KLPXC.js": {
       "imports": [
         {
-          "path": "chunk-NLHS2BKF.js",
+          "path": "chunk-YMIA7OGZ.js",
           "kind": "import-statement"
         },
         {
@@ -3377,7 +3377,7 @@
       },
       "bytes": 4105
     },
-    "chunk-VS4XBPZF.js": {
+    "chunk-DQHU7VBB.js": {
       "imports": [
         {
           "path": "chunk-VZNKFL6L.js",
@@ -3455,7 +3455,7 @@
           "bytesInOutput": 1948993
         },
         "src/lib/qcfFont.ts": {
-          "bytesInOutput": 932
+          "bytesInOutput": 1142
         },
         "src/lib/asr.ts": {
           "bytesInOutput": 6947
@@ -3464,7 +3464,7 @@
           "bytesInOutput": 1634
         }
       },
-      "bytes": 6125271
+      "bytes": 6125481
     },
     "chunk-Q7MMDV5R.js": {
       "imports": [
@@ -3764,7 +3764,7 @@
     "main.js": {
       "imports": [
         {
-          "path": "chunk-NLHS2BKF.js",
+          "path": "chunk-YMIA7OGZ.js",
           "kind": "import-statement"
         },
         {
@@ -3876,7 +3876,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-VS4XBPZF.js",
+          "path": "chunk-DQHU7VBB.js",
           "kind": "dynamic-import"
         },
         {
@@ -3888,11 +3888,11 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-VS4XBPZF.js",
+          "path": "chunk-DQHU7VBB.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-VS4XBPZF.js",
+          "path": "chunk-DQHU7VBB.js",
           "kind": "dynamic-import"
         },
         {
@@ -3968,7 +3968,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-MB5JVHQY.js",
+          "path": "chunk-4D7KLPXC.js",
           "kind": "dynamic-import"
         },
         {
@@ -4026,7 +4026,7 @@
       },
       "bytes": 53610
     },
-    "chunk-NLHS2BKF.js": {
+    "chunk-YMIA7OGZ.js": {
       "imports": [
         {
           "path": "chunk-E7ON7U3H.js",

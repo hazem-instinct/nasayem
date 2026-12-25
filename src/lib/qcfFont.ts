@@ -9,6 +9,20 @@
  * QCF-SOURCE.txt.
  */
 const CDN = 'https://static.qurancdn.com/fonts/quran/hafs/v2/woff2';
+/* لو خطوط الصفحات متحزمة مع التطبيق (نسخة الـAPK) بنقراها من جوه التطبيق،
+   ومانحتاجش نت خالص. ملف index.json هو اللي بيقول لنا إنها موجودة. */
+const LOCAL_DIR = './assets/mushaf-fonts';
+let localKnown: boolean | null = null;
+async function localFontsAvailable(): Promise<boolean> {
+    if (localKnown !== null) return localKnown;
+    try {
+        const res = await fetch(`${LOCAL_DIR}/index.json`, { cache: 'force-cache' });
+        localKnown = res.ok;
+    } catch {
+        localKnown = false;
+    }
+    return localKnown;
+}
 import QURAN_CODES_RAW from '../data/quranCodes.json';
 const QURAN_CODES = QURAN_CODES_RAW as unknown as string[][][];
 
@@ -47,7 +61,9 @@ export function ensureQcfFont(page: number): Promise<boolean> {
         try {
             /* document.fonts.check() answers true for a family it has never heard of, so the
                face is always built and loaded once, and only a loaded face counts */
-            const face = new FontFace(family, `url(${CDN}/p${page}.woff2)`, { display: 'block' });
+            const local = await localFontsAvailable();
+            const src = local ? `${LOCAL_DIR}/p${page}.woff2` : `${CDN}/p${page}.woff2`;
+            const face = new FontFace(family, `url(${src})`, { display: 'block' });
             await face.load();
             document.fonts.add(face);
             /* a face can load and still draw nothing for this page's own codes (a wrong or empty
