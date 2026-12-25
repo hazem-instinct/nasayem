@@ -236,10 +236,14 @@ body {
 
 .deen-next-time {
     margin: 0;
-    font-size: 30px;
+    /* خط النسخ عشان الرقم ٥ يبان بشكل مختلف عن ٠ (الخط الهندسي بيرسم ٥ دايرة مقفولة) */
+    font-family: 'Noto Naskh Arabic', 'Traditional Arabic', 'Geeza Pro', serif;
+    font-size: 26px;
     font-weight: 600;
     color: var(--deen-accent);
-    line-height: 1.4;
+    line-height: 1.5;
+    letter-spacing: 0.6px;
+    font-variant-numeric: tabular-nums;
 }
 
 .deen-next-count {
