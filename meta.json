@@ -953,8 +953,29 @@
       ],
       "format": "esm"
     },
+    "src/lib/reciteAny.ts": {
+      "bytes": 3191,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/lib/recite.ts",
+          "kind": "import-statement",
+          "original": "./recite"
+        },
+        {
+          "path": "src/lib/reciteAudio.ts",
+          "kind": "import-statement",
+          "original": "./reciteAudio"
+        }
+      ],
+      "format": "esm"
+    },
     "src/screens/Memorise.tsx": {
-      "bytes": 13618,
+      "bytes": 13627,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -997,9 +1018,9 @@
           "original": "../lib/quranAudio"
         },
         {
-          "path": "src/lib/recite.ts",
+          "path": "src/lib/reciteAny.ts",
           "kind": "import-statement",
-          "original": "../lib/recite"
+          "original": "../lib/reciteAny"
         }
       ],
       "format": "esm"
@@ -1973,7 +1994,7 @@
       "imports": []
     },
     "src/style.css": {
-      "bytes": 453022,
+      "bytes": 453745,
       "imports": [
         {
           "path": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.4l2.3 5.2 5.3-2.2-2.2 5.3 5.2 2.3-5.2 2.3 2.2 5.3-5.3-2.2L12 21.6l-2.3-5.2-5.3 2.2 2.2-5.3L1.4 11l5.2-2.3-2.2-5.3 5.3 2.2z' fill='none' stroke='%23b5944a' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E",
@@ -2799,11 +2820,11 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-HEGESNQP.js",
+          "path": "chunk-E7OV2MSN.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-GY57NROU.js",
+          "path": "chunk-PV66X2NQ.js",
           "kind": "dynamic-import"
         },
         {
@@ -2811,11 +2832,11 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-HEGESNQP.js",
+          "path": "chunk-E7OV2MSN.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-HEGESNQP.js",
+          "path": "chunk-E7OV2MSN.js",
           "kind": "dynamic-import"
         },
         {
@@ -3339,7 +3360,7 @@
       },
       "bytes": 4105
     },
-    "chunk-HEGESNQP.js": {
+    "chunk-E7OV2MSN.js": {
       "imports": [
         {
           "path": "chunk-KMWEJ3RC.js",
@@ -3350,7 +3371,7 @@
           "kind": "import-statement"
         },
         {
-          "path": "chunk-62YWIEU3.js",
+          "path": "chunk-VZNKFL6L.js",
           "kind": "import-statement"
         },
         {
@@ -3394,7 +3415,7 @@
       "entryPoint": "src/screens/Mushaf.tsx",
       "inputs": {
         "src/screens/Mushaf.tsx": {
-          "bytesInOutput": 54860
+          "bytesInOutput": 54789
         },
         "src/data/quranPages.json": {
           "bytesInOutput": 4652
@@ -3411,17 +3432,14 @@
         "src/lib/qcfFont.ts": {
           "bytesInOutput": 932
         },
-        "src/lib/reciteAudio.ts": {
-          "bytesInOutput": 3725
-        },
         "src/lib/asr.ts": {
-          "bytesInOutput": 6938
+          "bytesInOutput": 6947
         },
         "src/lib/fbank.ts": {
           "bytesInOutput": 1634
         }
       },
-      "bytes": 6128591
+      "bytes": 6124811
     },
     "chunk-KMWEJ3RC.js": {
       "imports": [],
@@ -3451,10 +3469,10 @@
       },
       "bytes": 2367
     },
-    "chunk-GY57NROU.js": {
+    "chunk-PV66X2NQ.js": {
       "imports": [
         {
-          "path": "chunk-62YWIEU3.js",
+          "path": "chunk-VZNKFL6L.js",
           "kind": "import-statement"
         },
         {
@@ -3497,11 +3515,14 @@
       "inputs": {
         "src/screens/Memorise.tsx": {
           "bytesInOutput": 12360
+        },
+        "src/lib/reciteAny.ts": {
+          "bytesInOutput": 1052
         }
       },
-      "bytes": 12793
+      "bytes": 13859
     },
-    "chunk-62YWIEU3.js": {
+    "chunk-VZNKFL6L.js": {
       "imports": [
         {
           "path": "chunk-E7ON7U3H.js",
@@ -3514,14 +3535,18 @@
         "c",
         "d",
         "e",
-        "f"
+        "f",
+        "g"
       ],
       "inputs": {
         "src/lib/recite.ts": {
-          "bytesInOutput": 10805
+          "bytesInOutput": 10808
+        },
+        "src/lib/reciteAudio.ts": {
+          "bytesInOutput": 3675
         }
       },
-      "bytes": 10903
+      "bytes": 14592
     },
     "chunk-USN6VK5K.js": {
       "imports": [],
@@ -3846,10 +3871,10 @@
       ],
       "inputs": {
         "src/style.css": {
-          "bytesInOutput": 406708
+          "bytesInOutput": 407105
         }
       },
-      "bytes": 406709
+      "bytes": 407106
     }
   }
 }

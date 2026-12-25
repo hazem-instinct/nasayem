@@ -6,7 +6,7 @@ import { useMemorise } from '../lib/store';
 import { t } from '../lib/i18n';
 import { RECITERS, reciterById } from '../data/reciters';
 import { loadAyah } from '../lib/quranAudio';
-import { useRecitation } from '../lib/recite';
+import { useRecitationAny } from '../lib/reciteAny';
 
 export default function Memorise() {
     const { value, update } = useMemorise();
@@ -22,7 +22,7 @@ export default function Memorise() {
     const recorder = useRef<MediaRecorder | null>(null);
     const chunks = useRef<Blob[]>([]);
     const stream = useRef<MediaStream | null>(null);
-    const recite = useRecitation(surah.ayahs[ayah - 1]);
+    const recite = useRecitationAny(surah.ayahs[ayah - 1]);
     const hearing = recite.state.status === 'listening';
 
     useEffect(

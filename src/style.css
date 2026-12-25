@@ -6358,3 +6358,25 @@ html[data-theme='night'] body {
     color: #f2cf7a;
     opacity: 0.95;
 }
+
+/* ليل: علامات التسميع (صح/غلط/ناقص) كانت بألوان الثيم الفاتح فبتطلع مربعات فاتحة على الغامق */
+.deen-shell[data-theme='night'] .deen-word.is-ok {
+    background: rgba(53, 214, 196, 0.16);
+    box-shadow: 0 0 0 2px rgba(53, 214, 196, 0.16);
+    color: #d9f7f2;
+}
+
+.deen-shell[data-theme='night'] .deen-word.is-wrong {
+    color: #ff9f8f;
+    text-decoration: none;
+}
+
+.deen-shell[data-theme='night'] .deen-word.is-missed {
+    background: rgba(232, 197, 106, 0.18);
+    box-shadow: 0 0 0 2px rgba(232, 197, 106, 0.18);
+    color: #f6e6bd;
+}
+
+.deen-shell[data-theme='night'] .deen-word.is-next {
+    box-shadow: 0 0 0 1.5px rgba(217, 180, 95, 0.5);
+}
