@@ -1306,7 +1306,7 @@
       "format": "esm"
     },
     "src/screens/Mushaf.tsx": {
-      "bytes": 106424,
+      "bytes": 106435,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -1484,7 +1484,7 @@
       "format": "esm"
     },
     "src/screens/Quiz.tsx": {
-      "bytes": 6754,
+      "bytes": 6765,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -1515,7 +1515,7 @@
       "format": "esm"
     },
     "src/screens/Listen.tsx": {
-      "bytes": 28998,
+      "bytes": 29009,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -2722,10 +2722,10 @@
       },
       "bytes": 9185
     },
-    "chunk-NAJX76IK.js": {
+    "chunk-MB5JVHQY.js": {
       "imports": [
         {
-          "path": "chunk-HFWW4UVS.js",
+          "path": "chunk-NLHS2BKF.js",
           "kind": "import-statement"
         },
         {
@@ -3377,7 +3377,7 @@
       },
       "bytes": 4105
     },
-    "chunk-C5QUZU4T.js": {
+    "chunk-VS4XBPZF.js": {
       "imports": [
         {
           "path": "chunk-VZNKFL6L.js",
@@ -3440,7 +3440,7 @@
       "entryPoint": "src/screens/Mushaf.tsx",
       "inputs": {
         "src/screens/Mushaf.tsx": {
-          "bytesInOutput": 55194
+          "bytesInOutput": 55180
         },
         "src/data/quranPages.json": {
           "bytesInOutput": 4652
@@ -3464,7 +3464,7 @@
           "bytesInOutput": 1634
         }
       },
-      "bytes": 6125277
+      "bytes": 6125271
     },
     "chunk-Q7MMDV5R.js": {
       "imports": [
@@ -3553,7 +3553,7 @@
       },
       "bytes": 14592
     },
-    "chunk-XQSCQWQ3.js": {
+    "chunk-ABY3JXJF.js": {
       "imports": [
         {
           "path": "chunk-DBFZCK3C.js",
@@ -3582,15 +3582,15 @@
       "entryPoint": "src/screens/Quiz.tsx",
       "inputs": {
         "src/screens/Quiz.tsx": {
-          "bytesInOutput": 5156
+          "bytesInOutput": 5148
         },
         "src/data/quiz.ts": {
           "bytesInOutput": 53344
         }
       },
-      "bytes": 58745
+      "bytes": 58744
     },
-    "chunk-54USO3CI.js": {
+    "chunk-NMLOONTC.js": {
       "imports": [
         {
           "path": "chunk-WC5YJCLP.js",
@@ -3647,10 +3647,10 @@
       "entryPoint": "src/screens/Listen.tsx",
       "inputs": {
         "src/screens/Listen.tsx": {
-          "bytesInOutput": 15143
+          "bytesInOutput": 15129
         }
       },
-      "bytes": 15847
+      "bytes": 15841
     },
     "chunk-WC5YJCLP.js": {
       "imports": [
@@ -3764,7 +3764,7 @@
     "main.js": {
       "imports": [
         {
-          "path": "chunk-HFWW4UVS.js",
+          "path": "chunk-NLHS2BKF.js",
           "kind": "import-statement"
         },
         {
@@ -3876,7 +3876,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-C5QUZU4T.js",
+          "path": "chunk-VS4XBPZF.js",
           "kind": "dynamic-import"
         },
         {
@@ -3884,19 +3884,19 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-XQSCQWQ3.js",
+          "path": "chunk-ABY3JXJF.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-C5QUZU4T.js",
+          "path": "chunk-VS4XBPZF.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-C5QUZU4T.js",
+          "path": "chunk-VS4XBPZF.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-54USO3CI.js",
+          "path": "chunk-NMLOONTC.js",
           "kind": "dynamic-import"
         },
         {
@@ -3968,7 +3968,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-NAJX76IK.js",
+          "path": "chunk-MB5JVHQY.js",
           "kind": "dynamic-import"
         },
         {
@@ -4026,7 +4026,7 @@
       },
       "bytes": 53610
     },
-    "chunk-HFWW4UVS.js": {
+    "chunk-NLHS2BKF.js": {
       "imports": [
         {
           "path": "chunk-E7ON7U3H.js",

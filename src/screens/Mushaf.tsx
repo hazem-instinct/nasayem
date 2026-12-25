@@ -1,7 +1,7 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link } from '../shim';
 import { Card, CardTitle, Note, RouteTabs, QURAN_TABS } from '../components/ui';
-import { ar } from '../lib/format';
+import { ar, countText } from '../lib/format';
 import { SURAHS, surahByNumber, surahLabel } from '../data';
 import { RECITERS, reciterById } from '../data/reciters';
 import { loadAyah } from '../lib/quranAudio';

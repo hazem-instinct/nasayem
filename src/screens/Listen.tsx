@@ -22,7 +22,7 @@ import {
     surahSize,
 } from '../lib/offline';
 import { useListenSpot, useMushaf } from '../lib/store';
-import { ar } from '../lib/format';
+import { ar, countText } from '../lib/format';
 import { t } from '../lib/i18n';
 import { OFFLINE_TEXT, isOffline } from '../lib/net';
 

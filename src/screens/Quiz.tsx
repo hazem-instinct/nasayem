@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Card, CardTitle, Note, RouteTabs, QURAN_TABS } from '../components/ui';
-import { ar } from '../lib/format';
+import { ar, countText } from '../lib/format';
 import { LEVELS, type Level } from '../data/quiz';
 import { t } from '../lib/i18n';
 
