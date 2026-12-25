@@ -2,7 +2,11 @@
  *  خرج من الشاشة ورجع، وبيقف لو التطبيق اتقفل خالص. */
 /* إذاعة القرآن الكريم من القاهرة + وصلة بديلة قرآنية لو الأولى وقعت.
    الوصلتين اتجربوا: بيرجعوا audio/mpeg وبيطلع منهم صوت فعلاً. */
+import { hasNativeAudio, listenNativeState, nativePlay, nativeState, nativeStop } from './nativeAudio';
+
 const STREAMS = ['https://stream.radiojar.com/8s5u5tpdtwzuv', 'https://qurango.net/radio/tarateel'];
+const RADIO_TITLE = 'إذاعة القرآن الكريم من القاهرة';
+const RADIO_SUBTITLE = 'بث مباشر';
 let streamIndex = 0;
 const STREAM = STREAMS[0];
 
@@ -60,6 +64,14 @@ function ensure() {
 }
 
 export async function radioPlay() {
+    /* في تطبيق أندرويد الصوت بيتشغّل من service نيتف، فيفضل شغال في الخلفية */
+    if (hasNativeAudio()) {
+        nativePlay(STREAMS[0], RADIO_TITLE, RADIO_SUBTITLE);
+        playing = true;
+        failed = false;
+        notify();
+        return;
+    }
     const element = ensure();
     failed = false;
     try {
@@ -73,10 +85,24 @@ export async function radioPlay() {
 }
 
 export function radioStop() {
+    if (hasNativeAudio()) {
+        nativeStop();
+        playing = false;
+        notify();
+        return;
+    }
     audio?.pause();
     playing = false;
     notify();
 }
+
+/* حالة الصوت من الـservice النيتف بترجع هنا */
+listenNativeState((state) => {
+    if (state.url && STREAMS.indexOf(state.url) >= 0) {
+        playing = !!state.playing;
+        notify();
+    }
+});
 
 export function radioSetVolume(next: number) {
     volume = Math.min(1, Math.max(0, next));

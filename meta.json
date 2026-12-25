@@ -923,9 +923,20 @@
       ],
       "format": "esm"
     },
-    "src/lib/radio.ts": {
-      "bytes": 2513,
+    "src/lib/nativeAudio.ts": {
+      "bytes": 1798,
       "imports": [],
+      "format": "esm"
+    },
+    "src/lib/radio.ts": {
+      "bytes": 3390,
+      "imports": [
+        {
+          "path": "src/lib/nativeAudio.ts",
+          "kind": "import-statement",
+          "original": "./nativeAudio"
+        }
+      ],
       "format": "esm"
     },
     "src/screens/Radio.tsx": {
@@ -3651,7 +3662,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-JJPZXYML.js",
+          "path": "chunk-XGQKFZHM.js",
           "kind": "dynamic-import"
         },
         {
@@ -4442,7 +4453,7 @@
       },
       "bytes": 4437
     },
-    "chunk-JJPZXYML.js": {
+    "chunk-XGQKFZHM.js": {
       "imports": [
         {
           "path": "chunk-RU7XT4VW.js",
@@ -4465,11 +4476,14 @@
         "src/screens/Radio.tsx": {
           "bytesInOutput": 2433
         },
+        "src/lib/nativeAudio.ts": {
+          "bytesInOutput": 471
+        },
         "src/lib/radio.ts": {
-          "bytesInOutput": 756
+          "bytesInOutput": 1094
         }
       },
-      "bytes": 3345
+      "bytes": 4154
     },
     "chunk-RU7XT4VW.js": {
       "imports": [

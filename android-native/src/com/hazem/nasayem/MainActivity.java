@@ -4,8 +4,10 @@ import android.Manifest;
 import android.app.Activity;
 import android.app.AlarmManager;
 import android.app.PendingIntent;
+import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.pm.PackageManager;
 import android.media.MediaRecorder;
 import android.util.Base64;
@@ -36,6 +38,20 @@ public class MainActivity extends Activity {
     private static final String ORIGIN = "https://nasayem.local/";
     private static final int MIC_REQUEST = 11;
     private WebView web;
+    /** حالة الصوت من MediaService بترجع للصفحة عشان الأزرار تعرف تعرض إيه */
+    private final BroadcastReceiver mediaState = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            if (web == null) return;
+            final String json = MediaService.stateJson();
+            web.post(new Runnable() {
+                @Override
+                public void run() {
+                    web.evaluateJavascript("window.__nasayemAudio && window.__nasayemAudio(" + json + ")", null);
+                }
+            });
+        }
+    };
     /** the page's own request for the microphone, answered once Android grants the permission */
     private PermissionRequest pendingMicRequest;
     private MediaRecorder recorder;
@@ -97,6 +113,7 @@ public class MainActivity extends Activity {
         });
         web.addJavascriptInterface(new Bridge(), "NasayemAndroid");
         web.addJavascriptInterface(new Recorder(), "NasayemRecorder");
+        registerReceiver(mediaState, new IntentFilter(MediaService.STATE_ACTION));
         setContentView(web);
         web.loadDataWithBaseURL(ORIGIN, readAsset("www/index.html"), "text/html", "utf-8", null);
         /* Android 13 hides notifications until this is granted, and the adhan's own stop button
@@ -225,6 +242,37 @@ public class MainActivity extends Activity {
             return at == 0L ? "" : String.valueOf(at);
         }
 
+        /* كل صوت في التطبيق بيتشغّل من الـservice عشان يفضل شغال في الخلفية */
+        @JavascriptInterface
+        public void audioPlay(String url, String title, String subtitle) {
+            Intent intent = new Intent(MainActivity.this, MediaService.class)
+                    .setAction(MediaService.ACTION_PLAY)
+                    .putExtra(MediaService.EXTRA_URL, url)
+                    .putExtra(MediaService.EXTRA_TITLE, title)
+                    .putExtra(MediaService.EXTRA_SUBTITLE, subtitle);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(intent);
+            else startService(intent);
+        }
+
+        @JavascriptInterface
+        public void audioToggle() {
+            Intent intent = new Intent(MainActivity.this, MediaService.class).setAction(MediaService.ACTION_TOGGLE);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(intent);
+            else startService(intent);
+        }
+
+        @JavascriptInterface
+        public void audioStop() {
+            Intent intent = new Intent(MainActivity.this, MediaService.class).setAction(MediaService.ACTION_STOP);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(intent);
+            else startService(intent);
+        }
+
+        @JavascriptInterface
+        public String audioState() {
+            return MediaService.stateJson();
+        }
+
         @JavascriptInterface
         public boolean exactAlarmAllowed() {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -266,6 +314,11 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        try {
+            unregisterReceiver(mediaState);
+        } catch (IllegalArgumentException ignored) {
+            /* already gone */
+        }
         if (web != null) web.destroy();
         super.onDestroy();
     }
