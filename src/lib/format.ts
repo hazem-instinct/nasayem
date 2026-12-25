@@ -33,6 +33,17 @@ const UNIT_FORMS: Record<string, { dual: string; many: string }> = {
     'صفحة': { dual: 'صفحتين', many: 'صفحات' },
     'سورة': { dual: 'سورتين', many: 'سور' },
     'ذكر': { dual: 'ذكرين', many: 'أذكار' },
+    'فصل': { dual: 'فصلان', many: 'فصول' },
+    'صحابي': { dual: 'صحابيان', many: 'صحابة' },
+    'آية': { dual: 'آيتان', many: 'آيات' },
+    'سؤال': { dual: 'سؤالان', many: 'أسئلة' },
+    'نتيجة': { dual: 'نتيجتان', many: 'نتائج' },
+    'درس': { dual: 'درسان', many: 'دروس' },
+    'اسم': { dual: 'اسمان', many: 'أسماء' },
+    'كتاب': { dual: 'كتابان', many: 'كتب' },
+    'سنة': { dual: 'سنتان', many: 'سنوات' },
+    'باب': { dual: 'بابان', many: 'أبواب' },
+    'حديث': { dual: 'حديثان', many: 'أحاديث' },
 };
 
 export function countText(n: number, unit: string) {

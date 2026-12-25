@@ -208,7 +208,7 @@ export function MushafList() {
             </Card>
 
             <Card>
-                <CardTitle hint={wordMode ? `${ar(ayahHits.length)} ${t('آية')}` : `${ar(matches.length)} ${t('سورة')}`}>
+                <CardTitle hint={wordMode ? countText(ayahHits.length, 'آية') : countText(matches.length, 'سورة')}>
                     {t('ابحث في القرآن')}
                 </CardTitle>
                 <div className="deen-search-row">

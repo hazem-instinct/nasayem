@@ -32,7 +32,7 @@ export default function Quiz() {
             <>
                 <RouteTabs items={QURAN_TABS} />
                 <Card>
-                    <CardTitle hint={`${ar(LEVELS.reduce((total, item) => total + item.questions.length, 0))} ${t('سؤال')}`}>{t('أسئلة قرآن')}</CardTitle>
+                    <CardTitle hint={countText(LEVELS.reduce((total, item) => total + item.questions.length, 0), 'سؤال')}>{t('أسئلة قرآن')}</CardTitle>
                     <p className="deen-quiz-lead">{t('اختار المستوى اللي يناسبك. كل مستوى')} {ar(25)} {t('سؤال، والأسئلة بتصعب مع كل مستوى.')}</p>
                     <ul className="deen-levels">
                         {LEVELS.map((item, levelIndex) => (

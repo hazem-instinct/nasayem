@@ -510,7 +510,7 @@ export default function Listen() {
             </Card>
 
             <Card>
-                <CardTitle hint={downloadedBytes() ? `${t('المحفوظ')} ${formatSize(downloadedBytes())}` : `${ar(SURAHS.length)} ${t('سورة')}`}>{t('السورة')}</CardTitle>
+                <CardTitle hint={downloadedBytes() ? `${t('المحفوظ')} ${formatSize(downloadedBytes())}` : countText(SURAHS.length, 'سورة')}>{t('السورة')}</CardTitle>
                 <div className="deen-listen-list deen-listen-surahs" role="group" aria-label={t('اختيار السورة')}>
                     {SURAHS.map((item) => {
                         const key = offlineKey(reciter.folder, item.n);
@@ -526,7 +526,7 @@ export default function Listen() {
                                     onClick={() => pickSurah(item.n)}
                                 >
                                     <span className="deen-listen-surah-name">{`${t('سورة')} ${surahLabel(item.name)}`}</span>
-                                    <span className="deen-listen-surah-count">{`${ar(item.count)} ${t('آية')}`}</span>
+                                    <span className="deen-listen-surah-count">{countText(item.count, 'آية')}</span>
                                 </button>
                                 {job && job.state === 'working' ? (
                                     <span className="deen-listen-dl is-working">{`${ar(Math.round((job.done / job.count) * 100))}%`}</span>

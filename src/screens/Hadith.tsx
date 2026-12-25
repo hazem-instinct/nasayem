@@ -157,7 +157,7 @@ export function HadithList() {
 
             {done > 0 ? (
                 <Card>
-                    <CardTitle hint={hits ? `${ar(hits.length)} ${t('نتيجة')}` : undefined}>{t('دوّر في الأحاديث')}</CardTitle>
+                    <CardTitle hint={hits ? countText(hits.length, 'نتيجة') : undefined}>{t('دوّر في الأحاديث')}</CardTitle>
                     <form
                         className="deen-ask-form"
                         onSubmit={(event) => {

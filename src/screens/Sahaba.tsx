@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Card, CardTitle, Note } from '../components/ui';
-import { ar } from '../lib/format';
+import { ar, countText } from '../lib/format';
 import { t } from '../lib/i18n';
 import { COMPANIONS, SAHABA_NOTE, companionById, companionSize, type Companion } from '../lib/sahaba';
 
@@ -57,7 +57,7 @@ export default function SahabaList() {
     return (
         <>
             <Card>
-                <CardTitle hint={`${ar(COMPANIONS.length)} ${t('صحابي')}`}>{t('سيرة الصحابة')}</CardTitle>
+                <CardTitle hint={countText(COMPANIONS.length, 'صحابي')}>{t('سيرة الصحابة')}</CardTitle>
                 <Note>{t('كل صحابي بصفحته: سيرته كاملة بفصولها، وتحت كل فصل مصادره من الكتب المسماة.')}</Note>
             </Card>
 
@@ -72,7 +72,7 @@ export default function SahabaList() {
                                     <span className="deen-sahaba-name">{t(companion.name)}</span>
                                     <span className="deen-sahaba-role">{t(companion.role)}</span>
                                     <span className="deen-sahaba-meta">
-                                        {t(companion.years)} · {ar(size.chapters)} {t('فصل')}
+                                        {t(companion.years)} · {countText(size.chapters, 'فصل')}
                                     </span>
                                 </span>
                             </Link>
