@@ -7039,3 +7039,14 @@ html[data-theme='night'] body {
 .deen-shell[data-theme='night'] .deen-foot p:not(.deen-version)::before {content: '•';
     color: #d9b45f;
     margin-inline-end: 6px;}
+
+/* القوايم المنسدلة على الثيم الليلي: كانت نص غامق على غامق */
+.deen-shell[data-theme='night'] select,
+.deen-shell[data-theme='dark'] select {
+    background: rgba(255, 255, 255, 0.06);
+    color: #e9eef7;
+    border: 1px solid rgba(217, 180, 95, 0.26);
+    border-radius: 14px;
+}
+.deen-shell[data-theme='night'] select option,
+.deen-shell[data-theme='dark'] select option { background: #0b1622; color: #e9eef7; }
