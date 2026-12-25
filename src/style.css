@@ -7086,3 +7086,37 @@ html[data-theme='night'] body {
     border: 1px solid rgba(217, 180, 95, 0.26);
     color: #e9eef7;
 }
+
+/* قوائم الاستماع: كانت صفوف بيضا ونص فاتح (تباين 1.11:1) */
+.deen-shell[data-theme='night'] .deen-listen-item,
+.deen-shell[data-theme='night'] .deen-listen-row,
+.deen-shell[data-theme='night'] .deen-listen-surah {
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(217, 180, 95, 0.18);
+    color: #e9eef7;
+}
+.deen-shell[data-theme='night'] .deen-listen-item.is-current {
+    background: rgba(217, 180, 95, 0.16);
+    border-color: rgba(217, 180, 95, 0.5);
+    color: #f2cf7a;
+}
+.deen-shell[data-theme='night'] .deen-listen-surah-name { color: #e9eef7; }
+.deen-shell[data-theme='night'] .deen-listen-surah-count { color: #b9c6d8; }
+.deen-shell[data-theme='night'] .deen-listen-dl { color: #f2cf7a; }
+.deen-shell[data-theme='night'] .deen-ask-input {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(217, 180, 95, 0.26);
+    color: #e9eef7;
+}
+.deen-shell[data-theme='night'] .deen-ask-chip {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(217, 180, 95, 0.22);
+    color: #dfe6f2;
+}
+
+/* «اسأل»: شريط الكتابة كان بينزل تحت الشريط السفلي الثابت فيختفي. مساحة تحته بتحلّها. */
+.deen-chat-shell { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+
+/* «اسأل»: min-height كان بيدفع شريط الكتابة لآخر الشاشة فمبنجيبهوش غير بالسكرول.
+   الشريط المفروض ييجي بعد آخر حاجة في المحادثة على طول. */
+.deen-chat-shell { min-height: 0; padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
