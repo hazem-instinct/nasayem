@@ -36,7 +36,10 @@ for (const name of ['icon-192.png', 'icon-512.png', 'apple-touch-icon.png']) {
     }
 }
 
-const out = { v: version, generated: new Date().toISOString(), files: {} };
+/* native_ready: the web build knows how to tell the app it has drawn. The app refuses to
+   download anything until this key is present, so a page that cannot report readiness can
+   never replace the copy in the APK. */
+const out = { v: version, native_ready: 1, generated: new Date().toISOString(), files: {} };
 for (const name of [...files].sort()) {
     const bytes = readFileSync(join(dir, name));
     out.files[name] = createHash('sha256').update(bytes).digest('hex');

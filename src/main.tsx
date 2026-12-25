@@ -34,17 +34,18 @@ createRoot(document.getElementById('root')!).render(
     </HashRouter>,
 );
 
-/* في تطبيق أندرويد: نقول للطبقة الأصلية إن الصفحة رسمت، فلو النسخة المنزّلة من الموقع
-   فشلت مرتين متتاليتين تتشال لوحدها ويرجع للتطبيق نسخة الحزمة. في المتصفح مفيش الكائن ده. */
+/* في تطبيق أندرويد: نقول للطبقة الأصلية مرة واحدة إن الصفحة رسمت، فلو النسخة المنزّلة من
+   الموقع فشلت مرتين متتاليتين تتشال لوحدها ويرجع للتطبيق نسخة الحزمة.
+   في المتصفح العادي مفيش الكائن ده، فالنداء بيعدي من غير ما يعمل حاجة. */
 try {
-    const bridge = (window as unknown as { NasayemNative?: { ready?: () => void } }).NasayemNative;
-    window.setTimeout(() => {
+    const bridge = (window as unknown as { NasayemNative?: { postMessage?: (message: string) => void } }).NasayemNative;
+    window.requestAnimationFrame(() => {
         try {
-            bridge?.ready?.();
+            bridge?.postMessage?.(JSON.stringify({ kind: 'ready' }));
         } catch {
-            /* an older app build without the method: nothing to report */
+            /* an app build without the method: nothing to report */
         }
-    }, 1500);
+    });
 } catch {
     /* not inside the app */
 }
