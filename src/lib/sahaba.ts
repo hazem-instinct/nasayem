@@ -15,6 +15,8 @@ export type Companion = {
     palette: 'dawn' | 'noon' | 'dusk' | 'night' | 'cave';
     summary: string;
     sections: Section[];
+    /** صوت راوي عادي بيقرا السيرة المكتوبة، بيتحفظ على الجهاز لما يطلبه */
+    narration?: { url: string; mb: number; minutes: number };
 };
 
 export const SAHABA_NOTE = raw.note as string;

@@ -2,8 +2,10 @@ import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Card, CardTitle, Note } from '../components/ui';
 import { ar, countText } from '../lib/format';
+import { formatSize } from '../lib/offline';
 import { t } from '../lib/i18n';
 import { COMPANIONS, SAHABA_NOTE, companionById, companionSize, type Companion } from '../lib/sahaba';
+import { downloadNarration, isStored, narrationSource, removeNarration, storedBytes } from '../lib/sahabaAudio';
 
 /** غلاف منظر: سماء وأرض ونخيل وقباب، مرسوم في الكود لكل صحابي بلونه.
  *  مفيش صور أشخاص ولا صور من الإنترنت، فمفيش أي حقوق على حد. */
@@ -50,6 +52,93 @@ function Cover({ palette, tall }: { palette: Companion['palette']; tall?: boolea
                 <path d="M296 146c-6-4-11-4-16-1M296 146c6-4 11-4 16-1M296 146c-3-6-3-10 0-14" strokeWidth="2.4" />
             </g>
         </svg>
+    );
+}
+
+
+/** مشغل صوت الراوي: بيشتغل من الملف المحفوظ على الجهاز لو موجود،
+ *  وفيه زرار تنزيل للاستماع من غير نت. */
+function NarrationPlayer({ url, title, minutes, mb }: { url: string; title: string; minutes: number; mb: number }) {
+    const audio = React.useRef<HTMLAudioElement | null>(null);
+    const [playing, setPlaying] = React.useState(false);
+    const [saved, setSaved] = React.useState(false);
+    const [progress, setProgress] = React.useState(0);
+    const [busy, setBusy] = React.useState(false);
+    const [note, setNote] = React.useState<string | null>(null);
+
+    React.useEffect(() => {
+        let alive = true;
+        void isStored(url).then((yes) => {
+            if (alive) setSaved(yes);
+        });
+        return () => {
+            alive = false;
+        };
+    }, [url]);
+
+    const toggle = async () => {
+        const element = audio.current;
+        if (!element) return;
+        if (playing) {
+            element.pause();
+            setPlaying(false);
+            return;
+        }
+        const source = await narrationSource(url);
+        if (element.src !== source.src) element.src = source.src;
+        try {
+            await element.play();
+            setPlaying(true);
+        } catch {
+            setNote('المتصفح منع التشغيل، اضغط تاني.');
+        }
+    };
+
+    const download = async () => {
+        setBusy(true);
+        setNote(null);
+        try {
+            await downloadNarration(url, setProgress);
+            setSaved(true);
+            setNote('اتحفظ على تليفونك، بيشتغل من غير نت.');
+        } catch {
+            setNote('التنزيل ما كملش، جرّب تاني والنت شغال.');
+        } finally {
+            setBusy(false);
+        }
+    };
+
+    const forget = async () => {
+        await removeNarration(url);
+        setSaved(false);
+        setNote('اتشال من التليفون، هيتسمع من النت.');
+    };
+
+    return (
+        <Card>
+            <CardTitle hint={`${countText(minutes, 'دقيقة')} · ${formatSize(mb * 1024 * 1024)}`}>{t('الصوت')}</CardTitle>
+            <audio ref={audio} preload="none" onEnded={() => setPlaying(false)} onPause={() => setPlaying(false)} onPlay={() => setPlaying(true)} />
+            <div className="deen-sahaba-audio">
+                <button type="button" className="deen-button" onClick={toggle}>
+                    {playing ? t('وقف') : t('اسمعه')}
+                </button>
+                {saved ? (
+                    <button type="button" className="deen-button is-quiet" onClick={forget}>
+                        {t('شيله من التليفون')}
+                    </button>
+                ) : (
+                    <button type="button" className="deen-button is-quiet" onClick={download} disabled={busy}>
+                        {busy ? `${t('بينزل')} · ${Math.round(progress * 100)}%` : t('نزّله للاستماع أوفلاين')}
+                    </button>
+                )}
+            </div>
+            <Note>
+                {saved
+                    ? t('محفوظ على تليفونك، بيتسمع من غير نت.')
+                    : t('راوي عادي بيقرا السيرة المكتوبة فوق. تقدر تنزّله مرة وتسمعه من غير نت.')}
+            </Note>
+            {note ? <Note>{note}</Note> : null}
+        </Card>
     );
 }
 
@@ -112,6 +201,14 @@ export function SahabaRead() {
             <Card>
                 <Note>{t(companion.summary)}</Note>
             </Card>
+            {companion.narration ? (
+                <NarrationPlayer
+                    url={companion.narration.url}
+                    title={companion.name}
+                    minutes={companion.narration.minutes}
+                    mb={companion.narration.mb}
+                />
+            ) : null}
 
             {companion.sections.map((section, index) => (
                 <Card key={section.title}>

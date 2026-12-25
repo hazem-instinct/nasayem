@@ -44,6 +44,7 @@ const UNIT_FORMS: Record<string, { dual: string; many: string }> = {
     'سنة': { dual: 'سنتان', many: 'سنوات' },
     'باب': { dual: 'بابان', many: 'أبواب' },
     'حديث': { dual: 'حديثان', many: 'أحاديث' },
+    'دقيقة': { dual: 'دقيقتان', many: 'دقائق' },
 };
 
 export function countText(n: number, unit: string) {
