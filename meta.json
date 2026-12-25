@@ -2077,7 +2077,7 @@
       "imports": []
     },
     "src/style.css": {
-      "bytes": 489118,
+      "bytes": 489918,
       "imports": [
         {
           "path": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.4l2.3 5.2 5.3-2.2-2.2 5.3 5.2 2.3-5.2 2.3 2.2 5.3-5.3-2.2L12 21.6l-2.3-5.2-5.3 2.2 2.2-5.3L1.4 11l5.2-2.3-2.2-5.3 5.3 2.2z' fill='none' stroke='%23b5944a' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E",
@@ -2421,10 +2421,10 @@
       },
       "bytes": 9185
     },
-    "chunk-GZ5ZVEYH.js": {
+    "chunk-PCRLE4CA.js": {
       "imports": [
         {
-          "path": "chunk-RF763SSW.js",
+          "path": "chunk-IBEMFQD2.js",
           "kind": "import-statement"
         },
         {
@@ -2872,7 +2872,7 @@
           "kind": "import-statement"
         },
         {
-          "path": "chunk-RF763SSW.js",
+          "path": "chunk-IBEMFQD2.js",
           "kind": "import-statement"
         },
         {
@@ -3040,7 +3040,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-GZ5ZVEYH.js",
+          "path": "chunk-PCRLE4CA.js",
           "kind": "dynamic-import"
         },
         {
@@ -3134,7 +3134,7 @@
       },
       "bytes": 6264
     },
-    "chunk-RF763SSW.js": {
+    "chunk-IBEMFQD2.js": {
       "imports": [
         {
           "path": "chunk-E7ON7U3H.js",
@@ -4023,10 +4023,10 @@
       ],
       "inputs": {
         "src/style.css": {
-          "bytesInOutput": 429344
+          "bytesInOutput": 429501
         }
       },
-      "bytes": 429345
+      "bytes": 429502
     }
   }
 }
