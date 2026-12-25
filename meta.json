@@ -1023,7 +1023,7 @@
       "format": "esm"
     },
     "src/data/sahaba.json": {
-      "bytes": 25737,
+      "bytes": 25736,
       "imports": []
     },
     "src/lib/sahaba.ts": {
@@ -3235,7 +3235,7 @@
       },
       "bytes": 33321
     },
-    "chunk-6LOVFBRB.js": {
+    "chunk-BOZKZA7Y.js": {
       "imports": [
         {
           "path": "chunk-WC5YJCLP.js",
@@ -3860,11 +3860,11 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-6LOVFBRB.js",
+          "path": "chunk-BOZKZA7Y.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-6LOVFBRB.js",
+          "path": "chunk-BOZKZA7Y.js",
           "kind": "dynamic-import"
         },
         {
