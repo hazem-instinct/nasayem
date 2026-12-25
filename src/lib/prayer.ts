@@ -165,7 +165,14 @@ export function nextPrayer(now: Date, coords: Coords, methodId: string, asrFacto
     const yesterdayDate = new Date(Date.UTC(today.year, today.month - 1, today.day - 1, 12));
     const tomorrowHours = prayerHours(tomorrowDate, coords, methodId, asrFactor, timeZone);
     const yesterdayHours = prayerHours(yesterdayDate, coords, methodId, asrFactor, timeZone);
-    const at = (hours: number, dayShift = 0) => zoneInstant(today.year, today.month, today.day + dayShift, hours, timeZone);
+    /* الشاشة بتقرّب الوقت لأقرب دقيقة (clockMinutes)، فالعدّاد لازم يستهدف نفس الدقيقة بالثانية،
+       وإلا يبان فرق ثانية أو ثانيتين بين الرقم الكبير والعدّاد التنازلي. */
+    const at = (hours: number, dayShift = 0) => {
+        const instant = zoneInstant(today.year, today.month, today.day + dayShift, hours, timeZone);
+        const minutes = clockMinutes(hours);
+        if (!Number.isFinite(minutes)) return instant;
+        return new Date(instant.getTime() + (minutes * 60 - hours * 3600) * 1000);
+    };
 
     const entries: { key: PrayerKey; at: Date }[] = FIVE.map((key) => ({ key, at: at(todayHours[key]) }));
 

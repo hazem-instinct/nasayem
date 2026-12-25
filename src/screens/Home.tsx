@@ -87,9 +87,11 @@ export default function Home() {
     const pad2 = (value: number) => String(value).padStart(2, '0');
     const clockSeconds = `${pad2(now.getHours())}:${pad2(now.getMinutes())}:${pad2(now.getSeconds())}`;
     const leftMs = Math.max(0, next.at.getTime() - now.getTime());
-    const leftHours = Math.floor(leftMs / 3_600_000);
-    const leftMinutes = Math.floor(leftMs / 60_000) % 60;
-    const leftSeconds = Math.floor(leftMs / 1000) % 60;
+    /* بنقرّب لفوق: الساعة اللي فوق بتقص الثانية الكسرية، فالعدّاد لازم يكمّل لنفس اللحظة بالظبط */
+    const leftTotal = Math.ceil(leftMs / 1000);
+    const leftHours = Math.floor(leftTotal / 3600);
+    const leftMinutes = Math.floor(leftTotal / 60) % 60;
+    const leftSeconds = leftTotal % 60;
     const ringText = `${pad2(leftHours)}:${pad2(leftMinutes)}:${pad2(leftSeconds)}`;
     const ringRadius = 44;
     const ringLength = 2 * Math.PI * ringRadius;
@@ -130,10 +132,6 @@ export default function Home() {
                     </svg>
                 </span>
             </Link>
-
-            {/* اسمه تحت كارت الأذكار وفوق كارت الصلاة، زي ما طلب. الاسم محفوظ في الإعدادات
-                تحت المفتاح ownerName، وقيمته الافتراضية اسمه، فبيبان من أول فتح */}
-            <p className="deen-credit">{settings.ownerName}</p>
 
             <Card className="deen-next">
                 <p className="deen-next-label">{t('الصلاة القادمة')}</p>
