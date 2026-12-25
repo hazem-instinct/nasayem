@@ -69,6 +69,7 @@ const SettingsContext = createContext<Context | null>(null);
 
 const THEME_CHOSEN = 'deen.theme.chosen.v1';
 const CITY_BACK_TO_CAIRO = 'deen.city.cairo.v1';
+const NIGHT_THEME_MIGRATED = 'deen.theme.night.v2';
 
 export function SettingsProvider({ children }: { children: React.ReactNode }) {
     const [stored, setStored, saved] = useLocalState<Partial<Settings>>('deen.settings.v1', DEFAULT_SETTINGS);
@@ -80,6 +81,21 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
             if ((stored ?? {}).theme !== 'light') setStored({ ...DEFAULT_SETTINGS, ...(stored ?? {}), theme: 'night' });
         } catch {
             /* private mode: the stored settings stay as they are */
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
+    /* «ليلي» هو الافتراضي الجديد. اللي لسه محفوظ على «كحلي غامق» (وهو الافتراضي القديم،
+       والهجرة الأولى كانت اتعلّمت قبل ما الثيم الليلي يتولد) بيتحوّل مرة واحدة،
+       واللي اختار «فاتح» أو «ليلي» بنفسه بيفضل زي ما هو. */
+    React.useEffect(() => {
+        try {
+            if (window.localStorage.getItem(NIGHT_THEME_MIGRATED) === 'true') return;
+            window.localStorage.setItem(NIGHT_THEME_MIGRATED, 'true');
+            const current = stored ?? {};
+            if (current.theme === 'light' || current.theme === 'night') return;
+            setStored({ ...DEFAULT_SETTINGS, ...current, theme: 'night' });
+        } catch {
+            /* private mode: nothing stored, so nothing to migrate */
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);

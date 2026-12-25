@@ -215,7 +215,7 @@ function Shell() {
     if (!onboarded) {
         return (
             <FileCard lang={lang} dir={dir}>
-                <div className={`deen-shell is-${settings.theme}`} data-theme={settings.theme}>
+                <div className={`deen-shell is-${settings.theme}${location.pathname === '/' ? ' is-home' : ''}`} data-theme={settings.theme}>
                     <Onboarding onDone={() => setOnboarded(true)} />
                 </div>
             </FileCard>
@@ -224,7 +224,7 @@ function Shell() {
 
     return (
         <FileCard lang={lang} dir={dir}>
-            <div className={`deen-shell is-${settings.theme}`} data-theme={settings.theme}>
+            <div className={`deen-shell is-${settings.theme}${location.pathname === '/' ? ' is-home' : ''}`} data-theme={settings.theme}>
                 <p className="deen-dhikr-strip" aria-live="off">
                     {t(DHIKR[dhikrIndex])}
                 </p>

@@ -47,13 +47,14 @@ function PrayerIcon({ which }: { which: PrayerKey }) {
 import React from 'react';
 import { Link } from '../shim';
 import { Card, CardTitle, Bar } from '../components/ui';
-import { ar, clockText, durationText, percentText } from '../lib/format';
+import { ar, clockText, durationText, gregorianText, hijriText, percentText } from '../lib/format';
 import { FIVE, METHODS, PRAYER_NAMES, nextPrayer, prayerHours, type PrayerKey } from '../lib/prayer';
 import { qiblaBearing } from '../lib/qibla';
 import { settingsZone, useSettings } from '../lib/settings';
+import { useTemperature } from '../lib/weather';
 import { CITIES } from '../data/cities';
 import { useNow } from '../lib/useNow';
-import { skyAt, type Sky } from '../lib/sky';
+import { skyAt } from '../lib/sky';
 import { todayKey, useKhatma, useTasbih, TOTAL_PAGES } from '../lib/store';
 import { LEVELS } from '../data/quiz';
 import { SITUATIONS } from '../data/situations';
@@ -61,38 +62,15 @@ import { t, t2 } from '../lib/i18n';
 import PrayerAudioCard from '../components/PrayerAudioCard';
 import KitProgress from '../components/KitProgress';
 
-function SkyOrnament({ sky }: { sky: Sky }) {
-    if (sky === 'fajr') {
-        return (
-            <svg viewBox="0 0 24 24" width="26" height="26" focusable="false">
-                <path d="M16.2 3.6a8.6 8.6 0 1 0 4.6 11.4A6.9 6.9 0 0 1 16.2 3.6z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-                <circle cx="6.6" cy="6.4" r="0.9" fill="currentColor" opacity="0.8" />
-            </svg>
-        );
-    }
-    if (sky === 'day') {
-        return (
-            <svg viewBox="0 0 24 24" width="26" height="26" focusable="false">
-                <circle cx="12" cy="12" r="4.4" fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="1.7" />
-                <path d="M12 2.6v2.6M12 18.8v2.6M2.6 12h2.6M18.8 12h2.6M5.4 5.4l1.9 1.9M16.7 16.7l1.9 1.9M18.6 5.4l-1.9 1.9M7.3 16.7l-1.9 1.9" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-            </svg>
-        );
-    }
-    if (sky === 'sunset') {
-        return (
-            <svg viewBox="0 0 24 24" width="26" height="26" focusable="false">
-                <path d="M7.4 16.2a4.6 4.6 0 0 1 9.2 0" fill="currentColor" fillOpacity="0.2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                <path d="M12 4.6v2.6M6.2 7.6l1.7 2M17.8 7.6l-1.7 2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                <path d="M2.6 16.2h18.8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-            </svg>
-        );
-    }
+/** أيقونة المسجد اللي جوه دايرة العدّاد: قبة ومنارتين، رسمناها هنا. */
+function MosqueIcon() {
     return (
-        <svg viewBox="0 0 24 24" width="26" height="26" focusable="false">
-            <circle cx="11.4" cy="12.8" r="6" fill="currentColor" fillOpacity="0.16" stroke="currentColor" strokeWidth="1.5" />
-            <circle cx="9.2" cy="10.8" r="1.4" fill="currentColor" opacity="0.4" />
-            <circle cx="13" cy="14.8" r="0.9" fill="currentColor" opacity="0.32" />
-            <path d="M17.6 5l.7 1.5 1.5.7-1.5.7-.7 1.5-.7-1.5-1.5-.7 1.5-.7z" fill="currentColor" opacity="0.85" />
+        <svg viewBox="0 0 24 24" width="21" height="21" focusable="false" aria-hidden="true">
+            <path d="M12 3.2c1.6 1.7 2.5 3 2.5 4.2H9.5c0-1.2.9-2.5 2.5-4.2z" fill="currentColor" opacity="0.85" />
+            <path d="M6.5 20.2v-8.5c0-2.5 2.5-4.5 5.5-4.5s5.5 2 5.5 4.5v8.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+            <path d="M3.7 20.2v-6.3c0-1.2.8-2.2 1.9-2.5M20.3 20.2v-6.3c0-1.2-.8-2.2-1.9-2.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+            <path d="M10.3 20.2v-3.1a1.7 1.7 0 0 1 3.4 0v3.1" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+            <path d="M2.6 20.7h18.8" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
         </svg>
     );
 }
@@ -143,23 +121,39 @@ export default function Home() {
 
     /* السما اللي فوق الصفحة بتتبع الوقت الحقيقي: فجر، نهار، مغرب، ليل */
     const sky = skyAt(now, settings, settings.method, settings.asr, settings.tz);
+    const temperature = useTemperature(settings.lat, settings.lon);
 
     return (
         <>
-            {/* ثيم ليلي: العنوان الكبير والساعة، زي الطراز اللي حازم بعته */}
-            <div className="deen-night-hero">
-                {settings.theme === 'night' ? (
-                    <span className={`deen-sky-ornament is-${sky}`} aria-hidden="true">
-                        <SkyOrnament sky={sky} />
-                    </span>
-                ) : null}
-                <h1 className="deen-night-title">{t('نسائم')}</h1>
-                <p className="deen-night-sub">{t('مواقيت الصلاة والقرآن والقبلة')}</p>
+            {/* السما بقت جوه الكارت نفسه: نجوم وقمر بالليل، وشمس بالنهار، والتاريخ والمكان
+                والحرارة تحت الساعة، بمحتوى تطبيقنا. */}
+            <div className="deen-sky-hero" data-sky={sky}>
+                {sky === 'day' || sky === 'sunset' ? (
+                    <span className="deen-sky-sun" aria-hidden="true" />
+                ) : (
+                    <span className="deen-sky-moon" aria-hidden="true" />
+                )}
+                <div className="deen-hero-body">
+                    <h1 className="deen-night-title">{t('نسائم')}</h1>
+                    <p className="deen-night-sub">{t('مواقيت الصلاة والقرآن والقبلة')}</p>
+                    <div className="deen-night-clock">
+                        <span className="deen-night-time">{ar(clockSeconds)}</span>
+                    </div>
+                    <Link to="/calendar/hijri" className="deen-hero-date">
+                        {hijriText(now)} · {gregorianText(now)}
+                    </Link>
+                    <p className="deen-hero-meta">
+                        <span className="deen-hero-place">
+                            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false">
+                                <path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15 12 21 12 21z" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+                                <circle cx="12" cy="10" r="2.4" fill="currentColor" />
+                            </svg>
+                            {settings.label}
+                        </span>
+                        {temperature !== null ? <span className="deen-hero-temp">{ar(Math.round(temperature))}°</span> : null}
+                    </p>
+                </div>
             </div>
-            <div className="deen-night-clock">
-                <span className="deen-night-time">{clockSeconds}</span>
-            </div>
-
             {/* أول فتح: حالة تنزيل المحتوى وسطر الواي فاي لازم يبانوا على الرئيسية */}
             <KitProgress />
             {/* مدخل الأذكار: حازم طلبه ١:٠٠م — «أذكار لكل حاجة وكل الأدعية» */}
@@ -178,7 +172,7 @@ export default function Home() {
                 </span>
             </Link>
 
-            <Card className="deen-next">
+            <Card className="deen-next is-gold">
                 <p className="deen-next-label">{t('الصلاة القادمة')}</p>
                 <div className="deen-next-ring-wrap">
                     <div>
@@ -206,7 +200,10 @@ export default function Home() {
                                 </linearGradient>
                             </defs>
                         </svg>
-                        <span className="deen-next-ring-text">{ringText}</span>
+                        <span className="deen-next-ring-inner">
+                            <MosqueIcon />
+                            <span className="deen-next-ring-text">{ar(ringText)}</span>
+                        </span>
                     </div>
                 </div>
                 <p className="deen-next-count">{t2('بعد', 'in')} {durationText(leftMs)}</p>
@@ -224,6 +221,10 @@ export default function Home() {
                 <p className="deen-last-third">{t('الثلث الأخير من الليل')} · {lastThirdText}</p>
                 <p className="deen-next-where">{settings.label} · {settings.cityId === 'current' ? t('بتوقيت جهازك') : t('بتوقيت المدينة')}</p>
             </Card>
+
+            {temperature !== null ? (
+                <p className="deen-weather-credit">{t2('حرارة الجو من Open-Meteo', 'Temperature from Open-Meteo')}</p>
+            ) : null}
 
             <Card className="deen-today">
                 <p className="deen-next-label">{t('ورد النهاردة')}</p>
