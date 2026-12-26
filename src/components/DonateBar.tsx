@@ -2,7 +2,7 @@ import React from 'react';
 import { DONATE } from '../data/donate';
 import { t } from '../lib/i18n';
 
-/** شريط تبرع هادي تحت الهيدر: بيفتح شيت فيه طرق التبرع، والدوس على طريقة بينسخ رقمها. */
+/** شريط دعم هادي تحت الهيدر: بيفتح شيت فيه طرق الدعم، والدوس على طريقة بينسخ رقمها. */
 export default function DonateBar() {
     const [open, setOpen] = React.useState(false);
     const [copiedId, setCopiedId] = React.useState<string | null>(null);
@@ -82,6 +82,9 @@ export default function DonateBar() {
                             </button>
                         ))}
                         <p className="deen-dnote">{t(DONATE.note)}</p>
+                        <p className="deen-dcredits">
+                            {t(DONATE.creatorLabel)}: <b>{DONATE.creator}</b>
+                        </p>
                         <button type="button" className="deen-dclose" onClick={() => setOpen(false)}>{t('إغلاق')}</button>
                     </div>
                 </div>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { DONATE } from '../data/donate';
 import { Card, CardTitle, Note } from '../components/ui';
 import { CITIES } from '../data/cities';
 import { deviceTimeZone, settingsZone, useSettings } from '../lib/settings';
@@ -222,6 +223,7 @@ export default function Settings() {
                     {t('نسائم: المصحف والصلاة والأذكار وكتب العلم، بتشتغل من غير نت بعد أول فتح.')}
                 </p>
                 <p className="deen-hadith-meta">{t('المواعيد تُحسب على جهازك من إحداثيات موقعك، فطابقها مع مسجدك.')}</p>
+                <p className="deen-hadith-meta">{t('صاحب التطبيق')}: {DONATE.creator}</p>
                 {app.ready ? (
                     <button type="button" className="deen-button" onClick={app.reload}>
                         {t('في تحديث جديد — حدّث')}
