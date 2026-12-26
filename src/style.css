@@ -4726,6 +4726,18 @@ html[data-theme='dark'] {
     display: inline;
 }
 
+/* The print leaves a hair of air between the page's first two words. At our fit size the
+   calligrapher's own gap rounds away on the phone and the two words touch, which is what
+   حازم saw on every page, so the first word of the page keeps a fixed hair of space. */
+.deen-leaf.is-printed .deen-plines.is-glyph .qcf-word.is-page-start {
+    margin-inline-end: 2px;
+}
+
+/* the same hair on the basmala, which is the first line of every page that opens a surah */
+.deen-leaf.is-printed .deen-leaf-basmala {
+    word-spacing: 1.2px;
+}
+
 .deen-leaf.is-printed .qcf-word.is-current {
     color: #1f4f8f;
 }

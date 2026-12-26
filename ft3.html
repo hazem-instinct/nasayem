@@ -1,0 +1,12 @@
+<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>
+@font-face{font-family:QCF-P9;src:url(https://static.qurancdn.com/fonts/quran/hafs/v2/woff2/p9.woff2) format('woff2');font-display:block}
+body{margin:0;background:#f7ecc9;color:#111}
+.l{font-family:QCF-P9;white-space:nowrap;direction:rtl;text-align:right;padding:0 2px}
+</style></head><body><div class="l" id="a"></div>
+<script>
+const q=new URLSearchParams(location.search);
+const size=q.get('size')||'22px', lh=q.get('lh')||'41px';
+const el=document.getElementById('a'); el.style.fontSize=size; el.style.lineHeight=lh;
+const codes=JSON.parse(decodeURIComponent(q.get('codes')||'[]'));
+el.innerHTML=codes.map(c=>'<span>'+c+'</span>').join('');
+</script></body></html>

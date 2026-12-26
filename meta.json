@@ -1384,7 +1384,7 @@
       "format": "esm"
     },
     "src/screens/Mushaf.tsx": {
-      "bytes": 109065,
+      "bytes": 109971,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -2569,7 +2569,7 @@
       "imports": []
     },
     "src/style.css": {
-      "bytes": 521042,
+      "bytes": 521580,
       "imports": [
         {
           "path": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.4l2.3 5.2 5.3-2.2-2.2 5.3 5.2 2.3-5.2 2.3 2.2 5.3-5.3-2.2L12 21.6l-2.3-5.2-5.3 2.2 2.2-5.3L1.4 11l5.2-2.3-2.2-5.3 5.3 2.2z' fill='none' stroke='%23b5944a' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E",
@@ -3470,7 +3470,7 @@
       },
       "bytes": 4105
     },
-    "chunk-K3B6AHKW.js": {
+    "chunk-EFHQIKGB.js": {
       "imports": [
         {
           "path": "chunk-VZNKFL6L.js",
@@ -3533,7 +3533,7 @@
       "entryPoint": "src/screens/Mushaf.tsx",
       "inputs": {
         "src/screens/Mushaf.tsx": {
-          "bytesInOutput": 56101
+          "bytesInOutput": 56264
         },
         "src/data/quranPages.json": {
           "bytesInOutput": 4652
@@ -3557,7 +3557,7 @@
           "bytesInOutput": 1634
         }
       },
-      "bytes": 6126402
+      "bytes": 6126565
     },
     "chunk-Q7MMDV5R.js": {
       "imports": [
@@ -3969,7 +3969,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-K3B6AHKW.js",
+          "path": "chunk-EFHQIKGB.js",
           "kind": "dynamic-import"
         },
         {
@@ -3981,11 +3981,11 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-K3B6AHKW.js",
+          "path": "chunk-EFHQIKGB.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-K3B6AHKW.js",
+          "path": "chunk-EFHQIKGB.js",
           "kind": "dynamic-import"
         },
         {
@@ -4971,10 +4971,10 @@
       ],
       "inputs": {
         "src/style.css": {
-          "bytesInOutput": 453560
+          "bytesInOutput": 453710
         }
       },
-      "bytes": 453561
+      "bytes": 453711
     }
   }
 }

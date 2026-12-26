@@ -1257,13 +1257,24 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
         const beforeLine = container.style.lineHeight;
         container.style.fontSize = '100px';
         let widest = 0;
-        for (const line of lines) widest = Math.max(widest, line.scrollWidth);
+        let widestGap = 0;
+        for (const line of lines) {
+            /* the hair of air the page's first word keeps is a fixed number of pixels, so it does
+               not grow with the type and scrollWidth leaves it out: it comes off the room instead */
+            const mark = line.querySelector<HTMLElement>('.qcf-word.is-page-start');
+            const gap = mark ? parseFloat(getComputedStyle(mark).marginInlineEnd) || 0 : 0;
+            const w = line.scrollWidth;
+            if (w > widest) {
+                widest = w;
+                widestGap = gap;
+            }
+        }
         if (!widest) {
             container.style.fontSize = beforeSize;
             return;
         }
         let step = contentHeight / lines.length;
-        let size = (contentWidth / widest) * 100;
+        let size = ((contentWidth - widestGap) / widest) * 100;
         container.style.fontSize = `${size}px`;
         container.style.lineHeight = `${step}px`;
         /* the print fills the leaf's width and still fits fifteen lines: if the lines come out taller
@@ -1533,6 +1544,9 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
            actually changes, not to every line that happens to start with a word of ayah 1, which
            is what doubled «سورة الكهف» and its basmala on page 293 (18:1 runs over two lines). */
         let previousLineSurah = 0;
+        /* the print leaves a hair of air after the page's first word; at our fit size the
+           calligrapher's own gap collapses to nothing and the first two words touch */
+        let markedPageStart = false;
         coded.forEach((line, lineIndex) => {
             if (fatihaBasmala && lineIndex === 0) return;
             /* a surah that opens in the middle of the page takes its name and its basmala with it,
@@ -1568,10 +1582,12 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
                     {line.map(([code, verseKey, isEnd, isAllah], wordIndex) => {
                         const [gs, ga] = verseKey.split(':').map(Number);
                         const current = spot.s === gs && spot.a === ga;
+                        const pageStart = !markedPageStart;
+                        if (pageStart) markedPageStart = true;
                         return (
                             <span
                                 key={`g-${lineIndex}-${wordIndex}`}
-                                className={`qcf-word${isEnd ? ' is-end' : ''}${isAllah ? ' is-allah' : ''}${current ? ' is-current' : ''}`}
+                                className={`qcf-word${isEnd ? ' is-end' : ''}${isAllah ? ' is-allah' : ''}${current ? ' is-current' : ''}${pageStart ? ' is-page-start' : ''}`}
                                 data-verse={verseKey}
                             >
                                 {code}
