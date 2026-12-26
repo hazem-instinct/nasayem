@@ -148,6 +148,11 @@
       ],
       "format": "esm"
     },
+    "src/lib/installCount.ts": {
+      "bytes": 3231,
+      "imports": [],
+      "format": "esm"
+    },
     "src/data/cities.ts": {
       "bytes": 5093,
       "imports": [],
@@ -2313,12 +2318,17 @@
       "format": "esm"
     },
     "src/App.tsx": {
-      "bytes": 23044,
+      "bytes": 23500,
       "imports": [
         {
           "path": "node_modules/react/index.js",
           "kind": "import-statement",
           "original": "react"
+        },
+        {
+          "path": "src/lib/installCount.ts",
+          "kind": "import-statement",
+          "original": "./lib/installCount"
         },
         {
           "path": "src/shim.tsx",
@@ -2886,10 +2896,10 @@
       },
       "bytes": 9185
     },
-    "chunk-NAKXO6L2.js": {
+    "chunk-3VE5CVFD.js": {
       "imports": [
         {
-          "path": "chunk-W7L54AHU.js",
+          "path": "chunk-WX6SHRDN.js",
           "kind": "import-statement"
         },
         {
@@ -3975,7 +3985,7 @@
     "main.js": {
       "imports": [
         {
-          "path": "chunk-W7L54AHU.js",
+          "path": "chunk-WX6SHRDN.js",
           "kind": "import-statement"
         },
         {
@@ -4187,7 +4197,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-NAKXO6L2.js",
+          "path": "chunk-3VE5CVFD.js",
           "kind": "dynamic-import"
         },
         {
@@ -4210,7 +4220,10 @@
           "bytesInOutput": 519
         },
         "src/App.tsx": {
-          "bytesInOutput": 18053
+          "bytesInOutput": 18153
+        },
+        "src/lib/installCount.ts": {
+          "bytesInOutput": 930
         },
         "src/lib/sky.ts": {
           "bytesInOutput": 522
@@ -4249,9 +4262,9 @@
           "bytesInOutput": 0
         }
       },
-      "bytes": 57094
+      "bytes": 58124
     },
-    "chunk-W7L54AHU.js": {
+    "chunk-WX6SHRDN.js": {
       "imports": [
         {
           "path": "chunk-E7ON7U3H.js",

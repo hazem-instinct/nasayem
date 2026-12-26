@@ -1,4 +1,5 @@
 import React, { Suspense, lazy, useEffect } from 'react';
+import { countInstall } from './lib/installCount';
 import { FileCard, Link, NavLink, Route, Routes } from './shim';
 import { useLocation } from 'react-router-dom';
 import { SettingsProvider, useSettings } from './lib/settings';
@@ -245,6 +246,15 @@ function Shell() {
     /* السما بتتغير مع الوقت الحقيقي: فجر، نهار، مغرب، ليل — من مواقيتنا المحسوبة.
        now بيتحدّث كل دقيقة، فالحالة بتتقلب لوحدها أول ما يدخل وقت صلاة. */
     const sky = skyAt(now, settings, settings.method, settings.asr, settings.tz);
+
+    /* عدّاد «عدد الناس»: مرة واحدة من كل جهاز، بعد ما الشاشة تظهر، وفي الخلفية.
+       لو الخدمة وقعت مفيش أي أثر على المستخدم. */
+    useEffect(() => {
+        const timer = window.setTimeout(() => {
+            void countInstall();
+        }, 2500);
+        return () => window.clearTimeout(timer);
+    }, []);
 
     useEffect(() => {
         document.documentElement.lang = lang;
