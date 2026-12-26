@@ -45,6 +45,7 @@ function PrayerIcon({ which }: { which: PrayerKey }) {
 }
 
 import React from 'react';
+import { DONATE } from '../data/donate';
 import { Link } from '../shim';
 import { Card, CardTitle, Bar } from '../components/ui';
 import { ar, clockText, durationText, gregorianText, hijriText, percentText } from '../lib/format';
@@ -180,6 +181,11 @@ export default function Home() {
                     </svg>
                 </span>
             </Link>
+
+            {/* اسم المبدع: حازم طلبه ٩:١٢م — سطر واضح لوحده تحت الأذكار */}
+            <p className="deen-maker">
+                {t('من صنع')} <b>{DONATE.creator}</b>
+            </p>
 
             <Card className="deen-next is-gold">
                 <p className="deen-next-label">{t('الصلاة القادمة')}</p>

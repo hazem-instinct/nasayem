@@ -249,6 +249,11 @@
       ],
       "format": "esm"
     },
+    "src/data/donate.ts": {
+      "bytes": 753,
+      "imports": [],
+      "format": "esm"
+    },
     "src/components/ui.tsx": {
       "bytes": 2687,
       "imports": [
@@ -529,11 +534,6 @@
       ],
       "format": "esm"
     },
-    "src/data/donate.ts": {
-      "bytes": 753,
-      "imports": [],
-      "format": "esm"
-    },
     "src/components/DonateBar.tsx": {
       "bytes": 4176,
       "imports": [
@@ -556,12 +556,17 @@
       "format": "esm"
     },
     "src/screens/Home.tsx": {
-      "bytes": 21011,
+      "bytes": 21290,
       "imports": [
         {
           "path": "node_modules/react/index.js",
           "kind": "import-statement",
           "original": "react"
+        },
+        {
+          "path": "src/data/donate.ts",
+          "kind": "import-statement",
+          "original": "../data/donate"
         },
         {
           "path": "src/shim.tsx",
@@ -2608,7 +2613,7 @@
       "imports": []
     },
     "src/style.css": {
-      "bytes": 518688,
+      "bytes": 519007,
       "imports": [
         {
           "path": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.4l2.3 5.2 5.3-2.2-2.2 5.3 5.2 2.3-5.2 2.3 2.2 5.3-5.3-2.2L12 21.6l-2.3-5.2-5.3 2.2 2.2-5.3L1.4 11l5.2-2.3-2.2-5.3 5.3 2.2z' fill='none' stroke='%23b5944a' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E",
@@ -2901,10 +2906,10 @@
       },
       "bytes": 9185
     },
-    "chunk-YBI24X3M.js": {
+    "chunk-TFCA2KVG.js": {
       "imports": [
         {
-          "path": "chunk-FSCBV7UP.js",
+          "path": "chunk-PTLMLKQP.js",
           "kind": "import-statement"
         },
         {
@@ -3990,7 +3995,7 @@
     "main.js": {
       "imports": [
         {
-          "path": "chunk-FSCBV7UP.js",
+          "path": "chunk-PTLMLKQP.js",
           "kind": "import-statement"
         },
         {
@@ -4202,7 +4207,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-YBI24X3M.js",
+          "path": "chunk-TFCA2KVG.js",
           "kind": "dynamic-import"
         },
         {
@@ -4237,7 +4242,7 @@
           "bytesInOutput": 3163
         },
         "src/screens/Home.tsx": {
-          "bytesInOutput": 15327
+          "bytesInOutput": 15466
         },
         "src/lib/weather.ts": {
           "bytesInOutput": 1253
@@ -4264,9 +4269,9 @@
           "bytesInOutput": 0
         }
       },
-      "bytes": 57656
+      "bytes": 57790
     },
-    "chunk-FSCBV7UP.js": {
+    "chunk-PTLMLKQP.js": {
       "imports": [
         {
           "path": "chunk-E7ON7U3H.js",
@@ -5102,10 +5107,10 @@
       ],
       "inputs": {
         "src/style.css": {
-          "bytesInOutput": 451527
+          "bytesInOutput": 451677
         }
       },
-      "bytes": 451528
+      "bytes": 451678
     }
   }
 }
