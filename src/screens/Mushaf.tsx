@@ -1045,6 +1045,22 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
     };
 
     // a rosette tap in تسميع mode plays that one ayah, without starting the page
+    /* أقرب حل لو ملف الكلمة مش متاح (نت قاطع والكلمة مش متنزّلة): بنشغّل الآية من أولها،
+       من غير أي رسالة خطأ */
+    const playAyahQuiet = React.useCallback(
+        async (s: number, a: number) => {
+            try {
+                const url = await loadAyah(reciterById(reciter.id).folder, s, a);
+                if (!audio.current) audio.current = new Audio();
+                audio.current.src = url;
+                await audio.current.play();
+            } catch {
+                /* ساكت: التسميع بيكمل عادي */
+            }
+        },
+        [reciter],
+    );
+
     const playOne = async (s: number, a: number, reciterId: string = reciter.id) => {
         setError(null);
         playingRef.current = false;
@@ -1482,7 +1498,9 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
         if (playedWrong.current.has(key)) return;
         playedWrong.current.add(key);
         /* الكلمة اتسمعت غلط: صوت الشيخ عليها لوحدها فورًا */
-        void playWordAudio(latest.s, latest.a, latest.i);
+        void playWordAudio(latest.s, latest.a, latest.i).then((ok) => {
+            if (!ok) void playAyahQuiet(latest.s, latest.a);
+        });
     }, [liveFlat, hifz]);
 
     /* five seconds of silence is not the end of the recitation: show the three words that are
@@ -1492,7 +1510,10 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
         if (recorderListen.hintDue) {
             /* وقف؟ بنشغّل صوت الكلمة اللي عليها الدور نفسها، مش بنكتب أول ٣ كلمات */
             const due = liveFlat?.find((word) => word.state === 'next');
-            if (due) void playWordAudio(due.s, due.a, due.i);
+            if (due)
+                void playWordAudio(due.s, due.a, due.i).then((ok) => {
+                    if (!ok) void playAyahQuiet(due.s, due.a);
+                });
             setHifzNote(t('واقف شوية؟ اسمع الكلمة اللي عليها الدور'));
             recorderListen.clearHint();
             return;
