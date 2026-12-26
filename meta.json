@@ -478,8 +478,13 @@
       ],
       "format": "esm"
     },
+    "src/lib/wirdCrowd.ts": {
+      "bytes": 1771,
+      "imports": [],
+      "format": "esm"
+    },
     "src/components/WirdCard.tsx": {
-      "bytes": 11740,
+      "bytes": 12571,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -510,6 +515,11 @@
           "path": "src/data/wirds.ts",
           "kind": "import-statement",
           "original": "../data/wirds"
+        },
+        {
+          "path": "src/lib/wirdCrowd.ts",
+          "kind": "import-statement",
+          "original": "../lib/wirdCrowd"
         }
       ],
       "format": "esm"
@@ -2507,7 +2517,7 @@
       "imports": []
     },
     "src/style.css": {
-      "bytes": 518284,
+      "bytes": 518577,
       "imports": [
         {
           "path": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.4l2.3 5.2 5.3-2.2-2.2 5.3 5.2 2.3-5.2 2.3 2.2 5.3-5.3-2.2L12 21.6l-2.3-5.2-5.3 2.2 2.2-5.3L1.4 11l5.2-2.3-2.2-5.3 5.3 2.2z' fill='none' stroke='%23b5944a' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E",
@@ -2753,10 +2763,10 @@
       },
       "bytes": 9185
     },
-    "chunk-36E2JFAC.js": {
+    "chunk-O5BGMTUX.js": {
       "imports": [
         {
-          "path": "chunk-4KJZHTGF.js",
+          "path": "chunk-32EOMVSG.js",
           "kind": "import-statement"
         },
         {
@@ -3795,7 +3805,7 @@
     "main.js": {
       "imports": [
         {
-          "path": "chunk-4KJZHTGF.js",
+          "path": "chunk-32EOMVSG.js",
           "kind": "import-statement"
         },
         {
@@ -3827,7 +3837,7 @@
           "kind": "import-statement"
         },
         {
-          "path": "chunk-B5OBUQMB.js",
+          "path": "chunk-JE5W3OSQ.js",
           "kind": "import-statement"
         },
         {
@@ -3867,7 +3877,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-KT2HGBGL.js",
+          "path": "chunk-Z6WDLKPA.js",
           "kind": "dynamic-import"
         },
         {
@@ -3999,7 +4009,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-36E2JFAC.js",
+          "path": "chunk-O5BGMTUX.js",
           "kind": "dynamic-import"
         },
         {
@@ -4063,7 +4073,7 @@
       },
       "bytes": 56788
     },
-    "chunk-4KJZHTGF.js": {
+    "chunk-32EOMVSG.js": {
       "imports": [
         {
           "path": "chunk-E7ON7U3H.js",
@@ -4363,10 +4373,10 @@
       },
       "bytes": 963
     },
-    "chunk-KT2HGBGL.js": {
+    "chunk-Z6WDLKPA.js": {
       "imports": [
         {
-          "path": "chunk-B5OBUQMB.js",
+          "path": "chunk-JE5W3OSQ.js",
           "kind": "import-statement"
         },
         {
@@ -4413,7 +4423,7 @@
       },
       "bytes": 3223
     },
-    "chunk-B5OBUQMB.js": {
+    "chunk-JE5W3OSQ.js": {
       "imports": [
         {
           "path": "chunk-OY7GA557.js",
@@ -4462,10 +4472,13 @@
           "bytesInOutput": 2753
         },
         "src/components/WirdCard.tsx": {
-          "bytesInOutput": 8636
+          "bytesInOutput": 9005
+        },
+        "src/lib/wirdCrowd.ts": {
+          "bytesInOutput": 473
         }
       },
-      "bytes": 25121
+      "bytes": 25963
     },
     "chunk-OY7GA557.js": {
       "imports": [],
@@ -4892,10 +4905,10 @@
       ],
       "inputs": {
         "src/style.css": {
-          "bytesInOutput": 451317
+          "bytesInOutput": 451431
         }
       },
-      "bytes": 451318
+      "bytes": 451432
     }
   }
 }

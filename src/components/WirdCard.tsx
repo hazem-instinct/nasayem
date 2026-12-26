@@ -4,6 +4,7 @@ import { Card } from './ui';
 import { ar, clockText, countText, durationText } from '../lib/format';
 import { t, t2 } from '../lib/i18n';
 import { wirdLineFor, wirdTarget, type Wird } from '../data/wirds';
+import { crowdFinish } from '../lib/wirdCrowd';
 import type { useWird } from '../lib/wird';
 
 type BlockProps = {
@@ -125,6 +126,21 @@ export function WirdBlock({ wird, parts, done, phase, onAdd, onFinish, onReset, 
 export default function WirdCard({ wird, compact = false }: { wird: ReturnType<typeof useWird>; compact?: boolean }) {
     const { wirds, progress, doneCount, allDone, phase, fajr, maghrib, maghribLeftMs, streak, dayKey, add, finish, reset } = wird;
     const line = wirdLineFor(dayKey);
+    /* العدّاد الجماعي: بيتسجّل مرة واحدة في اليوم من الجهاز، ولو الخدمة وقعت بيفضل مخفي */
+    const [crowd, setCrowd] = React.useState<number | null>(null);
+    React.useEffect(() => {
+        if (!allDone) {
+            setCrowd(null);
+            return undefined;
+        }
+        let alive = true;
+        void crowdFinish(dayKey).then((value) => {
+            if (alive) setCrowd(value);
+        });
+        return () => {
+            alive = false;
+        };
+    }, [allDone, dayKey]);
     const primary = { wird: wirds[0], parts: progress[0]?.parts ?? [], done: progress[0]?.done ?? false };
     const extras = wirds.slice(1).map((item, index) => ({ wird: item, parts: progress[index + 1]?.parts ?? [], done: progress[index + 1]?.done ?? false }));
     const streakText =
@@ -186,6 +202,9 @@ export default function WirdCard({ wird, compact = false }: { wird: ReturnType<t
                     </span>
                     <p className="deen-wird-accepted-text">{t('ربنا يتقبل')}</p>
                     <p className="deen-wird-accepted-sub">{t('خلصت ورد النهاردة قبل المغرب ✓')}</p>
+                    {crowd !== null ? (
+                        <p className="deen-wird-crowd">{t2(`كام واحد خلّص النهاردة: ${ar(crowd)}`, `${crowd} finished today`)}</p>
+                    ) : null}
                 </div>
             ) : null}
 

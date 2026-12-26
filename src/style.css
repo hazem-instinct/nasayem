@@ -7258,6 +7258,15 @@ html[data-theme='night'] body {
 .deen-wird-tick { display: inline-grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; color: #12301a; background: linear-gradient(160deg, #d7f0c9, #8fc98a); }
 .deen-wird-accepted-text { margin: 8px 0 2px; font-size: 21px; font-weight: 800; color: #e6f4dd; }
 .deen-wird-accepted-sub { margin: 0; font-size: 12px; color: #b7cbb4; }
+
+/* العدّاد الجماعي تحت «ربنا يتقبل»: رقم صغير هادي، وبيختفي لو الخدمة مش راجعة */
+.deen-wird-crowd {
+    margin: 6px 0 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--deen-muted, #7a6a4f);
+    text-align: center;
+}
 .deen-wird-line { margin: 14px 0 2px; padding-top: 10px; border-top: 1px solid rgba(217, 180, 95, 0.16); font-size: 12.5px; line-height: 1.85; color: #d9c091; text-align: center; }
 .deen-wird-line-src { margin: 0; text-align: center; font-size: 11px; color: #93a3b8; }
 .deen-wird-home .deen-wird-title { font-size: 26px; margin: 4px 0 0; }
