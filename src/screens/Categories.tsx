@@ -200,6 +200,7 @@ const TILES: Tile[] = [
     { to: '/tasbih', name: 'التسبيح', hint: 'عدّاد الأذكار', icon: 'tasbih' },
     { to: '/prophets', name: 'قصص الأنبياء', hint: '٢٥ نبيًا بنص وصوت', icon: 'prophets' },
     { to: '/sahaba', name: 'سيرة الصحابة', hint: 'الخلفاء وبلال بمصادرهم', icon: 'sahaba' },
+    { to: '/mawaiz', name: 'المواعظ', hint: '١٢ موعظة بنص وصوت', icon: 'sahaba' },
     { to: '/hadith', name: 'الأحاديث', hint: 'سبعة كتب', icon: 'hadith' },
     { to: '/library', name: 'المكتبة', hint: 'تفسير وكتب', icon: 'library' },
     { to: '/qibla', name: 'القبلة', hint: 'اتجاه الكعبة', icon: 'qibla' },

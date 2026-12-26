@@ -9,7 +9,7 @@ import { downloadNarration, isStored, narrationSource, removeNarration, storedBy
 
 /** غلاف منظر: سماء وأرض ونخيل وقباب، مرسوم في الكود لكل صحابي بلونه.
  *  مفيش صور أشخاص ولا صور من الإنترنت، فمفيش أي حقوق على حد. */
-function Cover({ palette, tall }: { palette: Companion['palette']; tall?: boolean }) {
+export function Cover({ palette, tall }: { palette: Companion['palette']; tall?: boolean }) {
     const sky: Record<Companion['palette'], [string, string, string]> = {
         dawn: ['#2a1c3d', '#8c4a5b', '#e0a06a'],
         noon: ['#12324a', '#1f6d7a', '#c9d9a8'],
@@ -61,7 +61,7 @@ function Cover({ palette, tall }: { palette: Companion['palette']; tall?: boolea
 
 /** مشغل صوت الراوي: بيشتغل من الملف المحفوظ على الجهاز لو موجود،
  *  وفيه زرار تنزيل للاستماع من غير نت. */
-function NarrationPlayer({ url, mb, seconds }: { url: string; mb: number; seconds: number }) {
+export function NarrationPlayer({ url, mb, seconds }: { url: string; mb: number; seconds: number }) {
     const audio = React.useRef<HTMLAudioElement | null>(null);
     const [playing, setPlaying] = React.useState(false);
     const [saved, setSaved] = React.useState(false);

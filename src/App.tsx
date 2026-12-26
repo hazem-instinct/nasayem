@@ -22,6 +22,8 @@ const Radio = lazy(() => import('./screens/Radio'));
 const Names = lazy(() => import('./screens/Names'));
 const SahabaList = lazy(() => import('./screens/Sahaba'));
 const SahabaRead = lazy(() => import('./screens/Sahaba').then((mod) => ({ default: mod.SahabaRead })));
+const MawaizList = lazy(() => import('./screens/Mawaiz'));
+const MawaizRead = lazy(() => import('./screens/Mawaiz').then((mod) => ({ default: mod.MawaizRead })));
 const Qibla = lazy(() => import('./screens/Qibla'));
 const Tasbih = lazy(() => import('./screens/Tasbih'));
 const KhatmaReader = lazy(() => import('./screens/Mushaf').then((mod) => ({ default: mod.KhatmaReader })));
@@ -328,6 +330,8 @@ function Shell() {
                             <Route path="/prophets/:id" element={<ProphetRead />} />
                             <Route path="/sahaba" element={<SahabaList />} />
                             <Route path="/sahaba/:id" element={<SahabaRead />} />
+                            <Route path="/mawaiz" element={<MawaizList />} />
+                            <Route path="/mawaiz/:id" element={<MawaizRead />} />
                             <Route path="/library" element={<LibraryList />} />
                             <Route path="/library/:id" element={<LibraryBook />} />
                             <Route path="/library/:id/:surah" element={<LibraryRead />} />
