@@ -212,7 +212,7 @@ export default function Settings() {
             <Card>
                 <CardTitle>{t('تطبيق أندرويد')}</CardTitle>
                 <Note>{t('نسائم كتطبيق أندرويد: ودجت المواقيت على الشاشة. أول فتح محتاج نت، وبعد كده بيشتغل على المحتوى اللي اتحمّل.')}</Note>
-                <a href="https://github.com/hazem-instinct/hazem-instinct.github.io/releases/download/v2.7.0/nasayem-34.apk" className="deen-button" download>
+                <a href="https://github.com/hazem-instinct/hazem-instinct.github.io/releases/download/v2.8.2/nasayem-37.apk" className="deen-button" download>
                     {t('نزّل التطبيق')}
                 </a>
             </Card>
