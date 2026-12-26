@@ -1,7 +1,6 @@
 import React from 'react';
 import { t } from '../lib/i18n';
 import { useSettings, deviceTimeZone } from '../lib/settings';
-import { writeName } from '../lib/name';
 
 type Props = { onDone: () => void };
 
@@ -10,8 +9,7 @@ type Props = { onDone: () => void };
  *  just come from the chosen city instead of the device. */
 export default function Onboarding({ onDone }: Props) {
     const { update } = useSettings();
-    const [step, setStep] = React.useState(-1);
-    const [name, setName] = React.useState('');
+    const [step, setStep] = React.useState(0);
     const [where, setWhere] = React.useState<'idle' | 'asking' | 'ok' | 'no'>('idle');
     const [alerts, setAlerts] = React.useState<'idle' | 'asking' | 'ok' | 'no'>('idle');
 
@@ -64,49 +62,6 @@ export default function Onboarding({ onDone }: Props) {
         }
         onDone();
     };
-
-    if (step === -1) {
-        const next = () => {
-            writeName(name);
-            setStep(0);
-        };
-        const skip = () => {
-            writeName('');
-            setStep(0);
-        };
-        return (
-            <div className="deen-welcome is-name" dir="rtl">
-                <div className="deen-welcome-mark" aria-hidden="true">
-                    <svg viewBox="0 0 100 100" width="56" height="56" focusable="false">
-                        <path d="M50 12a30 30 0 1 0 22 50 24 24 0 0 1-22-50z" fill="none" stroke="currentColor" strokeWidth="4" strokeLinejoin="round" opacity="0.8" />
-                        <path d="M62 20l1.8 3.8L68 25.6l-4.2 1.8L62 31.2l-1.8-3.8L56 25.6l4.2-1.8z" fill="currentColor" opacity="0.75" />
-                    </svg>
-                </div>
-                <p className="deen-welcome-name">نسائم</p>
-                <p className="deen-welcome-title">{t('إيه اسمك؟')}</p>
-                <p className="deen-welcome-lead">{t('الاسم بيفضل على تليفونك بس. مفيش حساب، ولا إيميل، ولا أي حاجة بتتبعت.')}</p>
-                <input
-                    className="deen-name-input"
-                    type="text"
-                    value={name}
-                    maxLength={24}
-                    autoComplete="off"
-                    placeholder={t('اكتب اسمك')}
-                    aria-label={t('اسمك')}
-                    onChange={(e) => setName(e.target.value)}
-                    onKeyDown={(e) => {
-                        if (e.key === 'Enter') next();
-                    }}
-                />
-                <button type="button" className="deen-welcome-next" onClick={next}>
-                    {t('التالي')}
-                </button>
-                <button type="button" className="deen-welcome-skip" onClick={skip}>
-                    {t('تخطي')}
-                </button>
-            </div>
-        );
-    }
 
     if (step === 0) {
         return (

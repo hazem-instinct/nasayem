@@ -7,7 +7,6 @@ import { setLang, t, isEnglish } from './lib/i18n';
 import { useNow } from './lib/useNow';
 import { skyAt } from './lib/sky';
 import { APP_VERSION, useAppUpdate } from './lib/updates';
-import Guide from './components/Guide';
 import { repairStorage } from './lib/repair';
 import Home from './screens/Home';
 
@@ -358,8 +357,6 @@ function Shell() {
                         </button>
                     </div>
                 ) : null}
-
-                <Guide />
 
                 <footer className="deen-foot">
                     <p>{t('المواعيد تُحسب على جهازك من إحداثيات موقعك، فطابقها مع مسجدك.')}</p>
