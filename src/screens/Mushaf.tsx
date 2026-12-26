@@ -13,6 +13,7 @@ import QURAN_LINES_RAW from '../data/quranLines.json';
 import QURAN_CODES_RAW from '../data/quranCodes.json';
 import { ensureQcfFont, prefetchQcfFonts, qcfFamily } from '../lib/qcfFont';
 import { checkRecitation, tokenize, useListen, useMicLevel, wordsMatch, type CheckResult } from '../lib/recite';
+import { playWordAudio, stopWordAudio } from '../lib/wordAudio';
 import { useAudioListen } from '../lib/reciteAudio';
 import { mapWords, useLocalReciter } from '../lib/asr';
 import { t } from '../lib/i18n';
@@ -1370,20 +1371,7 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
         if (recorderListen.state.status === 'failed') setRecorderBroken(true);
     }, [recorderListen.state]);
 
-    /* five seconds of silence is not the end of the recitation: show the three words that are
-       due, once, and take the line away as soon as he speaks again */
-    useEffect(() => {
-        if (recorderBroken) return;
-        if (recorderListen.hintDue) {
-            const first = verses[0];
-            if (!first) return;
-            const words = plainVerse(first.s, first.a).split(/\s+/).filter(Boolean).slice(0, 3).join(' ');
-            setHifzNote(`${t('واقف شوية؟ أول ٣ كلمات')}: ${words}`);
-            recorderListen.clearHint();
-            return;
-        }
-        if (recorderListen.silentMs === 0) setHifzNote((note) => (note && note.startsWith(t('واقف شوية؟ أول ٣ كلمات')) ? null : note));
-    }, [recorderListen.hintDue, recorderListen.silentMs, recorderBroken, verses]);
+
 
     // the listening session ends: compare what he recited with the ayat on this page
     useEffect(() => {
@@ -1466,6 +1454,51 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
         let cursor = 0;
         return perVerse.map((words) => words.map((word) => ({ text: word.text, state: states[cursor++] })));
     }, [hifz, hifzVerses, listen.state]);
+
+    /* الكلمات كلها في سطر واحد بالترتيب، عشان نعرف الكلمة اللي عليها الدور والكلمة الغلط
+       ونشغّل صوت الشيخ على الكلمة دي لوحدها */
+    const liveFlat = useMemo(() => {
+        if (!liveByVerse) return null;
+        const out: { s: number; a: number; i: number; state: string }[] = [];
+        hifzVerses.forEach((verse, index) => {
+            const words = liveByVerse[index] ?? [];
+            words.forEach((word, i) => out.push({ s: verse.s, a: verse.a, i, state: word.state }));
+        });
+        return out;
+    }, [liveByVerse, hifzVerses]);
+
+    const playedWrong = React.useRef(new Set<string>());
+    React.useEffect(() => {
+        if (!hifz || hifz.phase !== 'listening') {
+            playedWrong.current.clear();
+            stopWordAudio();
+            return;
+        }
+        if (!liveFlat) return;
+        let latest: { s: number; a: number; i: number } | null = null;
+        for (const word of liveFlat) if (word.state === 'wrong') latest = word;
+        if (!latest) return;
+        const key = `${latest.s}:${latest.a}:${latest.i}`;
+        if (playedWrong.current.has(key)) return;
+        playedWrong.current.add(key);
+        /* الكلمة اتسمعت غلط: صوت الشيخ عليها لوحدها فورًا */
+        void playWordAudio(latest.s, latest.a, latest.i);
+    }, [liveFlat, hifz]);
+
+    /* five seconds of silence is not the end of the recitation: show the three words that are
+       due, once, and take the line away as soon as he speaks again */
+    useEffect(() => {
+        if (recorderBroken) return;
+        if (recorderListen.hintDue) {
+            /* وقف؟ بنشغّل صوت الكلمة اللي عليها الدور نفسها، مش بنكتب أول ٣ كلمات */
+            const due = liveFlat?.find((word) => word.state === 'next');
+            if (due) void playWordAudio(due.s, due.a, due.i);
+            setHifzNote(t('واقف شوية؟ اسمع الكلمة اللي عليها الدور'));
+            recorderListen.clearHint();
+            return;
+        }
+        if (recorderListen.silentMs === 0) setHifzNote((note) => (note && note.startsWith(t('واقف شوية؟')) ? null : note));
+    }, [recorderListen.hintDue, recorderListen.silentMs, recorderBroken, verses, liveFlat]);
 
     const reciteStats = useMemo(() => {
         const total = hifzVerses.reduce((count, verse) => count + tokenize(plainVerse(verse.s, verse.a)).length, 0);

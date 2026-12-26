@@ -1304,6 +1304,11 @@
       ],
       "format": "esm"
     },
+    "src/lib/wordAudio.ts": {
+      "bytes": 4262,
+      "imports": [],
+      "format": "esm"
+    },
     "src/lib/reciteAudio.ts": {
       "bytes": 9055,
       "imports": [
@@ -1347,7 +1352,7 @@
       "format": "esm"
     },
     "src/screens/Mushaf.tsx": {
-      "bytes": 109971,
+      "bytes": 111583,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -1423,6 +1428,11 @@
           "path": "src/lib/recite.ts",
           "kind": "import-statement",
           "original": "../lib/recite"
+        },
+        {
+          "path": "src/lib/wordAudio.ts",
+          "kind": "import-statement",
+          "original": "../lib/wordAudio"
         },
         {
           "path": "src/lib/reciteAudio.ts",
@@ -2763,10 +2773,10 @@
       },
       "bytes": 9185
     },
-    "chunk-2PC3KFKF.js": {
+    "chunk-QZ2JZQUK.js": {
       "imports": [
         {
-          "path": "chunk-423UBTGB.js",
+          "path": "chunk-74YPVEHR.js",
           "kind": "import-statement"
         },
         {
@@ -3418,7 +3428,7 @@
       },
       "bytes": 4105
     },
-    "chunk-EFHQIKGB.js": {
+    "chunk-QBYDWJGD.js": {
       "imports": [
         {
           "path": "chunk-VZNKFL6L.js",
@@ -3481,7 +3491,7 @@
       "entryPoint": "src/screens/Mushaf.tsx",
       "inputs": {
         "src/screens/Mushaf.tsx": {
-          "bytesInOutput": 56264
+          "bytesInOutput": 56735
         },
         "src/data/quranPages.json": {
           "bytesInOutput": 4652
@@ -3498,6 +3508,9 @@
         "src/lib/qcfFont.ts": {
           "bytesInOutput": 1142
         },
+        "src/lib/wordAudio.ts": {
+          "bytesInOutput": 1560
+        },
         "src/lib/asr.ts": {
           "bytesInOutput": 6947
         },
@@ -3505,7 +3518,7 @@
           "bytesInOutput": 1634
         }
       },
-      "bytes": 6126565
+      "bytes": 6128596
     },
     "chunk-Q7MMDV5R.js": {
       "imports": [
@@ -3805,7 +3818,7 @@
     "main.js": {
       "imports": [
         {
-          "path": "chunk-423UBTGB.js",
+          "path": "chunk-74YPVEHR.js",
           "kind": "import-statement"
         },
         {
@@ -3917,7 +3930,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-EFHQIKGB.js",
+          "path": "chunk-QBYDWJGD.js",
           "kind": "dynamic-import"
         },
         {
@@ -3929,11 +3942,11 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-EFHQIKGB.js",
+          "path": "chunk-QBYDWJGD.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-EFHQIKGB.js",
+          "path": "chunk-QBYDWJGD.js",
           "kind": "dynamic-import"
         },
         {
@@ -4009,7 +4022,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-2PC3KFKF.js",
+          "path": "chunk-QZ2JZQUK.js",
           "kind": "dynamic-import"
         },
         {
@@ -4073,7 +4086,7 @@
       },
       "bytes": 56788
     },
-    "chunk-423UBTGB.js": {
+    "chunk-74YPVEHR.js": {
       "imports": [
         {
           "path": "chunk-E7ON7U3H.js",
