@@ -1410,7 +1410,9 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
             return;
         }
         if (state.status === 'failed') {
-            setHifz({ phase: 'hidden' });
+            /* The engine only gets here after a full round of silent restarts, so this is not a
+               hiccup: keep the session on screen (the «وقف» button is still the only way out) and
+               say plainly what is missing instead of dropping back to the start button. */
             setHifzNote(state.message);
         }
     }, [listen.state, hifz, verses]);

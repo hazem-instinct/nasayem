@@ -209,9 +209,14 @@ export function speechBridge(): SpeechBridge | null {
 
 export type BridgeDetail = { type?: 'partial' | 'final' | 'error' | 'stopped'; text?: string; code?: string; message?: string };
 
-const LISTEN_LIMIT_MS = 40000;
+/* The session ends when the reader presses «وقف» and at no other time: the recogniser's own
+   pauses, restarts and network hiccups are answered with a silent retry, not with an ending. */
+const RETRY_LIMIT = 400;
+/* how long a run of failures is answered silently before the reader is told what is missing */
+const GIVE_UP_MS = 90_000;
+const RETRY_DELAY_MS = 350;
+const NO_NET_MESSAGE = 'التسميع محتاج نت عشان يسمعك. الجلسة لسه مفتوحة — أول ما النت يرجع بيكمّل من نفس الكلمة.';
 /* تسميع صفحة كاملة: الجلسة تفضل شغالة لحد ما يقف بنفسه أو يخلص الصفحة */
-const PAGE_SESSION_MS = 15 * 60 * 1000;
 
 /** Records one attempt through the browser's speech recognition and checks it against the ayah. */
 export function useRecitation(verse: string) {
@@ -223,6 +228,8 @@ export function useRecitation(verse: string) {
     verseRef.current = verse;
 
     const stopped = useRef(false);
+    const tries = useRef(0);
+    const failedSince = useRef<number | null>(null);
 
     const clearTimer = () => {
         if (timer.current !== null) {
@@ -290,6 +297,8 @@ export function useRecitation(verse: string) {
             finish(text);
         };
         next.onresult = (event) => {
+            tries.current = 0;
+            failedSince.current = null;
             let interim = '';
             for (let index = event.resultIndex; index < event.results.length; index += 1) {
                 const result = event.results[index];
@@ -316,15 +325,7 @@ export function useRecitation(verse: string) {
                 close(heard.current);
                 return;
             }
-            closed = true;
-            clearTimer();
-            setState({
-                status: 'failed',
-                message:
-                    typeof navigator !== 'undefined' && navigator.onLine === false
-                        ? 'لا يوجد اتصال إنترنت'
-                        : 'التعرف على الكلام وقف. جرّب تاني، أو استخدم «سجّل صوتك» واسمع نفسك.',
-            });
+            reopen();
         };
         next.onend = () => {
             if (stopped.current) {
@@ -332,22 +333,35 @@ export function useRecitation(verse: string) {
                 return;
             }
             /* the browser's recognizer ends on silence; the attempt continues where it stopped */
+            reopen();
+        };
+        /* the same silent reopen as the page session: no «try again», no lost words */
+        function reopen() {
+            if (stopped.current || closed) return;
+            tries.current += 1;
+            if (tries.current === 1) failedSince.current = Date.now();
+            if (tries.current > RETRY_LIMIT || (failedSince.current && Date.now() - failedSince.current > GIVE_UP_MS)) {
+                closed = true;
+                clearTimer();
+                setState({ status: 'failed', message: NO_NET_MESSAGE });
+                return;
+            }
             window.setTimeout(() => {
                 if (stopped.current || closed) return;
                 try {
                     next.start();
                     setState({ status: 'listening', interim: interimRef.current, heard: heard.current.trim() });
                 } catch {
-                    close(heard.current);
+                    reopen();
                 }
-            }, 150);
-        };
+            }, RETRY_DELAY_MS);
+        }
         recognition.current = next;
         try {
             next.start();
             setState({ status: 'listening', interim: '', heard: '' });
             clearTimer();
-            timer.current = window.setTimeout(() => stop(), LISTEN_LIMIT_MS);
+            tries.current = 0;
         } catch {
             setState({ status: 'failed', message: 'مقدرتش أبدأ التعرف على الكلام. جرّب تاني.' });
         }
@@ -373,6 +387,9 @@ export function useListen() {
     const stopped = useRef(false);
     const bridgeEvents = useRef<null | (() => void)>(null);
     const timer = useRef<number | null>(null);
+    /* how many silent restarts in a row without a single word heard, and since when */
+    const tries = useRef(0);
+    const failedSince = useRef<number | null>(null);
 
     const clearTimer = () => {
         if (timer.current !== null) {
@@ -449,12 +466,16 @@ export function useListen() {
                        that repeated part is cut so the matcher never sees the same words twice. */
                     const text = String(detail.text ?? '').trim();
                     const base = heard.current.trim();
+                    tries.current = 0;
+                    failedSince.current = null;
                     interimRef.current = text;
                     const tail = base && text.startsWith(base) ? text.slice(base.length).trim() : text;
                     setState({ status: 'listening', interim: tail, heard: base });
                     return;
                 }
                 if (type === 'final') {
+                    tries.current = 0;
+                    failedSince.current = null;
                     const text = String(detail.text ?? '').trim();
                     interimRef.current = '';
                     const before = heard.current.trim();
@@ -470,16 +491,9 @@ export function useListen() {
                         setState({ status: 'denied' });
                         return;
                     }
-                    if (code === 'no-speech') return;
-                    /* the session is between restarts, or the device refused to reopen it yet:
-                       wait a moment and start it again instead of ending the recitation */
-                    if (!stopped.current && (code === 'busy' || code === 'not-visible' || code === 'timeout')) {
-                        window.setTimeout(() => restart(), 400);
-                        return;
-                    }
-                    detach();
-                    clearTimer();
-                    setState({ status: 'failed', message: 'التعرف على الكلام وقف على الجهاز. جرّب تاني.' });
+                    /* every other code — silence, timeout, busy, a dropped connection — is answered
+                       by opening the session again, never by ending the recitation */
+                    restart();
                     return;
                 }
                 if (type === 'stopped') {
@@ -505,18 +519,22 @@ export function useListen() {
                is asked for a new one; the wait never ends the recitation on its own */
             function restart() {
                 if (stopped.current || !bridgeEvents.current) return;
+                tries.current += 1;
+                if (tries.current === 1) failedSince.current = Date.now();
+                if (tries.current > RETRY_LIMIT || (failedSince.current && Date.now() - failedSince.current > GIVE_UP_MS)) {
+                    detach();
+                    clearTimer();
+                    setState({ status: 'failed', message: NO_NET_MESSAGE });
+                    return;
+                }
                 window.setTimeout(() => {
                     if (stopped.current || !bridgeEvents.current) return;
                     try {
                         bridge.start('ar-EG');
                         setState({ status: 'listening', interim: interimRef.current, heard: heard.current.trim() });
                     } catch {
-                        /* the bridge is gone: keep what was heard rather than losing it */
-                        detach();
-                        clearTimer();
-                        const text = fullText();
-                        interimRef.current = '';
-                        setState(text ? { status: 'heard', transcript: text } : { status: 'empty' });
+                        /* the device refused to reopen it yet: try again a moment later */
+                        restart();
                     }
                 }, 150);
             }
@@ -526,7 +544,7 @@ export function useListen() {
                 bridge.start('ar-EG');
                 setState({ status: 'listening', interim: '', heard: '' });
                 clearTimer();
-                timer.current = window.setTimeout(() => stop(), PAGE_SESSION_MS);
+                tries.current = 0;
             } catch {
                 detach();
                 setState({ status: 'failed', message: 'مقدرتش أبدأ التسميع على الجهاز ده. جرّب تاني.' });
@@ -552,6 +570,8 @@ export function useListen() {
             setState(clean ? { status: 'heard', transcript: clean } : { status: 'empty' });
         };
         next.onresult = (event) => {
+            tries.current = 0;
+            failedSince.current = null;
             let interim = '';
             for (let index = event.resultIndex; index < event.results.length; index += 1) {
                 const result = event.results[index];
@@ -577,9 +597,8 @@ export function useListen() {
                 close(heard.current);
                 return;
             }
-            closed = true;
-            clearTimer();
-            setState({ status: 'failed', message: 'التعرف على الكلام وقف. جرّب تاني.' });
+            /* any other code is a hiccup, not an ending: open the session again */
+            reopen();
         };
         next.onend = () => {
             if (stopped.current) {
@@ -588,18 +607,34 @@ export function useListen() {
             }
             /* the service stops on its own after a pause; the session picks it up again so a whole
                page can be recited without the screen falling out of تسميع */
-            try {
-                next.start();
-            } catch {
-                close(heard.current);
-            }
+            reopen();
         };
+        /* silent reopen with a budget: the reader never sees a «try again» button */
+        function reopen() {
+            if (stopped.current || closed) return;
+            tries.current += 1;
+            if (tries.current === 1) failedSince.current = Date.now();
+            if (tries.current > RETRY_LIMIT || (failedSince.current && Date.now() - failedSince.current > GIVE_UP_MS)) {
+                closed = true;
+                clearTimer();
+                setState({ status: 'failed', message: NO_NET_MESSAGE });
+                return;
+            }
+            window.setTimeout(() => {
+                if (stopped.current || closed) return;
+                try {
+                    next.start();
+                } catch {
+                    reopen();
+                }
+            }, RETRY_DELAY_MS);
+        }
         recognition.current = next;
         try {
             next.start();
             setState({ status: 'listening', interim: '', heard: '' });
             clearTimer();
-            timer.current = window.setTimeout(() => stop(), PAGE_SESSION_MS);
+            tries.current = 0;
         } catch {
             setState({ status: 'failed', message: 'مقدرتش أبدأ التعرف على الكلام. جرّب تاني.' });
         }
