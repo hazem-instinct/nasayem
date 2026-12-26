@@ -556,7 +556,7 @@
       "format": "esm"
     },
     "src/screens/Home.tsx": {
-      "bytes": 21290,
+      "bytes": 21312,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -2906,10 +2906,10 @@
       },
       "bytes": 9185
     },
-    "chunk-TFCA2KVG.js": {
+    "chunk-RTUNHEIW.js": {
       "imports": [
         {
-          "path": "chunk-PTLMLKQP.js",
+          "path": "chunk-SAQ5WRTA.js",
           "kind": "import-statement"
         },
         {
@@ -3995,7 +3995,7 @@
     "main.js": {
       "imports": [
         {
-          "path": "chunk-PTLMLKQP.js",
+          "path": "chunk-SAQ5WRTA.js",
           "kind": "import-statement"
         },
         {
@@ -4207,7 +4207,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-TFCA2KVG.js",
+          "path": "chunk-RTUNHEIW.js",
           "kind": "dynamic-import"
         },
         {
@@ -4242,7 +4242,7 @@
           "bytesInOutput": 3163
         },
         "src/screens/Home.tsx": {
-          "bytesInOutput": 15466
+          "bytesInOutput": 15472
         },
         "src/lib/weather.ts": {
           "bytesInOutput": 1253
@@ -4269,9 +4269,9 @@
           "bytesInOutput": 0
         }
       },
-      "bytes": 57790
+      "bytes": 57796
     },
-    "chunk-PTLMLKQP.js": {
+    "chunk-SAQ5WRTA.js": {
       "imports": [
         {
           "path": "chunk-E7ON7U3H.js",

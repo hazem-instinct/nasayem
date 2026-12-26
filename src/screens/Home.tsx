@@ -130,6 +130,10 @@ export default function Home() {
 
     return (
         <>
+            {/* اسم المبدع: حازم طلبه ٩:١٢م — سطر واضح لوحده تحت شريط الذكر اللي فوق */}
+            <p className="deen-maker">
+                {t('المبدع')}: <b>{DONATE.creator}</b>
+            </p>
             {/* السما بقت جوه الكارت نفسه: نجوم وقمر بالليل، وشمس بالنهار، والتاريخ والمكان
                 والحرارة تحت الساعة، بمحتوى تطبيقنا. */}
             <div className="deen-sky-hero" data-sky={sky}>
@@ -181,11 +185,6 @@ export default function Home() {
                     </svg>
                 </span>
             </Link>
-
-            {/* اسم المبدع: حازم طلبه ٩:١٢م — سطر واضح لوحده تحت الأذكار */}
-            <p className="deen-maker">
-                {t('من صنع')} <b>{DONATE.creator}</b>
-            </p>
 
             <Card className="deen-next is-gold">
                 <p className="deen-next-label">{t('الصلاة القادمة')}</p>

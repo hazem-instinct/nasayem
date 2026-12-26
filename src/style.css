@@ -7631,7 +7631,7 @@ html[data-theme='light'] .deen-drow { border-color: rgba(0, 0, 0, 0.12); backgro
 
 /* اسم المبدع تحت الأذكار في الرئيسية: سطر هادي وواضح لوحده */
 .deen-maker {
-    margin: 2px 0 16px;
+    margin: 2px 0 12px;
     text-align: center;
     font-size: 13px;
     line-height: 1.9;
