@@ -12,7 +12,7 @@ export type Companion = {
     kunya: string;
     role: string;
     years: string;
-    palette: 'dawn' | 'noon' | 'dusk' | 'night' | 'cave';
+    palette: 'dawn' | 'noon' | 'dusk' | 'night' | 'cave' | 'valley' | 'dunes' | 'star';
     summary: string;
     sections: Section[];
     /** صوت راوي عادي بيقرا السيرة المكتوبة، بيتحفظ على الجهاز لما يطلبه */

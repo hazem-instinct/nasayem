@@ -16,6 +16,9 @@ function Cover({ palette, tall }: { palette: Companion['palette']; tall?: boolea
         dusk: ['#241a2e', '#6b3b52', '#d98b5f'],
         night: ['#0b1024', '#1b2450', '#4a5a9a'],
         cave: ['#1a1410', '#3b2c22', '#7a5a3a'],
+        valley: ['#1b2a2a', '#3f6b52', '#c9b483'],
+        dunes: ['#2a2118', '#8a5a34', '#e3c08a'],
+        star: ['#0a0f22', '#1d2a55', '#6f7fb8'],
     };
     const [top, mid, low] = sky[palette];
     return (
