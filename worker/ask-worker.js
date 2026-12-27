@@ -844,6 +844,8 @@ export default {
                 topic: used ? used.name : '',
                 label: used ? used.name : 'جواب عام، مش مسند لمذهب، راجعه مع عالم',
                 answer,
+                /* older shells read `text`; a shell that stays cached for days still has to render */
+                text: answer,
                 schools: [],
                 summary: '',
             });

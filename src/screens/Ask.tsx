@@ -369,6 +369,15 @@ export default function Ask() {
                                 : t('مش عارف أوصل للجواب دلوقتي. جرّب تسأل تاني بعد لحظة.')}
                         </p>
                     ) : null}
+                    {/* never an empty card: if no answer arrived at all, say it and offer the retry */}
+                    {asked && !loading && !waiting && !answerParts.head && !modelBusy ? (
+                        <div className="deen-answer-block">
+                            <p className="deen-answer-head">{t('مش قادر أطلع الجواب دلوقتي.')}</p>
+                            <button type="button" className="deen-ask-chip" onClick={() => void run(asked)}>
+                                {t('اسأل تاني')}
+                            </button>
+                        </div>
+                    ) : null}
 
                 </Card>
 
