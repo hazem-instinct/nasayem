@@ -4,7 +4,7 @@
    الوصلتين اتجربوا: بيرجعوا audio/mpeg وبيطلع منهم صوت فعلاً. */
 import { hasNativeAudio, listenNativeState, nativePlay, nativeState, nativeStop } from './nativeAudio';
 
-const STREAMS = ['https://stream.radiojar.com/8s5u5tpdtwzuv', 'https://qurango.net/radio/tarateel'];
+const STREAMS = ['https://stream.radiojar.com/8s5u5tpdtwzuv', 'https://n0a.radiojar.com/0tpy1h0kxtzuv'];
 const RADIO_TITLE = 'إذاعة القرآن الكريم من القاهرة';
 const RADIO_SUBTITLE = 'بث مباشر';
 let streamIndex = 0;
