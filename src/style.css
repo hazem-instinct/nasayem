@@ -7685,3 +7685,12 @@ html[data-theme='light'] .deen-drow { border-color: rgba(0, 0, 0, 0.12); backgro
     opacity: 0.75;
     cursor: pointer;
 }
+
+/* الكارت المثبّت لازم يكون معتم: وهو ثابت فوق، قوائم الشيخ والسورة بتعدي تحته،
+   ولما تكون الخلفية شفافة النص بيتلخبط وبيبان كأن التشغيل بيتحرك مع الصفحة. */
+.deen-shell[data-theme] .deen-card.deen-listen-player {
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.025)),
+        var(--deen-paper, #fff);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+}
