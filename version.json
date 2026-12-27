@@ -1,7 +1,7 @@
 {
  "v": "v308",
  "native_ready": 1,
- "generated": "2026-12-27T07:20:29.471Z",
+ "generated": "2026-12-27T07:20:42.948Z",
  "files": {
   "apple-touch-icon.png": "66d210cc16104030036440deae557af367d2e3277b5076822c32e6a84d097ca0",
   "chunk-2NIGRXXZ.js": "16ac69049368287fcf009e1781d90080620077a10c18585073b787f9d88458ea",
@@ -62,7 +62,7 @@
   "chunks.json": "04f24f1d809d26d7366097c8f24759f0a011a7aa08aedd9c6e0c57a554d9ab17",
   "icon-192.png": "21bfa829dbe485bce96deb5a9e37780cc2ca92bf2fd5ad15eba7ab9b97939b59",
   "icon-512.png": "a343c39b2d15c545004a96bf3787cbc0772292259cda5a79192b637542bc176b",
-  "index.html": "be9a2404acc73f3ff4419744c92e221a107f9a5b045852ae4c1220292ae2c9cc",
+  "index.html": "20fd3869c9cd77ec511e3fc23ad838c41ed80d1eac98bfefe459fa8ebc6c1e08",
   "main.css": "6bf0274d872b34abdd5a976c6b1859d9b1c30d8f33b08a7a96ce5b9e39f3b6e3",
   "main.js": "4a3c21f185fde153d08c519b190c332ba28c7c2dfa18ba34b523fad54412d582",
   "manifest.webmanifest": "68d178e4176b7cd1a3668b17ebce22a5d7d988292128049535c674e2b31d14b7",
