@@ -671,8 +671,10 @@ function stripWrittenScripture(answer) {
     text = text.replace(/﴿[^﴾]{0,900}﴾/gu, '');
     /* one canonical token: a stray bracket would reach the screen as raw text */
     text = text.replace(/\[\[?\s*ayah\s*[:：]\s*(\d{1,3})\s*[:：]\s*(\d{1,3})\s*\]?\]?/gu, '[[ayah:$1:$2]]');
-    /* the verse it typed after its own reference: the app fills that from the Quran it ships */
-    text = text.replace(/(\[\[ayah:\d{1,3}:\d{1,3}\]\])\s*[:：]?\s*[^.\n]{0,700}/gu, '$1');
+    /* A verse token owns its line. Anything glued after it is either the verse the model typed
+       (the app fills that from the Quran it ships) or the tail of a line that lost its head — a
+       «.5٪ = 2500 جنيه» is worse than no example. Both go: the token stays alone. */
+    text = text.replace(/(\[\[ayah:\d{1,3}:\d{1,3}\]\])[^\n]*/gu, '$1');
     text = text.replace(/(قال\s+تعالى|قال\s+الله\s+تعالى|يقول\s+تعالى)\s*[:：]?\s*/gu, '');
     text = text.replace(/[ \t]{2,}/g, ' ');
     return text
@@ -695,24 +697,71 @@ function stripPreamble(answer) {
     return text.trim();
 }
 
+/** The tail of a line whose head was cut is not a sentence: a formula fragment, or a «مثال:»
+ *  that lost its numbers, is dropped instead of printed. */
+const FORMULA_TAIL = /^[\s.،,:]*[٪%=×÷+\-]|^[\s.،,:]*[٠-٩0-9]{1,3}(?:[.,][٠-٩0-9]{0,3})?\s*[٪%]/;
+function tidyLines(text) {
+    return String(text || '')
+        .split('\n')
+        .map((line) => line.trim())
+        .filter((line) => {
+            if (!line) return false;
+            if (FORMULA_TAIL.test(line)) return false;
+            /* an example must keep its label and the number it starts from: «مثال: = 2500 جنيه»
+               lost the 100000 that made it an example, so it is a fragment, not a sentence */
+            if (/^مثال\s*[:：]/.test(line)) {
+                const rest = line.replace(/^مثال\s*[:：]\s*/, '');
+                if (!/^[٠-٩0-9]/.test(rest)) return false;
+            }
+            return true;
+        })
+        .join('\n')
+        .trim();
+}
+
 /** A hadith the model cites has to be a hadith we sent. A collection and a number that is not in
  *  the passages is an invented reference; it is cut before the reader sees it, and counted. */
 const COLLECTION_NAMES = /صحيح البخاري|صحيح مسلم|سنن أبي داود|سنن الترمذي|سنن النسائي|سنن ابن ماجه|موطأ مالك/;
 const toAsciiDigits = (text) => String(text).replace(/[\u0660-\u0669]/g, (digit) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)));
+/** One shape for comparing references: no diacritics, no spaces, no brackets, Latin digits. */
+const normalRef = (text) => toAsciiDigits(plain(String(text || ''))).replace(/[\s\u00A0]+/g, '').replace(/[()\[\]]/g, '');
 function citedRecord(inner) {
     const name = COLLECTION_NAMES.exec(inner);
     if (!name) return null;
     const number = toAsciiDigits(inner).match(/\d{1,5}/);
     return number ? { name: name[0], number: number[0] } : null;
 }
-function citationGuard(answer, passages) {
+/** Everything a citation is allowed to point at: the verified entries the model was shown, and
+ *  the passages that were sent. A book and page that is not in here came from nowhere. */
+function allowedReferences(candidates, passages) {
+    const parts = [];
+    for (const entry of candidates || []) {
+        parts.push(entry.name || '', entry.summary || '');
+        const prose = entry.prose;
+        if (prose) {
+            parts.push(prose.head || '', prose.summary || '', ...(prose.points || []));
+        }
+        for (const school of entry.schools || []) parts.push(school.text || '', school.ref || '');
+    }
+    for (const passage of passages || []) parts.push(passage.ref || '', passage.text || '');
+    return normalRef(parts.join(' \n '));
+}
+
+function citationGuard(answer, passages, allowed = '') {
     const sent = passages.map((passage) => citedRecord(passage.ref)).filter(Boolean);
     let dropped = 0;
     const lines = String(answer || '')
         .split('\n')
         .map((line) => {
-            if (!COLLECTION_NAMES.test(line)) return line;
+            if (!COLLECTION_NAMES.test(line) && !/ج\s*[0-9\u0660-\u0669]/.test(line)) return line;
             const replaced = line.replace(/\(([^)]{0,140})\)/g, (whole, inner) => {
+                /* a book and a page: it survives only if that exact reference was shown to the model */
+                if (/ج\s*[0-9\u0660-\u0669]/.test(inner) && !COLLECTION_NAMES.test(inner)) {
+                    const own = normalRef(inner);
+                    if (own && allowed.includes(own)) return whole;
+                    dropped += 1;
+                    return '';
+                }
                 const cited = citedRecord(inner);
                 if (!cited) return whole;
                 const found = sent.some((own) => own.name === cited.name && own.number === cited.number);
@@ -786,7 +835,11 @@ function promptJudge(question, passages, candidates) {
         '- الطول من ٦ لـ ١٢ سطر. الجواب سطرين غلط، والجواب الطويل المكرر غلط كمان.',
         '- راجع كل كلمة وكل رقم قبل ما تكتبه: لا أخطاء إملائية ولا كلمات مبتورة ولا حساب غلط.',
         '- استخدم كلمات عربية بسيطة وشائعة يفهمها أي قارئ، وابعد عن الكلمات الغريبة أو المهجورة.',
-        '- في أسئلة الزكاة: النصاب ليه قيمتين، ٨٥ جرام من الذهب أو ٥٩٥ جرام من الفضة، والفرق بينهم كبير. اذكر القيمتين، وبيّن إن المبلغ اللي في السؤال ممكن يكون فوق نصاب الفضة وتحت نصاب الذهب، وعلّق الحكم على ده. ومتكتبش سعر ذهب أو فضة من عندك، لأن سعره بيتغير كل يوم.',
+        '- لو ذكرت نصاب الذهب ونصاب الفضة، قول إن المعتبر هو الأدنى «لأنه أنفع للفقراء»، وممنوع تستخدم كلمة «أحقر» ولا «حقير» ولا أي كلمة من العيلة دي، لأنها إهانة للفقير.',
+        '- سطر «مثال:» لازم يبدأ بكلمة «مثال:» ووراها الأرقام والحساب كامل (زي: مثال: ١٠٠٠٠٠ × ٢٫٥٪ = ٢٥٠٠ جنيه). متكتبش مثال من غير أرقام، ومتكتبش جزء من الحساب لوحده.',
+        '- النصاب يتقال بالجرام بس، والقيمتين مع بعض ومسمّيين: ٨٥ جرام من الذهب، و٥٩٥ جرام من الفضة. ممنوع تكتب نصاب بالجنيه ولا بأي عملة، وممنوع تجيب سعر ذهب أو فضة من عندك، لأن التطبيق مش عنده سعر اليوم.',
+        '- ممنوع تقول إن مبلغ معيّن «يبلغ النصاب» ولا «يعدّي نصاب الذهب والفضة» ولا أي حكم زي كده من غير ما تقيسه على نصاب الفضة؛ التطبيق مش عنده سعر الذهب، فمش ممكن تعرف المبلغ ده يعدّي نصاب الذهب ولا لأ. قول إن المبلغ بيتقاس على نصاب الفضة، لأنه الأدنى ولأنه أنفع للفقراء، وإن نصاب الذهب بالجنيه بيتغير كل يوم بسعر السوق والتطبيق مش عنده السعر ده.',
+        '- ولو المبلغ اللي في السؤال عدّى نصاب الفضة وحال عليه الحول، الحكم يبقى واجب، واذكر المبلغ الواجب بالرقم (زي: ٢٥٠٠ جنيه في ١٠٠٠٠٠).',
         '- في أي سؤال فيه مبلغ أو رقم، الحكم يتقال على المبلغ ده بعينه بعد ما تحسبه، ومتقلبش الحكم لحكم عام.',
         '',
         'أعد JSON فقط بالشكل: {"answer": "الجواب كاملًا بأسطره", "usedTopic": "اسم النص المتحقق الذي استخدمته حرفيًا أو null"}',
@@ -862,42 +915,81 @@ export default {
            label says which it used — or that the answer is general. */
         if (mode === 'compare') {
             const candidates = candidatesFor(question);
-            let judged;
-            try {
-                judged = await fetch(
-                    `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${env.GEMINI_API_KEY}`,
-                    {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            contents: [{ role: 'user', parts: [{ text: promptJudge(question, passages, candidates) }] }],
-                            generationConfig: { temperature: 0.3, maxOutputTokens: 1400 },
-                        }),
-                    },
-                );
-            } catch {
-                return json({ fallback: true, reason: 'upstream' });
-            }
-            if (!judged.ok) return json({ fallback: true, reason: `upstream-${judged.status}` }, 200);
-            const judgedData = await judged.json().catch(() => null);
-            const raw = (judgedData?.candidates?.[0]?.content?.parts ?? [])
-                .map((part) => part.text ?? '')
-                .join('')
-                .trim();
+            /* A model reply that is not the JSON object we asked for is the one failure we have
+               seen on this path: the answer arrives, the parse fails, and the reader gets the
+               fallback card. One retry, told plainly to return the object alone, turns that into
+               an answer; the second failure is reported with its reason and attempt count. */
+            const NUDGE =
+                '\n\nأعد JSON فقط بالشكل ده ومن غير أي كلمة قبله ولا بعده: {"answer": "الجواب كاملًا بأسطره", "usedTopic": null}';
+            const allowed = allowedReferences(candidates, passages);
             let parsed = null;
-            const open = raw.indexOf('{');
-            const close = raw.lastIndexOf('}');
-            if (open >= 0 && close > open) {
+            let answer = '';
+            let attempts = 0;
+            let failure = '';
+            for (let attempt = 1; attempt <= 2; attempt += 1) {
+                attempts = attempt;
+                let judged;
                 try {
-                    parsed = JSON.parse(raw.slice(open, close + 1));
+                    judged = await fetch(
+                        `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${env.GEMINI_API_KEY}`,
+                        {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                contents: [
+                                    {
+                                        role: 'user',
+                                        parts: [{ text: promptJudge(question, passages, candidates) + (attempt > 1 ? NUDGE : '') }],
+                                    },
+                                ],
+                                generationConfig: { temperature: attempt > 1 ? 0.2 : 0.3, maxOutputTokens: 1400 },
+                            }),
+                        },
+                    );
                 } catch {
-                    parsed = null;
+                    failure = 'upstream';
+                    continue;
                 }
+                if (!judged.ok) {
+                    failure = `upstream-${judged.status}`;
+                    continue;
+                }
+                const judgedData = await judged.json().catch(() => null);
+                const raw = (judgedData?.candidates?.[0]?.content?.parts ?? [])
+                    .map((part) => part.text ?? '')
+                    .join('')
+                    .trim();
+                if (!raw) {
+                    failure = 'empty-reply';
+                    continue;
+                }
+                const open = raw.indexOf('{');
+                const close = raw.lastIndexOf('}');
+                let candidate = null;
+                if (open >= 0 && close > open) {
+                    try {
+                        candidate = JSON.parse(raw.slice(open, close + 1));
+                    } catch {
+                        candidate = null;
+                    }
+                }
+                if (!candidate) {
+                    failure = 'no-json';
+                    continue;
+                }
+                parsed = candidate;
+                answer = tidyLines(stripWrittenScripture(stripPreamble(String(candidate.answer ?? ''))));
+                if (!answer) {
+                    failure = 'empty-answer';
+                    parsed = null;
+                    continue;
+                }
+                failure = '';
+                break;
             }
-            const answer = stripWrittenScripture(stripPreamble(String(parsed?.answer ?? '')));
-            if (!answer) return json({ fallback: true, reason: 'no-answer' });
-            /* every cited hadith is checked against the passages that were sent */
-            const guarded = citationGuard(answer, passages);
+            if (!parsed || !answer) return json({ fallback: true, reason: failure || 'no-answer', attempts });
+            /* every cited hadith and every book+page reference is checked against what we sent */
+            const guarded = citationGuard(answer, passages, allowed);
             const finalAnswer = guarded.text || answer;
             const usedName = String(parsed?.usedTopic ?? '').trim();
             const used = candidates.find((entry) => entry.name === usedName) ?? null;
@@ -909,8 +1001,11 @@ export default {
                 answer: finalAnswer,
                 /* older shells read `text`; a shell that stays cached for days still has to render */
                 text: finalAnswer,
-                /* how many citations named a hadith that was never sent: 0 is the number to want */
+                /* how many citations named a hadith or a page that was never sent: 0 is the number to want */
                 citationDropped: guarded.dropped,
+                /* what happened, so a failure is a body to read and not a card */
+                reason: '',
+                attempts,
                 schools: [],
                 summary: '',
             });
