@@ -824,6 +824,28 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
                     line.style.lineHeight = `${step}px`;
                     line.style.transform = 'none';
                 });
+                /* الكلمات كانت لازقة في بعضها: مسافة واحدة صغيرة بين كل كلمتين، بتكبر مع الخط
+                   وبتتحسب في عرض السطر، فلو السطر خرج عن الإطار الصفحة بتنزل شوية. الميداليات
+                   بتاخد نفس المسافة وبتفضل في مكانها، لأن مسافتها الأصلية ما اتلمستش. */
+                const setGap = (at: number) => {
+                    const gap = Math.round(at * 0.07 * 100) / 100;
+                    printed.forEach((line) => {
+                        Array.from(line.children).forEach((word, index) => {
+                            (word as HTMLElement).style.marginInlineStart = index === 0 ? '0px' : `${gap}px`;
+                        });
+                    });
+                };
+                setGap(size);
+                for (let guard = 0; guard < 12; guard += 1) {
+                    const widestNow = printed.reduce((m, line) => Math.max(m, line.getBoundingClientRect().width), 0);
+                    if (widestNow <= availW + 0.5) break;
+                    size = Math.max(8, Math.floor((size - 0.25) * 4) / 4);
+                    text.style.fontSize = `${size}px`;
+                    printed.forEach((line) => {
+                        line.style.lineHeight = `${step}px`;
+                    });
+                    setGap(size);
+                }
                 /* the arithmetic above is the plan; this makes sure the plan fits, in case a band,
                    a basmala or a rounding leaves the page a hair too tall */
                 /* the plan above is arithmetic; this is the geometry: if the last line still runs
