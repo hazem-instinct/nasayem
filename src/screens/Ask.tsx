@@ -86,8 +86,10 @@ function insertVerses(text: string): string {
         if (!body) return '';
         return `﴿${body}﴾ (${surahLabel(surahByNumber(surah).name)} ${ar(surah)}:${ar(ayah)})`;
     });
+    /* a reference the app could not resolve never reaches the screen as raw brackets */
+    const cleaned = withVerses.replace(/\[\[?\s*ayah\s*[:：]\s*[^\]]*\]?\]?/gu, '');
     /* a line left with nothing after a dropped verse is noise, not an answer */
-    return withVerses
+    return cleaned
         .split('\n')
         .filter((line) => line.trim().replace(/^•\s*/, '').length > 3)
         .join('\n')

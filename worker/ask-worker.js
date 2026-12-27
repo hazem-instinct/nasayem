@@ -669,6 +669,10 @@ function candidatesFor(question) {
 function stripWrittenScripture(answer) {
     let text = String(answer || '');
     text = text.replace(/﴿[^﴾]{0,900}﴾/gu, '');
+    /* one canonical token: a stray bracket would reach the screen as raw text */
+    text = text.replace(/\[\[?\s*ayah\s*[:：]\s*(\d{1,3})\s*[:：]\s*(\d{1,3})\s*\]?\]?/gu, '[[ayah:$1:$2]]');
+    /* the verse it typed after its own reference: the app fills that from the Quran it ships */
+    text = text.replace(/(\[\[ayah:\d{1,3}:\d{1,3}\]\])\s*[:：]?\s*[^.\n]{0,700}/gu, '$1');
     text = text.replace(/(قال\s+تعالى|قال\s+الله\s+تعالى|يقول\s+تعالى)\s*[:：]?\s*/gu, '');
     text = text.replace(/[ \t]{2,}/g, ' ');
     return text
@@ -727,6 +731,7 @@ function promptJudge(question, passages, candidates) {
         '٤. إن لم يوجد نص يجيب السؤال، أجب من علمك العام بجواب صحيح مباشر، ولا تنسبه إلى كتاب أو صفحة.',
         '٥. بعد النقاط سطر أخير يبدأ بـ «الخلاصة:» فيه ما يفعله السائل عمليًا.',
         '٦. لا تذكر خلاف المذاهب إلا في سطر قصير جدًا إن كان يغير العمل.',
+        '٨. لا تذكر في الجواب أنك لا تجد نصًا متحققًا ولا أنك تجيب من علمك؛ اكتب الجواب وحده. وراجع كل كلمة قبل أن تكتبها: لا أخطاء إملائية ولا كلمات مبتورة.',
         '٧. ممنوع كتابة نص آية أو نص حديث من عندك. الآية تُكتب بصيغة [[ayah:رقم السورة:رقم الآية]] وحدها، والتطبيق يضع نصها من المصحف. والحديث يُذكر بالمصدر ورقمه دون نصه، مثل: (البخاري ٥٩٧٥).',
         '',
         'أعد JSON فقط بالشكل: {"answer": "الجواب كاملًا بأسطره", "usedTopic": "اسم النص المتحقق الذي استخدمته حرفيًا أو null"}',
