@@ -633,6 +633,11 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
     /* تصغير الصفحة كلها لو محتواها أطول أو أعرض من صندوقها. transform مش بيعيد تخطيط
        أي حاجة، فمفيش خطر يكسر النص — بس بيصغّر لحد ما يدخل. */
     const [leafScale, setLeafScale] = useState(1);
+    /* السطور بتترسم أول مرة بمقاس مؤقت وبعدين المقاس النهائي يوصل، والمتصفح بيسيب أحيانًا
+       الرسمة القديمة على الشاشة فالكلمات تبان راكبة على بعض. بنخفي السطور لحد ما المقاس
+       يبقى معروف، فأول رسمة ليها هي الرسمة الصح. الورقة نفسها (الخلفية والإطار) بتفضل ظاهرة،
+       ولو المقاس اتأخر أكتر من نص ثانية بنعرضها زي ما هي عشان الصفحة ما تفضلش فاضية. */
+    const [fitWaitOver, setFitWaitOver] = useState(false);
 
     const reciter = reciterById(value.reciter);
     const verses = useMemo(() => versesOfPage(page), [page]);
@@ -1453,6 +1458,18 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
         setLeafScale(Math.max(0.6, Math.min(1, Math.round(ratio * 1000) / 1000)));
     }, [fit, page, glyphPage, fontTick]);
 
+    /* نفس الفكرة من غير أي لمسة على الشفافية: السطور بتستنى المقاس النهائي، ولو المقاس
+       اتأخر (خط بطيء، شاشة بطيئة) بنسلّم بعد نص ثانية بدل ما نسيب الصفحة فاضية. */
+    useEffect(() => {
+        setFitWaitOver(false);
+        const id = window.setTimeout(() => setFitWaitOver(true), 600);
+        return () => window.clearTimeout(id);
+    }, [page, glyphPage]);
+
+    useEffect(() => {
+        if (fit) setFitWaitOver(true);
+    }, [fit]);
+
     useEffect(() => {
         let alive = true;
         const bump = () => {
@@ -1785,6 +1802,8 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
                           lineHeight: fit ? `${fit.line}px` : undefined,
                           transform: leafScale < 1 ? `scale(${leafScale})` : undefined,
                           transformOrigin: 'top center',
+                          /* أول رسمة للسطور بتبقى بالمقاس الصح، مش بمقاس مؤقت بيتغير بعد الرسم */
+                          visibility: fit || fitWaitOver ? undefined : 'hidden',
                       }
                     : undefined
             }
