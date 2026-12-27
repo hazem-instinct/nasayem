@@ -74,6 +74,26 @@ function buildPassages(local: Local[], online: OnlineAyah[], hadiths: HadithHit[
 }
 
 
+/** Verses are never typed by the model.
+ *
+ * It names a reference, and the text comes from the Quran this app already ships, so a letter in
+ * an ayah cannot be wrong. A reference the app cannot resolve is dropped rather than guessed. */
+function insertVerses(text: string): string {
+    const withVerses = text.replace(/\[\[ayah:(\d{1,3}):(\d{1,3})\]\]/gu, (_match, s: string, a: string) => {
+        const surah = Number(s);
+        const ayah = Number(a);
+        const body = quranAyah(surah, ayah);
+        if (!body) return '';
+        return `﴿${body}﴾ (${surahLabel(surahByNumber(surah).name)} ${ar(surah)}:${ar(ayah)})`;
+    });
+    /* a line left with nothing after a dropped verse is noise, not an answer */
+    return withVerses
+        .split('\n')
+        .filter((line) => line.trim().replace(/^•\s*/, '').length > 3)
+        .join('\n')
+        .trim();
+}
+
 export default function Ask() {
     const [question, setQuestion] = useState('');
     const [asked, setAsked] = useState('');
@@ -218,7 +238,7 @@ export default function Ask() {
                     setModelSchools(result.schools);
                     setModelSummary(result.summary);
                     if (!result.text) return;
-                    setModelAnswer(result.text.replace(/\[(\d{1,2})\]/g, (_match, digits: string) => `[${ar(Number(digits))}]`));
+                    setModelAnswer(insertVerses(result.text).replace(/\[(\d{1,2})\]/g, (_match, digits: string) => `[${ar(Number(digits))}]`));
                 })
                 .finally(() => {
                     if (alive) setModelPending(false);

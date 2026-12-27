@@ -664,6 +664,33 @@ function candidatesFor(question) {
         .map((item) => item.entry);
 }
 
+/** The model never writes scripture. A verse is a reference the app fills from the Quran it ships,
+ * so a letter in an ayah cannot be wrong; anything it typed inside ﴿﴾ is dropped here. */
+function stripWrittenScripture(answer) {
+    let text = String(answer || '');
+    text = text.replace(/﴿[^﴾]{0,900}﴾/gu, '');
+    text = text.replace(/(قال\s+تعالى|قال\s+الله\s+تعالى|يقول\s+تعالى)\s*[:：]?\s*/gu, '');
+    text = text.replace(/[ \t]{2,}/g, ' ');
+    return text
+        .split('\n')
+        .map((line) => line.trim())
+        /* a line that was only the verse, or that now dangles on «قال تعالى», is not a sentence */
+        .filter((line) => line && !/(تعالى|تبارك|عز\s*وجل|صلى\s*الله\s*عليه\s*وسلم)\s*$/u.test(line))
+        .filter((line) => line.replace(/^•\s*/, '').length > 6)
+        .join('\n')
+        .trim();
+}
+
+/** Drops the opening a preacher reaches for: the answer's first line is the ruling, nothing else. */
+function stripPreamble(answer) {
+    let text = String(answer || '').trim();
+    text = text.replace(/^بسم الله الرحمن الرحيم[.\s]*/u, '');
+    text = text.replace(/^(الحمد لله|إن الحمد لله)[^\n]{0,180}?(أما بعد|وبعد)[:،.\s]*/u, '');
+    text = text.replace(/^(الحمد لله|إن الحمد لله)[^\n]{0,120}?[.:]\s*/u, '');
+    text = text.replace(/^(أما بعد|وبعد)[:،.\s]*/u, '');
+    return text.trim();
+}
+
 /** One question, the evidence we hold, and the judgement we ask for: does this evidence answer
  * this question, or does the question need an answer of its own? */
 function promptJudge(question, passages, candidates) {
@@ -682,7 +709,7 @@ function promptJudge(question, passages, candidates) {
         ? passages.map((passage, index) => `(${index + 1}) ${passage.ref}: ${passage.text}`).join('\n')
         : 'لا يوجد.';
     return [
-        'أنت تجيب سؤال شخص مسلم بالعربية المصرية، جوابًا مباشرًا كأن شيخًا يجيب.',
+        'أنت تجيب سؤال شخص مسلم بعربية فصحى واضحة، جوابًا مباشرًا كأن شيخًا يجيب.',
         '',
         `السؤال: ${question}`,
         '',
@@ -693,12 +720,14 @@ function promptJudge(question, passages, candidates) {
         sources,
         '',
         'القواعد:',
-        '١. أول سطر: الجواب نفسه في جملة واحدة. بلا مقدمة ولا تحية ولا علامات تنصيص.',
-        '٢. لا تستخدم نصًا من النصوص المتحققة إلا إذا كان فعلًا يجيب هذا السؤال بعينه. تشابه كلمة واحدة ليس إجابة.',
+        '١. أول سطر: الجواب نفسه في جملة واحدة. ابدأ بالحكم مباشرة، وممنوع: «الحمد لله»، «أما بعد»، «الصلاة والسلام على رسول الله»، أي مقدمة أو تحية أو علامات تنصيص، وأي نداء للسائل (لا «يا أخي» ولا «يا بني» ولا «يا فندم»).',
+        '١أ. اكتب بعربية فصحى واضحة، لا بالعامية.',
+        '٢. لا تستخدم نصًا من النصوص المتحققة إلا إذا كان فعلًا يجيب هذا السؤال بعينه؛ تشابه كلمة واحدة ليس إجابة. وإن كان أحدها يجيب السؤال نفسه فاستخدمه ولا تتركه وتجيب من علمك.',
         '٣. إن استخدمت نصًا متحققًا فاذكر مرجعه داخل النقطة كما هو مكتوب (الكتاب والصفحة أو السورة والآية).',
         '٤. إن لم يوجد نص يجيب السؤال، أجب من علمك العام بجواب صحيح مباشر، ولا تنسبه إلى كتاب أو صفحة.',
         '٥. بعد النقاط سطر أخير يبدأ بـ «الخلاصة:» فيه ما يفعله السائل عمليًا.',
         '٦. لا تذكر خلاف المذاهب إلا في سطر قصير جدًا إن كان يغير العمل.',
+        '٧. ممنوع كتابة نص آية أو نص حديث من عندك. الآية تُكتب بصيغة [[ayah:رقم السورة:رقم الآية]] وحدها، والتطبيق يضع نصها من المصحف. والحديث يُذكر بالمصدر ورقمه دون نصه، مثل: (البخاري ٥٩٧٥).',
         '',
         'أعد JSON فقط بالشكل: {"answer": "الجواب كاملًا بأسطره", "usedTopic": "اسم النص المتحقق الذي استخدمته حرفيًا أو null"}',
     ].join('\n');
@@ -805,7 +834,7 @@ export default {
                     parsed = null;
                 }
             }
-            const answer = String(parsed?.answer ?? '').trim();
+            const answer = stripWrittenScripture(stripPreamble(String(parsed?.answer ?? '')));
             if (!answer) return json({ fallback: true, reason: 'no-answer' });
             const usedName = String(parsed?.usedTopic ?? '').trim();
             const used = candidates.find((entry) => entry.name === usedName) ?? null;
