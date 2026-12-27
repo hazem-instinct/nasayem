@@ -821,7 +821,11 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
                 text.style.fontSize = `${size}px`;
                 /* the same line height on every line of every page: nothing is stretched, so a
                    long line or a short one only moves the size of the whole page */
-                const step = Math.max(1, Math.floor((pitch - 0.5) * 4) / 4);
+                /* the basmala and the surah's head sit inside the lines' own box, so the pitch is
+                   what is left of that box after them: without taking them out, a page that opens a
+                   surah runs its last line — and the ayah medallion on it — into the foot band */
+                const pitchFit = Math.max(8, (availH - extraUnits * size) / printed.length);
+                const step = Math.max(1, Math.floor((Math.min(pitch, pitchFit) - 0.5) * 4) / 4);
                 printed.forEach((line) => {
                     line.style.letterSpacing = '0px';
                     line.style.textAlign = 'right';

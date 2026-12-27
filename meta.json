@@ -1428,7 +1428,7 @@
       "format": "esm"
     },
     "src/screens/Mushaf.tsx": {
-      "bytes": 119254,
+      "bytes": 119670,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -2927,10 +2927,10 @@
       },
       "bytes": 9185
     },
-    "chunk-CBYU2GW2.js": {
+    "chunk-PNUJKKMA.js": {
       "imports": [
         {
-          "path": "chunk-6GIX2QQ5.js",
+          "path": "chunk-3P4DIHF6.js",
           "kind": "import-statement"
         },
         {
@@ -3724,7 +3724,7 @@
       },
       "bytes": 4105
     },
-    "chunk-5VZREZ4O.js": {
+    "chunk-CTH6N6QY.js": {
       "imports": [
         {
           "path": "chunk-KMWEJ3RC.js",
@@ -3787,7 +3787,7 @@
       "entryPoint": "src/screens/Mushaf.tsx",
       "inputs": {
         "src/screens/Mushaf.tsx": {
-          "bytesInOutput": 58234
+          "bytesInOutput": 58281
         },
         "src/data/quranPages.json": {
           "bytesInOutput": 4652
@@ -3814,7 +3814,7 @@
           "bytesInOutput": 1634
         }
       },
-      "bytes": 6130249
+      "bytes": 6130296
     },
     "chunk-KMWEJ3RC.js": {
       "imports": [],
@@ -4016,7 +4016,7 @@
     "main.js": {
       "imports": [
         {
-          "path": "chunk-6GIX2QQ5.js",
+          "path": "chunk-3P4DIHF6.js",
           "kind": "import-statement"
         },
         {
@@ -4136,7 +4136,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-5VZREZ4O.js",
+          "path": "chunk-CTH6N6QY.js",
           "kind": "dynamic-import"
         },
         {
@@ -4148,11 +4148,11 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-5VZREZ4O.js",
+          "path": "chunk-CTH6N6QY.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-5VZREZ4O.js",
+          "path": "chunk-CTH6N6QY.js",
           "kind": "dynamic-import"
         },
         {
@@ -4228,7 +4228,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-CBYU2GW2.js",
+          "path": "chunk-PNUJKKMA.js",
           "kind": "dynamic-import"
         },
         {
@@ -4292,7 +4292,7 @@
       },
       "bytes": 57796
     },
-    "chunk-6GIX2QQ5.js": {
+    "chunk-3P4DIHF6.js": {
       "imports": [
         {
           "path": "chunk-E7ON7U3H.js",
