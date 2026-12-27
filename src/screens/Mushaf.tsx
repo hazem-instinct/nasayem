@@ -824,53 +824,6 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
                     line.style.lineHeight = `${step}px`;
                     line.style.transform = 'none';
                 });
-                /* في خط الصفحة الكلمة مرسومة أوسع من مسافتها (الخطاط بيدخّل آخر حرف في اللي بعده)،
-                   فالكلمات كانت تتراكب على السطر الزحمة — وآخر سطر في أول صفحة السورة بيبان فيه
-                   أكتر. بنقيس عرض حبر كل كلمة بالخط نفسه وبحجم الصفحة، ونحط صندوقها بعرضه ناقص
-                   سماحية صغيرة، فالكلمات تتلاقى زي المطبوع بدل ما تتركب. الميداليات (نهاية الآية)
-                   بتفضل بمسافتها عشان ما تزحفش. */
-                const faceReady = (at: number) => {
-                    try {
-                        return Boolean(document.fonts && document.fonts.check(`${at}px "${qcfFamily(page)}"`));
-                    } catch {
-                        return false;
-                    }
-                };
-                const inkCanvas = document.createElement('canvas');
-                const inkCtx = inkCanvas.getContext('2d');
-                const INK_ALLOW = 2.5;
-                const inkWidth = (word: string, at: number) => {
-                    if (!inkCtx) return 0;
-                    inkCtx.font = `${at}px "${qcfFamily(page)}"`;
-                    const m = inkCtx.measureText(word);
-                    return Math.abs(m.actualBoundingBoxLeft || 0) + Math.abs(m.actualBoundingBoxRight || 0);
-                };
-                const applyInk = (at: number) => {
-                    printed.forEach((line) => {
-                        line.querySelectorAll<HTMLElement>('.qcf-word:not(.is-end)').forEach((word) => {
-                            const ink = inkWidth(word.textContent || '', at);
-                            if (!ink) return;
-                            word.style.display = 'inline-block';
-                            word.style.textAlign = 'center';
-                            word.style.overflow = 'visible';
-                            word.style.width = `${Math.max(1, ink - INK_ALLOW)}px`;
-                        });
-                    });
-                };
-                if (faceReady(size)) {
-                    applyInk(size);
-                    /* لو سطر بقى أوسع من الإطار، الصفحة كلها بتنزل شوية بدل ما السطر يخرج */
-                    for (let guard = 0; guard < 14; guard += 1) {
-                        const widestNow = printed.reduce((m, line) => Math.max(m, line.getBoundingClientRect().width), 0);
-                        if (widestNow <= availW + 0.5) break;
-                        size = Math.max(8, Math.floor((size - 0.5) * 4) / 4);
-                        text.style.fontSize = `${size}px`;
-                        printed.forEach((line) => {
-                            line.style.lineHeight = `${step}px`;
-                        });
-                        applyInk(size);
-                    }
-                }
                 /* the arithmetic above is the plan; this makes sure the plan fits, in case a band,
                    a basmala or a rounding leaves the page a hair too tall */
                 /* the plan above is arithmetic; this is the geometry: if the last line still runs
