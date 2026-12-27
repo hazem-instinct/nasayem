@@ -208,17 +208,16 @@ export function searchQuran(question: string, limit = 6): AyahHit[] {
                 if (!byKey.has(k)) byKey.set(k, new Set());
                 byKey.get(k)?.add(tail(item));
             }
-            const missing = pairs.filter((pair) => {
-                const endings = byKey.get(pair.key);
-                return !(endings && endings.has(pair.tail));
-            });
+            /* Every word the question is about has to be in the verse. One word in common is
+               not a match: «صلاة الوتر» would otherwise answer with the verse about shortening
+               prayer in travel, which shares only «الصلاة». A missing word is forgiven only
+               when the Quran's own name for that subject is in the verse instead. */
+            const missing = words.filter((word) => !set.has(word));
             if (missing.length === 0) {
                 hits.push({ at, score, matched, relatedHits });
                 continue;
             }
-            /* One word of the question may be carried by the subject's other name, but only when
-               the verse does speak about it: no match at all stays a look-alike and is dropped. */
-            if (relatedHits && (matched.length || words.length === 1) && missing.length <= 1) {
+            if (relatedHits && missing.length === 1 && missing[0] in RELATED) {
                 hits.push({ at, score, matched, relatedHits });
             }
         }
