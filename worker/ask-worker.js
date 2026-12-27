@@ -12,7 +12,8 @@
    here is written by the model about religion; when no passage is retrieved the app says so
    plainly and shows the Quran and hadith it does have. Flip to false to bring the model path
    back for an uncovered question. */
-const GROUNDED_ONLY = true;
+/* the app never refuses: the general answer covers what the verified corpus does not. */
+const GROUNDED_ONLY = false;
 const NO_TEXT_LINE =
     'مفيش نص فقهي متحقق عندي في المسألة دي، فمش هأفتي من غير نص. اللي تحت نصوص قرآن وأحاديث في الموضوع، وتراجع المسألة مع عالم.';
 const MODEL = 'gemini-3.5-flash-lite';
@@ -690,18 +691,7 @@ export default {
             /* no verified text for this topic: the general path answers, or asks for a scholar */
         }
         if (!passages.length && !general) return json({ fallback: true, reason: 'no-passages' });
-        /* grounded mode: no verified passage means no ruling, said plainly */
-        if (GROUNDED_ONLY && general) {
-            return json({
-                answer: NO_TEXT_LINE,
-                label: '',
-                needsScholar: false,
-                verified: false,
-                dropped: 0,
-                passages: passages.length,
-                ms: 0,
-            });
-        }
+        /* no refusal path: every question is answered, and the label says when it is general */
 
         const started = Date.now();
         let response;

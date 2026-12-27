@@ -5,6 +5,8 @@
  * to the verse on quran.com. Nothing here writes a sentence of its own.
  */
 
+import { speaksToQuestion } from './ask';
+
 export type OnlineAyah = { surah: number; ayah: number; text: string };
 
 const SEARCH = 'https://api.alquran.cloud/v1/search';
@@ -34,6 +36,9 @@ export async function searchQuranOnline(question: string, limit = 4): Promise<On
             for (const match of data.data?.matches ?? []) {
                 const key = `${match.surah.number}:${match.numberInSurah}`;
                 if (seen.has(key)) continue;
+                /* the search engine's own idea of a match is not evidence: the verse has to
+                   carry the question's words, or it is a card about another subject */
+                if (!speaksToQuestion(match.text, question)) continue;
                 seen.add(key);
                 found.push({ surah: match.surah.number, ayah: match.numberInSurah, text: match.text });
                 if (found.length >= limit) return found;

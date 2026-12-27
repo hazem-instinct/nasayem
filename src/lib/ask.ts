@@ -123,6 +123,21 @@ export function queryWords(question: string) {
     return queryPairs(question).map((pair) => pair.key);
 }
 
+/** Does this verse speak about the question in the question's own words?
+ *
+ * The online search matches loosely: «العادة السرية» comes back with verses about «العِدَّة»,
+ * a different subject that the engine links to by spelling. A card under an answer is read as
+ * evidence, so a verse is shown only when it speaks in one of the question's own words. No card
+ * is better than a card that answers something else. */
+export function speaksToQuestion(text: string, question: string): boolean {
+    const words = queryWords(question);
+    if (!words.length) return false;
+    const tokens = new Set(normalizeArabic(text).split(' ').filter(Boolean).map(bare));
+    /* at least one of the question's own words, in the verse's own words. A verse that shares
+       nothing with the question is a look-alike from the search engine, not evidence. */
+    return words.some((word) => tokens.has(word));
+}
+
 /** Words the Quran uses for the same subject the question asks about.
  *
  * They are never required: they lift the verse that actually speaks about the subject above one
