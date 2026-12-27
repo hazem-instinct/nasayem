@@ -227,13 +227,23 @@
       ],
       "format": "esm"
     },
+    "src/lib/version.ts": {
+      "bytes": 102,
+      "imports": [],
+      "format": "esm"
+    },
     "src/lib/updates.ts": {
-      "bytes": 2923,
+      "bytes": 2929,
       "imports": [
         {
           "path": "node_modules/react/index.js",
           "kind": "import-statement",
           "original": "react"
+        },
+        {
+          "path": "src/lib/version.ts",
+          "kind": "import-statement",
+          "original": "./version"
         }
       ],
       "format": "esm"
@@ -2906,10 +2916,10 @@
       },
       "bytes": 9185
     },
-    "chunk-SLIBCUU5.js": {
+    "chunk-EFOVYG7K.js": {
       "imports": [
         {
-          "path": "chunk-ACEUBBX4.js",
+          "path": "chunk-OAV4VCT3.js",
           "kind": "import-statement"
         },
         {
@@ -3995,7 +4005,7 @@
     "main.js": {
       "imports": [
         {
-          "path": "chunk-ACEUBBX4.js",
+          "path": "chunk-OAV4VCT3.js",
           "kind": "import-statement"
         },
         {
@@ -4207,7 +4217,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-SLIBCUU5.js",
+          "path": "chunk-EFOVYG7K.js",
           "kind": "dynamic-import"
         },
         {
@@ -4271,7 +4281,7 @@
       },
       "bytes": 57796
     },
-    "chunk-ACEUBBX4.js": {
+    "chunk-OAV4VCT3.js": {
       "imports": [
         {
           "path": "chunk-E7ON7U3H.js",
@@ -4284,14 +4294,17 @@
         "c"
       ],
       "inputs": {
+        "src/lib/version.ts": {
+          "bytesInOutput": 13
+        },
         "src/lib/updates.ts": {
-          "bytesInOutput": 1157
+          "bytesInOutput": 1148
         },
         "src/data/donate.ts": {
           "bytesInOutput": 755
         }
       },
-      "bytes": 1989
+      "bytes": 1993
     },
     "chunk-R2T75MB3.js": {
       "imports": [],

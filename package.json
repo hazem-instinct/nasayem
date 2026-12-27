@@ -3,7 +3,8 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "build": "npm run build:js && npm run shell-manifest && npm run build:css && npm run version-json",
+    "build": "npm run app-version && npm run build:js && npm run shell-manifest && npm run build:css && npm run version-json",
+    "app-version": "node scripts/app-version.mjs",
     "shell-manifest": "node scripts/shell-manifest.mjs",
     "build:js": "rm -f chunk-*.js && esbuild src/main.tsx --bundle --splitting --format=esm --minify --target=es2019 --define:process.env.NODE_ENV='\"production\"' --outdir=. --entry-names=main --chunk-names=chunk-[hash] --metafile=meta.json --log-level=warning",
     "build:css": "esbuild src/style.css --minify --outfile=main.css --log-level=warning",
