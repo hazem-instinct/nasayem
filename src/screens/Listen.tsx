@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Card, CardTitle, Note, RouteTabs, QURAN_TABS } from '../components/ui';
 import { SURAHS, surahByNumber, surahLabel } from '../data';
 import { RECITERS, reciterById } from '../data/reciters';
-import { folderBitrate, loadAyah, readSurahTimes, rememberBitrate, writeSurahTimes } from '../lib/quranAudio';
+import { audioUrl, folderBitrate, loadAyah, readSurahTimes, rememberBitrate, writeSurahTimes } from '../lib/quranAudio';
 import {
     cancelReciterDownload,
     deleteReciter,
