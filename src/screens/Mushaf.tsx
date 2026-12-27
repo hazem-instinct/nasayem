@@ -559,7 +559,10 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
     const [flip, setFlip] = useState<null | { dir: 'next' | 'prev'; t: number; anim: boolean }>(null);
     const dragRef = useRef<null | { x: number; y: number; active: boolean }>(null);
     const [marker, setMarker] = useState(false);
-    const [bar, setBar] = useState(mode === 'khatma');
+    /* شريط الأدوات السفلي مش بيفتح لوحده في وضع الخاتمة: شريط الخاتمة فوقه فيه نفس التلات
+       أزرار (قرأت / حفظ علامة / انتقال)، فكان بياخد نص الشاشة ويصغّر الصفحة من غير فايدة.
+       الدوسة على الصفحة بتفتحه زي العادة. */
+    const [bar, setBar] = useState(false);
     const khatma = useKhatma();
     // the same store the Home card reads, so the two can never disagree
     const khatmaRead = Math.min(TOTAL_PAGES, Math.max(0, khatma.value.pages));
@@ -748,7 +751,9 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
                    a page whose lines come out short (the Fatiha, a surah's opening) keeps the size
                    and leaves the line short instead of growing */
                 const cap = text.clientWidth * 0.063;
-                let size = Math.max(8, Math.min(60, Math.floor(Math.min(byWidth, cap, byHeight * 0.75) * 4) / 4));
+                const PRINT_PITCH = 1.85;
+                const byPitch = pitch / PRINT_PITCH;
+                let size = Math.max(8, Math.min(60, Math.floor(Math.min(byWidth, cap, byHeight * 0.75, byPitch) * 4) / 4));
                 text.style.fontSize = `${size}px`;
                 /* the same line height on every line of every page: nothing is stretched, so a
                    long line or a short one only moves the size of the whole page */
@@ -1292,6 +1297,11 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
         }
         let step = contentHeight / lines.length;
         let size = ((contentWidth - widestGap) / widest) * 100;
+        /* واحدة من الطبعة: نسبة ثابتة بين حجم الحرف ومسافة السطر، فحبر السطر ما يوصلش
+           للسطر اللي تحته. لو الصندوق أقصر من إنه يشيل السطور كلها بالنسبة دي، الصفحة
+           كلها بتصغر مع بعضها — الحرف والمسافة — بدل ما السطور تزنق في بعضها. */
+        const PRINT_PITCH = 1.85;
+        size = Math.min(size, step / PRINT_PITCH);
         container.style.fontSize = `${size}px`;
         container.style.lineHeight = `${step}px`;
         /* the print fills the leaf's width and still fits fifteen lines: if the lines come out taller
