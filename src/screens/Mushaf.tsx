@@ -11,7 +11,7 @@ import pageStarts from '../data/quranPages.json';
 import SURAHS_META from '../data/surahsMeta.json';
 import QURAN_LINES_RAW from '../data/quranLines.json';
 import QURAN_CODES_RAW from '../data/quranCodes.json';
-import { ensureQcfFont, prefetchQcfFonts, qcfFamily } from '../lib/qcfFont';
+import { ensureQcfFont, prefetchQcfFonts, qcfFamily, qcfReady } from '../lib/qcfFont';
 import { checkRecitation, tokenize, useListen, useMicLevel, wordsMatch, type CheckResult } from '../lib/recite';
 import { playWordAudio, stopWordAudio } from '../lib/wordAudio';
 import { useAudioListen } from '../lib/reciteAudio';
@@ -42,9 +42,49 @@ const surahMeta = (n: number) => SURAHS_META[n - 1] ?? { n, ayahs: 0, place: 'ma
 
 /* The page a turn uncovers: the neighbouring leaf drawn from its own page font, without any of
    the reading state, so the paper under the turning leaf is a real page and not empty. */
+/** بيبقى true لما خط الصفحة يبقى على الجهاز؛ الورقة اللي تحت الإصبع والغلاف بيسألوا قبل الرسم. */
+function useQcfReady(n: number) {
+    const [ok, setOk] = useState(() => qcfReady(n));
+    React.useEffect(() => {
+        let alive = true;
+        if (qcfReady(n)) {
+            setOk(true);
+            return () => {
+                alive = false;
+            };
+        }
+        void ensureQcfFont(n).then((done) => {
+            if (alive && done) setOk(true);
+        });
+        return () => {
+            alive = false;
+        };
+    }, [n]);
+    return ok;
+}
+
 function PageGhost({ n }: { n: number }) {
     const lines = QURAN_CODES[n - 1];
+    const ready = useQcfReady(n);
     const font = { fontFamily: `"${qcfFamily(n)}", 'KFGQPC Naskh', serif` } as React.CSSProperties;
+    /* أكواد الصفحة حروف خاصة مش في أي خط تاني: لو الخط لسه مجاش، الورقة اللي بتظهر
+       تحت الإصبع كانت بتطلع فاضية أو مربعات. بنرسم النص العادي بداله لحد ما الخط يوصل. */
+    if (!ready) {
+        const plain = QURAN_LINES[n - 1] ?? [];
+        return (
+            <div className="deen-ghost" aria-hidden="true">
+                {plain.map((line, lineIndex) => (
+                    <div className="deen-pline" key={`ghp-${lineIndex}`}>
+                        {line.map(([s, a, text], segIndex) => (
+                            <span className="deen-leaf-ayah" key={`ghp-${lineIndex}-${segIndex}`}>
+                                {text}
+                            </span>
+                        ))}
+                    </div>
+                ))}
+            </div>
+        );
+    }
     if (!lines || !lines.length) return <div className="deen-ghost" style={font} aria-hidden="true" />;
     const headKey = lines[0]?.[0]?.[1] ?? '';
     const [headSurah, headAyah] = headKey.split(':').map(Number);
@@ -614,13 +654,32 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
 
     useEffect(() => {
         let alive = true;
-        void ensureQcfFont(page).then((ok) => {
-            if (!alive || !ok) return;
-            setGlyphPage(page);
-            prefetchQcfFonts(page);
-        });
+        let tries = 0;
+        let timer = 0;
+        /* خط الصفحة بييجي من الشبكة، وأول محاولة بتحصل أحيانًا والسيرفر لسه بيثبّت الـworker
+           أو النت متقطع لحظة. قبل كده كانت المحاولة بتفشل وخلاص، فالصفحة تقعد بالنص العادي
+           طول الجلسة — وده اللي كان بيشوفه المستخدم صفحة ناقصة أو حروف غلط. */
+        const attempt = () => {
+            void ensureQcfFont(page).then((ok) => {
+                if (!alive) return;
+                if (ok) {
+                    setGlyphPage(page);
+                    prefetchQcfFonts(page);
+                    return;
+                }
+                tries += 1;
+                if (tries < 5) timer = window.setTimeout(attempt, tries * 1200);
+            });
+        };
+        attempt();
+        const online = () => {
+            if (alive) attempt();
+        };
+        window.addEventListener('online', online);
         return () => {
             alive = false;
+            window.clearTimeout(timer);
+            window.removeEventListener('online', online);
         };
     }, [page]);
 
@@ -879,7 +938,7 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
         const id = window.setTimeout(() => {
             if (page < TOTAL_PAGES) void ensureQcfFont(page + 1);
             if (page > 1) void ensureQcfFont(page - 1);
-        }, 1100);
+        }, 150);
         return () => window.clearTimeout(id);
     }, [page]);
 

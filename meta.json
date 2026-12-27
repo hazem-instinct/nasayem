@@ -1359,7 +1359,7 @@
       "imports": []
     },
     "src/lib/qcfFont.ts": {
-      "bytes": 4252,
+      "bytes": 5556,
       "imports": [
         {
           "path": "src/data/quranCodes.json",
@@ -1428,7 +1428,7 @@
       "format": "esm"
     },
     "src/screens/Mushaf.tsx": {
-      "bytes": 113709,
+      "bytes": 116292,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -2927,10 +2927,10 @@
       },
       "bytes": 9185
     },
-    "chunk-WCI3FW2F.js": {
+    "chunk-5HCQ5X63.js": {
       "imports": [
         {
-          "path": "chunk-LXUBQP3C.js",
+          "path": "chunk-5PLZTSBT.js",
           "kind": "import-statement"
         },
         {
@@ -3724,7 +3724,7 @@
       },
       "bytes": 4105
     },
-    "chunk-ZY4A56FK.js": {
+    "chunk-ZP3XNHSV.js": {
       "imports": [
         {
           "path": "chunk-KMWEJ3RC.js",
@@ -3787,7 +3787,7 @@
       "entryPoint": "src/screens/Mushaf.tsx",
       "inputs": {
         "src/screens/Mushaf.tsx": {
-          "bytesInOutput": 56950
+          "bytesInOutput": 57642
         },
         "src/data/quranPages.json": {
           "bytesInOutput": 4652
@@ -3802,7 +3802,7 @@
           "bytesInOutput": 1948993
         },
         "src/lib/qcfFont.ts": {
-          "bytesInOutput": 1142
+          "bytesInOutput": 1295
         },
         "src/lib/wordAudio.ts": {
           "bytesInOutput": 1560
@@ -3814,7 +3814,7 @@
           "bytesInOutput": 1634
         }
       },
-      "bytes": 6128811
+      "bytes": 6129656
     },
     "chunk-KMWEJ3RC.js": {
       "imports": [],
@@ -4016,7 +4016,7 @@
     "main.js": {
       "imports": [
         {
-          "path": "chunk-LXUBQP3C.js",
+          "path": "chunk-5PLZTSBT.js",
           "kind": "import-statement"
         },
         {
@@ -4136,7 +4136,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-ZY4A56FK.js",
+          "path": "chunk-ZP3XNHSV.js",
           "kind": "dynamic-import"
         },
         {
@@ -4148,11 +4148,11 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-ZY4A56FK.js",
+          "path": "chunk-ZP3XNHSV.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-ZY4A56FK.js",
+          "path": "chunk-ZP3XNHSV.js",
           "kind": "dynamic-import"
         },
         {
@@ -4228,7 +4228,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-WCI3FW2F.js",
+          "path": "chunk-5HCQ5X63.js",
           "kind": "dynamic-import"
         },
         {
@@ -4292,7 +4292,7 @@
       },
       "bytes": 57796
     },
-    "chunk-LXUBQP3C.js": {
+    "chunk-5PLZTSBT.js": {
       "imports": [
         {
           "path": "chunk-E7ON7U3H.js",

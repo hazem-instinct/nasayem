@@ -9,6 +9,9 @@
  * QCF-SOURCE.txt.
  */
 const CDN = 'https://static.qurancdn.com/fonts/quran/hafs/v2/woff2';
+/* نفس خطوط الصفحات متحزمة مع الموقع في fonts/، فبنقراها من عندنا الأول: مفيش CORS،
+   والـservice worker بيحفظها، ومابتقفش لو CDN خارجي اتأخر أو اتحجب. الـCDN بديل. */
+const WEB_DIR = './fonts';
 /* لو خطوط الصفحات متحزمة مع التطبيق (نسخة الـAPK) بنقراها من جوه التطبيق،
    ومانحتاجش نت خالص. ملف index.json هو اللي بيقول لنا إنها موجودة. */
 const LOCAL_DIR = './assets/mushaf-fonts';
@@ -27,6 +30,10 @@ import QURAN_CODES_RAW from '../data/quranCodes.json';
 const QURAN_CODES = QURAN_CODES_RAW as unknown as string[][][];
 
 const started = new Map<number, Promise<boolean>>();
+/* الصفحات اللي خطها بقى على الجهاز فعلاً. الكومبوننت بيسأل قبل ما يرسم أكواد الخط،
+   لأن الكودات دي حروف خاصة (private use) مش موجودة في أي خط تاني. */
+const ready = new Set<number>();
+export const qcfReady = (page: number) => ready.has(page);
 
 /** True when the loaded face actually draws the glyph codes this page is made of. */
 function coversPage(family: string, page: number): boolean {
@@ -58,27 +65,41 @@ export function ensureQcfFont(page: number): Promise<boolean> {
     if (hit) return hit;
     const family = qcfFamily(page);
     const run = (async () => {
-        try {
-            /* document.fonts.check() answers true for a family it has never heard of, so the
-               face is always built and loaded once, and only a loaded face counts */
-            const local = await localFontsAvailable();
-            const src = local ? `${LOCAL_DIR}/p${page}.woff2` : `${CDN}/p${page}.woff2`;
-            const face = new FontFace(family, `url(${src})`, { display: 'block' });
-            await face.load();
-            document.fonts.add(face);
-            /* a face can load and still draw nothing for this page's own codes (a wrong or empty
-               file, or a cache that kept an error page). The page text is glyph codes, so that
-               would show as boxes: measure one of the page's codes against a code the font cannot
-               have, and only trust the face when the two widths differ. */
-            if (!coversPage(family, page)) {
-                started.delete(page);
-                return false;
+        /* document.fonts.check() answers true for a family it has never heard of, so the
+           face is always built and loaded once, and only a loaded face counts */
+        const local = await localFontsAvailable();
+        const sources = local
+            ? [`${LOCAL_DIR}/p${page}.woff2`]
+            : [`${WEB_DIR}/p${page}.woff2`, `${CDN}/p${page}.woff2`];
+        for (const src of sources) {
+            let face: FontFace | null = null;
+            try {
+                face = new FontFace(family, `url(${src})`, { display: 'block' });
+                await face.load();
+                document.fonts.add(face);
+                /* a face can load and still draw nothing for this page's own codes (a wrong or
+                   empty file, a 404 page kept by a cache). The page text is glyph codes, so that
+                   would show as boxes: measure one of the page's codes against a code the font
+                   cannot have, and only trust the face when the two widths differ. */
+                if (coversPage(family, page)) {
+                    ready.add(page);
+                    return true;
+                }
+                document.fonts.delete(face);
+            } catch {
+                if (face) {
+                    try {
+                        document.fonts.delete(face);
+                    } catch {
+                        /* the face was never added */
+                    }
+                }
             }
-            return true;
-        } catch {
-            started.delete(page);
-            return false;
         }
+        /* مش بنيأس: الصفحة تفضل بالنص العادي، والنداء الجاي (retry أو رجوع للصفحة)
+           بيحاول تاني بدل ما الصفحة تقعد ناقصة طول الجلسة. */
+        started.delete(page);
+        return false;
     })();
     started.set(page, run);
     return run;
