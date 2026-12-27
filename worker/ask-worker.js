@@ -637,6 +637,73 @@ function validateGeneral(answer, passages) {
 
 /** One recorded segment in, the Arabic that was said out. No checking, no tidying: the app
  *  compares it with the ayah itself, and a corrected word here would hide a mistake there. */
+/** Words a question and a text share, for retrieval only: this ranks candidate evidence, it never
+ * decides the answer. The decision belongs to the model, which sees the question and the text. */
+function contentWords(text) {
+    return String(text || '')
+        .replace(/[\u064B-\u0652\u0670\u06D6-\u06ED]/g, '')
+        .replace(/[^\u0621-\u064A\s]/g, ' ')
+        .split(/\s+/)
+        .filter((word) => word.length > 2);
+}
+
+/** The verified entries worth showing the model for this question, best overlap first.
+ * Nothing here answers anything: a candidate the model judges irrelevant is simply not used. */
+function candidatesFor(question) {
+    const asked = new Set(contentWords(question));
+    return FOUR_TOPICS.map((entry) => {
+        const prose = entry.prose;
+        const body = [entry.name, prose?.head ?? '', ...(prose?.points ?? []), prose?.summary ?? '', ...(entry.schools ?? []).map((item) => item.text)].join(' ');
+        const words = new Set(contentWords(body));
+        let score = 0;
+        for (const word of asked) if (words.has(word)) score += 1;
+        return { entry, score };
+    })
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 3)
+        .map((item) => item.entry);
+}
+
+/** One question, the evidence we hold, and the judgement we ask for: does this evidence answer
+ * this question, or does the question need an answer of its own? */
+function promptJudge(question, passages, candidates) {
+    const evidence = candidates
+        .map((entry, index) => {
+            const prose = entry.prose;
+            const lines = [
+                `[${index + 1}] ${entry.name}`,
+                prose ? `الخلاصة: ${prose.head}` : entry.summary ? `الخلاصة: ${entry.summary}` : '',
+                ...(prose ? prose.points.map((point) => `- ${point}`) : (entry.schools ?? []).map((item) => `- ${item.text} (${item.ref})`)),
+            ].filter(Boolean);
+            return lines.join('\n');
+        })
+        .join('\n\n');
+    const sources = passages.length
+        ? passages.map((passage, index) => `(${index + 1}) ${passage.ref}: ${passage.text}`).join('\n')
+        : 'لا يوجد.';
+    return [
+        'أنت تجيب سؤال شخص مسلم بالعربية المصرية، جوابًا مباشرًا كأن شيخًا يجيب.',
+        '',
+        `السؤال: ${question}`,
+        '',
+        'نصوص متحققة عندنا قد تصلح للسؤال (وليست كلها تصلح):',
+        evidence || 'لا يوجد.',
+        '',
+        'آيات وأحاديث استرجعها التطبيق (قد لا تكون في الموضوع):',
+        sources,
+        '',
+        'القواعد:',
+        '١. أول سطر: الجواب نفسه في جملة واحدة. بلا مقدمة ولا تحية ولا علامات تنصيص.',
+        '٢. لا تستخدم نصًا من النصوص المتحققة إلا إذا كان فعلًا يجيب هذا السؤال بعينه. تشابه كلمة واحدة ليس إجابة.',
+        '٣. إن استخدمت نصًا متحققًا فاذكر مرجعه داخل النقطة كما هو مكتوب (الكتاب والصفحة أو السورة والآية).',
+        '٤. إن لم يوجد نص يجيب السؤال، أجب من علمك العام بجواب صحيح مباشر، ولا تنسبه إلى كتاب أو صفحة.',
+        '٥. بعد النقاط سطر أخير يبدأ بـ «الخلاصة:» فيه ما يفعله السائل عمليًا.',
+        '٦. لا تذكر خلاف المذاهب إلا في سطر قصير جدًا إن كان يغير العمل.',
+        '',
+        'أعد JSON فقط بالشكل: {"answer": "الجواب كاملًا بأسطره", "usedTopic": "اسم النص المتحقق الذي استخدمته حرفيًا أو null"}',
+    ].join('\n');
+}
+
 async function transcribe(env, body) {
     const audio = typeof body?.audio === 'string' ? body.audio : '';
     const mime = String(body?.mime ?? 'audio/webm').split(';')[0].trim();
@@ -701,29 +768,56 @@ export default {
             }))
             .filter((passage) => passage.text.length > 20);
         if (!question) return json({ error: 'no-question' }, 400);
-        /* compare mode: the four schools, each with its own verified text. No model is asked,
-           so nothing here can be invented; a topic with no verified text asks for a scholar. */
+        /* The question is understood, not keyword-matched. Verified entries are retrieved as
+           evidence, the model judges whether one of them actually answers this question, and the
+           label says which it used — or that the answer is general. */
         if (mode === 'compare') {
-            const topic = FOUR_TOPICS.find(
-                (entry) => entry.q.test(question) && (!entry.need || entry.need.test(question)) && !(entry.avoid && entry.avoid.test(question)),
-            );
-            if (topic) {
-                /* the same verified passages, said as an answer instead of shown as quote cards */
-                const prose = topic.prose;
-                const answer = prose
-                    ? [prose.head, ...prose.points.map((point) => `• ${point}`), `الخلاصة: ${prose.summary}`].join('\n')
-                    : null;
-                return json({
-                    needsScholar: false,
-                    verified: true,
-                    topic: topic.name,
-                    label: topic.name,
-                    answer,
-                    schools: prose ? [] : topic.schools,
-                    summary: prose ? '' : topic.summary,
-                });
+            const candidates = candidatesFor(question);
+            let judged;
+            try {
+                judged = await fetch(
+                    `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${env.GEMINI_API_KEY}`,
+                    {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ role: 'user', parts: [{ text: promptJudge(question, passages, candidates) }] }],
+                            generationConfig: { temperature: 0.3, maxOutputTokens: 700 },
+                        }),
+                    },
+                );
+            } catch {
+                return json({ fallback: true, reason: 'upstream' });
             }
-            /* no verified text for this topic: the general path answers, or asks for a scholar */
+            if (!judged.ok) return json({ fallback: true, reason: `upstream-${judged.status}` }, 200);
+            const judgedData = await judged.json().catch(() => null);
+            const raw = (judgedData?.candidates?.[0]?.content?.parts ?? [])
+                .map((part) => part.text ?? '')
+                .join('')
+                .trim();
+            let parsed = null;
+            const open = raw.indexOf('{');
+            const close = raw.lastIndexOf('}');
+            if (open >= 0 && close > open) {
+                try {
+                    parsed = JSON.parse(raw.slice(open, close + 1));
+                } catch {
+                    parsed = null;
+                }
+            }
+            const answer = String(parsed?.answer ?? '').trim();
+            if (!answer) return json({ fallback: true, reason: 'no-answer' });
+            const usedName = String(parsed?.usedTopic ?? '').trim();
+            const used = candidates.find((entry) => entry.name === usedName) ?? null;
+            return json({
+                needsScholar: false,
+                verified: Boolean(used),
+                topic: used ? used.name : '',
+                label: used ? used.name : 'جواب عام، مش مسند لمذهب، راجعه مع عالم',
+                answer,
+                schools: [],
+                summary: '',
+            });
         }
         if (!passages.length && !general) return json({ fallback: true, reason: 'no-passages' });
         /* no refusal path: every question is answered, and the label says when it is general */

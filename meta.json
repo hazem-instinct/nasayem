@@ -1967,7 +1967,7 @@
       "format": "esm"
     },
     "src/screens/Ask.tsx": {
-      "bytes": 22031,
+      "bytes": 22218,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -2922,10 +2922,10 @@
       },
       "bytes": 9185
     },
-    "chunk-4C4QBPTS.js": {
+    "chunk-KB3H4NVX.js": {
       "imports": [
         {
-          "path": "chunk-LBGBIA2C.js",
+          "path": "chunk-AVLNSC3R.js",
           "kind": "import-statement"
         },
         {
@@ -3293,7 +3293,7 @@
       },
       "bytes": 11153
     },
-    "chunk-FE2JTP4M.js": {
+    "chunk-WLGT5K6R.js": {
       "imports": [
         {
           "path": "chunk-KMWEJ3RC.js",
@@ -3342,7 +3342,7 @@
       "entryPoint": "src/screens/Ask.tsx",
       "inputs": {
         "src/screens/Ask.tsx": {
-          "bytesInOutput": 11537
+          "bytesInOutput": 11521
         },
         "src/lib/ask.ts": {
           "bytesInOutput": 4960
@@ -3360,7 +3360,7 @@
           "bytesInOutput": 1511
         }
       },
-      "bytes": 23045
+      "bytes": 23029
     },
     "chunk-OAOCBGQQ.js": {
       "imports": [
@@ -4011,7 +4011,7 @@
     "main.js": {
       "imports": [
         {
-          "path": "chunk-LBGBIA2C.js",
+          "path": "chunk-AVLNSC3R.js",
           "kind": "import-statement"
         },
         {
@@ -4175,7 +4175,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-FE2JTP4M.js",
+          "path": "chunk-WLGT5K6R.js",
           "kind": "dynamic-import"
         },
         {
@@ -4223,7 +4223,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-4C4QBPTS.js",
+          "path": "chunk-KB3H4NVX.js",
           "kind": "dynamic-import"
         },
         {
@@ -4287,7 +4287,7 @@
       },
       "bytes": 57796
     },
-    "chunk-LBGBIA2C.js": {
+    "chunk-AVLNSC3R.js": {
       "imports": [
         {
           "path": "chunk-E7ON7U3H.js",

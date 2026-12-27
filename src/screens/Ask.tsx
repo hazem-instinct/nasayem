@@ -275,7 +275,10 @@ export default function Ask() {
        The first sentence is the heading; everything after it is the body. */
     /* the four schools carry their own references, so the generic cards would only add noise;
        a ruling the app has no reference for shows no cards at all */
-    const hideCards = modelSchools.length > 0 || (modelNeedsScholar && Boolean(modelAnswer));
+    /* No quote cards under an answer any more: the answer carries its sources inside its own
+       lines, and a card the retrieval picked on a shared word reads as evidence for a ruling it
+       does not support. One prose answer, every question. */
+    const hideCards = true;
 
     const answerParts = (() => {
         const text = modelAnswer.trim();
