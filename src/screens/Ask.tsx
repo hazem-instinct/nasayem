@@ -6,7 +6,8 @@ import { searchQuran, type AyahHit } from '../lib/ask';
 import { loadTafsir, type TafsirResult } from '../lib/tafsir';
 import { ayahText as quranAyah, surahByNumber, surahLabel } from '../data';
 import { OFFLINE_TEXT } from '../lib/net';
-import { searchHadith, SUNNAH_SLUG, type HadithHit } from '../lib/hadithSearch';
+import { graderArabic, searchHadith, SUNNAH_SLUG, type HadithHit } from '../lib/hadithSearch';
+import { gradeArabic } from '../lib/hadith';
 import { searchQuranOnline, type OnlineAyah } from '../lib/askOnline';
 import { type Passage } from '../lib/composeAnswer';
 import { loadIbnKathir, type TafsirPassage } from '../lib/explain';
@@ -64,12 +65,27 @@ function buildPassages(local: Local[], online: OnlineAyah[], hadiths: HadithHit[
             text: quranAyah(card.surah, card.ayah),
             link: `https://quran.com/${card.surah}/${card.ayah}`,
         })),
-        ...hadiths.slice(0, 2).map((hit) => ({
-            kind: 'hadith' as const,
-            ref: `${hit.collectionName} ${ar(hit.number)}`,
-            text: hit.text,
-            link: `https://sunnah.com/${SUNNAH_SLUG[hit.collectionId] ?? hit.collectionId}:${hit.number}`,
-        })),
+        ...hadiths.slice(0, 2).map((hit) => {
+            /* The grade travels with the hadith. An answer that names the collection and the
+               number but never the grade tells the reader less than the book does, and the model
+               cannot say a grade it was never shown. Where the graders split, both are named:
+               one grade shown alone would hide a disagreement on a religious ruling. */
+            const graded = hit.grades
+                .map((item) => ({ name: graderArabic(item.name), grade: gradeArabic(item.grade) }))
+                .filter((item) => item.grade);
+            const one = new Set(graded.map((item) => item.grade)).size <= 1;
+            const grade = !graded.length
+                ? ''
+                : one
+                  ? graded[0].grade
+                  : graded.map((item) => `${item.grade} عند ${item.name}`).join('، ');
+            return {
+                kind: 'hadith' as const,
+                ref: `${hit.collectionName} ${ar(hit.number)}${grade ? ` — ${grade}` : ''}`,
+                text: hit.text,
+                link: `https://sunnah.com/${SUNNAH_SLUG[hit.collectionId] ?? hit.collectionId}:${hit.number}`,
+            };
+        }),
     ];
 }
 
