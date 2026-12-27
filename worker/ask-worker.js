@@ -8,6 +8,13 @@
  * and if nothing survives the Worker says so and the app falls back to the sources alone.
  */
 
+/* Grounded answers only: a ruling is stated only when a verified passage carries it. Nothing
+   here is written by the model about religion; when no passage is retrieved the app says so
+   plainly and shows the Quran and hadith it does have. Flip to false to bring the model path
+   back for an uncovered question. */
+const GROUNDED_ONLY = true;
+const NO_TEXT_LINE =
+    'مفيش نص فقهي متحقق عندي في المسألة دي، فمش هأفتي من غير نص. اللي تحت نصوص قرآن وأحاديث في الموضوع، وتراجع المسألة مع عالم.';
 const MODEL = 'gemini-3.5-flash-lite';
 const ALLOWED_ORIGIN = 'https://hazem-instinct.github.io';
 const MAX_QUESTION = 400;
@@ -545,10 +552,22 @@ export default {
             const topic = FOUR_TOPICS.find(
                 (entry) => entry.q.test(question) && (!entry.need || entry.need.test(question)) && !(entry.avoid && entry.avoid.test(question)),
             );
-            if (topic) return json({ needsScholar: false, topic: topic.name, label: topic.name, schools: topic.schools, summary: topic.summary });
+            if (topic) return json({ needsScholar: false, verified: true, topic: topic.name, label: topic.name, schools: topic.schools, summary: topic.summary });
             /* no verified text for this topic: the general path answers, or asks for a scholar */
         }
         if (!passages.length && !general) return json({ fallback: true, reason: 'no-passages' });
+        /* grounded mode: no verified passage means no ruling, said plainly */
+        if (GROUNDED_ONLY && general) {
+            return json({
+                answer: NO_TEXT_LINE,
+                label: '',
+                needsScholar: false,
+                verified: false,
+                dropped: 0,
+                passages: passages.length,
+                ms: 0,
+            });
+        }
 
         const started = Date.now();
         let response;
