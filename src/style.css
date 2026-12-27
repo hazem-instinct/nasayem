@@ -4319,6 +4319,33 @@ html[data-theme='dark'] {
     line-height: 2;
     color: #2b2a27;
 }
+/* the answer is a short ruling, then points on their own lines, then a closing line */
+.deen-answer-body p {
+    margin: 0 0 6px;
+}
+.deen-answer-body p:last-child {
+    margin-bottom: 0;
+}
+/* where the answer comes from: the verified reference, or a general answer with no madhhab */
+.deen-answer-source {
+    margin: 10px 0 0;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #8a7333;
+}
+.deen-schools-title {
+    margin: 0 0 8px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #b7f0cd;
+}
+.deen-shell.is-dark .deen-answer-source,
+.deen-shell[data-theme='dark'] .deen-answer-source {
+    color: #d9b455;
+}
+.deen-shell[data-theme='night'] .deen-answer-source {
+    color: #d9b455;
+}
 .deen-shell.is-dark .deen-answer-block,
 .deen-shell[data-theme='dark'] .deen-answer-block {
     background: #10202c;

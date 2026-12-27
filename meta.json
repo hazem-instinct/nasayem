@@ -1946,12 +1946,12 @@
       "format": "esm"
     },
     "src/lib/askModel.ts": {
-      "bytes": 4687,
+      "bytes": 4910,
       "imports": [],
       "format": "esm"
     },
     "src/screens/Ask.tsx": {
-      "bytes": 21163,
+      "bytes": 22031,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -2613,7 +2613,7 @@
       "imports": []
     },
     "src/style.css": {
-      "bytes": 519007,
+      "bytes": 519703,
       "imports": [
         {
           "path": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.4l2.3 5.2 5.3-2.2-2.2 5.3 5.2 2.3-5.2 2.3 2.2 5.3-5.3-2.2L12 21.6l-2.3-5.2-5.3 2.2 2.2-5.3L1.4 11l5.2-2.3-2.2-5.3 5.3 2.2z' fill='none' stroke='%23b5944a' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E",
@@ -3277,7 +3277,7 @@
       },
       "bytes": 11153
     },
-    "chunk-KGTZORRD.js": {
+    "chunk-SNNAWIAL.js": {
       "imports": [
         {
           "path": "chunk-KMWEJ3RC.js",
@@ -3326,7 +3326,7 @@
       "entryPoint": "src/screens/Ask.tsx",
       "inputs": {
         "src/screens/Ask.tsx": {
-          "bytesInOutput": 11222
+          "bytesInOutput": 11537
         },
         "src/lib/ask.ts": {
           "bytesInOutput": 4878
@@ -3341,10 +3341,10 @@
           "bytesInOutput": 772
         },
         "src/lib/askModel.ts": {
-          "bytesInOutput": 1463
+          "bytesInOutput": 1511
         }
       },
-      "bytes": 22586
+      "bytes": 22949
     },
     "chunk-OAOCBGQQ.js": {
       "imports": [
@@ -4159,7 +4159,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-KGTZORRD.js",
+          "path": "chunk-SNNAWIAL.js",
           "kind": "dynamic-import"
         },
         {
@@ -5107,10 +5107,10 @@
       ],
       "inputs": {
         "src/style.css": {
-          "bytesInOutput": 451677
+          "bytesInOutput": 452075
         }
       },
-      "bytes": 451678
+      "bytes": 452076
     }
   }
 }

@@ -20,9 +20,11 @@ export type ModelPassage = { kind: 'quran' | 'hadith'; ref: string; text: string
 export type SchoolAnswer = { school: string; text: string; ref: string; url: string };
 /* why there is no written answer, when the reason is worth telling the reader */
 export type AskBusy = 'rate' | 'unavailable' | null;
-export type AskResult = { text: string | null; needsScholar: boolean; schools: SchoolAnswer[]; summary: string; busy: AskBusy };
+/* where the answer comes from, said in one small line: the verified reference, or a general
+   answer with no madhhab behind it */
+export type AskResult = { text: string | null; label: string; needsScholar: boolean; schools: SchoolAnswer[]; summary: string; busy: AskBusy };
 
-const NOTHING: AskResult = { text: null, needsScholar: false, schools: [], summary: '', busy: null };
+const NOTHING: AskResult = { text: null, label: '', needsScholar: false, schools: [], summary: '', busy: null };
 
 type Attempt =
     | { kind: 'ok'; data: Record<string, unknown> }
@@ -81,6 +83,7 @@ export async function askModel(question: string, passages: ModelPassage[]): Prom
 
     const data = result.data as {
         answer?: string;
+        label?: string;
         needsScholar?: boolean;
         schools?: SchoolAnswer[];
         summary?: string;
@@ -100,6 +103,7 @@ export async function askModel(question: string, passages: ModelPassage[]): Prom
        alone, with no cards under it that would look like the evidence for it */
     return {
         text: answer.length > 20 ? answer : null,
+        label: String(data.label ?? ''),
         needsScholar: data.needsScholar === true,
         schools,
         summary: String(data.summary ?? ''),

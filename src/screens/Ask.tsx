@@ -85,6 +85,7 @@ export default function Ask() {
     const [online, setOnline] = useState<OnlineAyah[]>([]);
     const [tafsirPassages, setTafsirPassages] = useState<TafsirPassage[]>([]);
     const [modelAnswer, setModelAnswer] = useState('');
+    const [modelLabel, setModelLabel] = useState('');
     const [modelSchools, setModelSchools] = useState<SchoolAnswer[]>([]);
     const [modelSummary, setModelSummary] = useState('');
     const [modelNeedsScholar, setModelNeedsScholar] = useState(false);
@@ -113,6 +114,7 @@ export default function Ask() {
         setOnline([]);
         setTafsirPassages([]);
         setModelAnswer('');
+        setModelLabel('');
         setModelSchools([]);
         setModelSummary('');
         setModelNeedsScholar(false);
@@ -211,6 +213,7 @@ export default function Ask() {
                 .then((result) => {
                     if (!alive) return;
                     setModelBusy(result.busy);
+                    setModelLabel(result.label);
                     setModelNeedsScholar(result.needsScholar);
                     setModelSchools(result.schools);
                     setModelSummary(result.summary);
@@ -310,9 +313,20 @@ export default function Ask() {
                     {answerParts.head ? (
                         <div className="deen-answer-block">
                             <p className="deen-answer-head">{answerParts.head}</p>
-                            {answerParts.body ? <p className="deen-answer-body">{answerParts.body}</p> : null}
+                            {answerParts.body ? (
+                                <div className="deen-answer-body">
+                                    {answerParts.body
+                                        .split('\n')
+                                        .map((line) => line.trim())
+                                        .filter(Boolean)
+                                        .map((line, index) => (
+                                            <p key={`${index}-${line.slice(0, 12)}`}>{line}</p>
+                                        ))}
+                                </div>
+                            ) : null}
                         </div>
                     ) : null}
+                    {modelAnswer && modelLabel ? <p className="deen-answer-source">{modelLabel}</p> : null}
                     {modelAnswer ? (
                         <p className="deen-answer-note">{t('ده جواب آلي وممكن يغلط، والأحكام ترجع لأهل العلم.')}</p>
                     ) : null}
@@ -337,6 +351,7 @@ export default function Ask() {
 
                 {modelSchools.length ? (
                     <div className="deen-schools">
+                        {modelLabel ? <p className="deen-schools-title">{modelLabel}</p> : null}
                         {modelSchools.map((row) => (
                             <div className="deen-ev" key={row.school}>
                                 <div className="deen-ev-top">
@@ -424,7 +439,7 @@ export default function Ask() {
                     </div>
                 ) : null}
 
-                {!modelSchools.length && summary ? (
+                {!modelSchools.length && !hideCards && summary ? (
                     <div className="deen-summary">
                         <p className="deen-summary-title">{t('الخلاصة')}</p>
                         <p>{summary}</p>

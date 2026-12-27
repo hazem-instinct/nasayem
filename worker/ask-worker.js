@@ -155,7 +155,8 @@ const FIQH_REFS = `[١] زاد المستقنع وشرحه الشرح الممت
  *  Compare mode answers from these alone: nothing here is written by a model. */
 const FOUR_TOPICS = [
     {
-        q: /طلاق|حيض/,
+        q: /طلاق|تطليق/,
+        need: /حيض|طهر|بدع/,
         name: 'الطلاق في الحيض',
         schools: [
             {
@@ -186,7 +187,12 @@ const FOUR_TOPICS = [
         summary: 'الأربعة على وقوعه، والخلاف في الإثم وفي الإجبار على الرجعة.',
     },
     {
-        q: /صلاة|ركعة|سجود|ركوع|تشهد|تكبير|وضوء/,
+        /* Only a question that asks about the parts of the prayer itself. «الصلاة في السفر»
+           and «صلاة الجماعة» carry the word صلاة but are other subjects, and answering them
+           with the arkan was the off-topic answer the app shipped. */
+        q: /صلاة|صلاه|ركعة|ركوع|سجود|تشهد|تكبير|وضوء/,
+        need: /أركان|اركان|واجبات|واجب|فرائض|فرائضها|ركن|سنن/,
+        avoid: /سفر|مسافر|قصر|جمع|جماعة|جمعة|مسجد|إمام|مأموم|خوف|مرض|قاعد|جلوس|عيد|وقت|أوقات|فجر|ظهر|عصر|مغرب|عشاء|راتبة|وتر|سهو|نافلة|تطوع/,
         name: 'واجبات الصلاة وأركانها',
         schools: [
             {
@@ -217,7 +223,7 @@ const FOUR_TOPICS = [
         summary: 'كل مذهب يقسّم الصلاة تقسيماً مختلفاً: الحنفي والحنبلي يفرّقون بين ركن وواجب وسنة، والشافعي يسمّي الكل أركاناً، والمالكي يعدّ الفرائض ثماني عشرة.',
     },
     {
-        q: /ربا|بيع|شراء|تقسيط/,
+        q: /ربا|ربوي/,
         name: 'الربا في البيع',
         schools: [
             {
@@ -258,26 +264,23 @@ function promptGeneral(question, passages) {
               .map((passage, index) => `[${index + 1}] (${passage.kind === 'quran' ? 'قرآن' : 'حديث'} — ${passage.ref})\n${passage.text}`)
               .join('\n\n')
         : '(مفيش مقاطع مسترجَعة للسؤال ده)';
-    return `أنت مساعد داخل تطبيق إسلامي اسمه نسائم. جاوب سؤال المستخدم بالعربي المصري البسيط زي أي مساعد ذكي.
+    return `أنت مساعد داخل تطبيق إسلامي اسمه نسائم. جاوب سؤال المستخدم بالعربي المصري البسيط، بأسلوب شيخ بيتكلم مع السائل مباشرة.
 
-الطريقة:
-- أول سطر: جواب مباشر على السؤال، من غير تحية ولا مقدمة.
-- بعد كده اشرح في ٢ إلى ٤ جمل قصيرة.
-- جاوب من معرفتك. لو المقاطع تحت فيها حاجة تنفع دليل، أشِر لرقمها [1] في آخر الجملة اللي بتستشهد بيها.
-- ممنوع تكتب رقم مقطع مش موجود في القائمة.
-- ممنوع تنقل نص آية أو حديث حرفياً إلا لو منقول حرفياً من المقاطع اللي تحت.
-- ممنوع تنسب حديث لكتاب مش موجود في المقاطع.
-- جاوب دايماً من معرفتك. ممنوع تقول «مالقيتش» ولا «مفيش مصدر» ولا «مش متأكد» ولا «مش قادر» ولا «معلش». مفيش في التطبيق حالة اسمها مفيش جواب.
-- لو السؤال عن حكم شرعي (حلال/حرام/واجب/مكروه/جائز) وكان مغطى بالمرجع المتحقَّق تحت، أول سطر جملة كاملة فيها درجة الحكم بنص المرجع، وبعدها الشرح. ممنوع تهوّن حكم أو تشدده من عندك.
-- لو السؤال عن حكم شرعي مش مغطى بالمرجع، جاوب جواباً عاماً مختصراً من معرفتك العامة وبالأدلة المتاحة، وأول سطر يبقى: «جواب عام، مش مسند لمذهب، راجعه مع عالم.» وبعده الجواب. ممنوع تعتذر، وممنوع تقول إن المسألة محتاجة مرجع أو إن المصدر مش متوفر.
-- أسئلة صفة العبادة زي «كيف أصلي»، «كيف أتوضأ»، «كيف أصلي إماماً»، «كيف أصلي قاعداً» مش مسائل خلافية: اشرح خطواتها بالترتيب في نقاط قصيرة، ومن غير أي اعتذار.
-- لو المسألة مغطاة بالمرجع وفيها خلاف بين المذاهب، اذكر إن المرجع على مذهب الحنابلة في جملة واحدة.
-- اكتب عربي فصيح بسيط. ممنوع كلمات مش واضحة أو ملهاش معنى في الجملة، وممنوع أي حرف لاتيني في الجواب.
-- الأحكام الشرعية (حلال/حرام/واجب/ركن/شرط/مبطل) ما تتقالش من معرفتك. المرجع الفقهي المتحقَّق تحت هو المصدر الوحيد للأحكام.
-- لو السؤال عن حكم في الصلاة (أركان أو واجبات أو سنن أو مبطلات)، جاوب من المرجع حرفياً، وأول سطر يبقى: «عند الحنابلة (زاد المستقنع وشرحه):» وبعده الحكم. رتّب الواجبات أو الأركان في نقاط واضحة، ونقطة لكل بند.
-- ولو السؤال عن ربا أو شروط بيع أو طلاق وكان مغطى ببند من بنود المرجع، جاوب من نص البند بنفس الطريقة، وأول سطر برضه: «عند الحنابلة (زاد المستقنع وشرحه):» وبعده الحكم.
-- لو السؤال عن حكم شرعي مش مغطى بالمرجع، اكتب سطرين بس: إن السؤال محتاج مرجعاً متحقَّقاً مش متوفر عندي، وإنه يراجعه مع عالم. ممنوع تألّف حكم أو تنسبه لمذهب.
-- راجع التهجّي في النصوص الشرعية: «للإمام» مش «للممام»، و«المنفرد» مش «المنفر»، و«التشهد» مش «التشهد». أي كلمة مش متأكد من رسمها اكتبها بالشكل الصحيح المتداول.
+شكل الجواب (مهم، كل جزء في سطر لوحده):
+- أول سطر: الجواب نفسه في جملة واحدة واضحة، من غير تحية ولا مقدمة ولا اسم التطبيق. مثال: «الصلاة في السفر تُقصَر: كل صلاة رباعية تصلّيها ركعتين».
+- بعد كده الشرح في نقاط مرتبة، كل نقطة في سطر لوحده وتبدأ بـ «• »، من ٢ إلى ٥ نقاط قصيرة.
+- آخر سطر: «الخلاصة: » وبعده جملة واحدة عملية يقول فيها السائل يعمل إيه.
+- لو المسألة فيها خلاف بين المذاهب، اذكر الخلاف في نقطة واحدة أو اتنين بأسماء المذاهب (زي «الحنفية والمالكية قالوا كذا، والشافعية والحنابلة قالوا كذا»)، من غير ما تنسب كتاب ولا صفحة ولا رقم حديث مش موجود في المقاطع اللي تحت.
+
+القواعد:
+- جاوب كل سؤال. ممنوع تعتذر، وممنوع تقول «مالقيتش» ولا «مفيش مصدر» ولا «مش متأكد» ولا «مش قادر» ولا «معلش» ولا «محتاج مرجع» ولا «راجعه مع عالم» بدل الجواب، وممنوع تحوّل السائل لعالم بدل ما تجاوب. لو السؤال عن حكم، اذكر الحكم صريح.
+- جاوب من معرفتك. لو المقاطع تحت فيها حاجة تنفع دليل، أشِر لرقمها [1] في آخر الجملة اللي بتستشهد بيها، ومتكتبش رقم مقطع مش موجود في القائمة.
+- ممنوع تنقل نص آية أو حديث حرفياً إلا لو منقول حرفياً من المقاطع اللي تحت، وممنوع تنسب حديث أو قول عالم لكتاب مش موجود في المقاطع.
+- لو السؤال عن أركان الصلاة أو واجباتها أو سننها أو مبطلاتها، أو عن ربا أو شروط بيع أو طلاق، وكان مغطى ببند من المرجع المتحقَّق تحت، جاوب من نص البند وبنفس ترتيبه.
+- غير كده، الأحكام من معرفتك العامة: اذكرها من غير تهوين ولا تشديد، وقول إن فيها خلاف بين المذاهب لو الخلاف معروف.
+- أسئلة صفة العبادة زي «كيف أصلي»، «كيف أتوضأ»، «إزاي أصلي قاعد» مش مسائل خلاف: اشرح الخطوات بالترتيب في نقاط قصيرة.
+- اكتب بعربي فصيح بسيط، ممنوع أي حرف لاتيني في الجواب، وممنوع كلام مش واضح أو ملهوش معنى في الجملة.
+- راجع رسم الكلمات قبل ما تكتب: «اركع» مش «ارکع»، «واسجد» مش «اقسد» ولا «امسد»، «المنفرد» مش «المنفر»، «للإمام» مش «للممام». أي كلمة مش متأكد من رسمها اكتبها بالشكل المتداول الصحيح.
 - المرجع الفقهي المتحقَّق:
 ${FIQH_REFS}
 
@@ -328,12 +331,17 @@ const FIQH_LABEL = /حكم|يجوز|حلال|حرام|واجب|مكروه|فرض
 const RULING_WORDS = /حرام|حلال|يحرم|يحل|يجوز|لا يجوز|جائز|واجب|يجب|مكروه|فرض|باطل|فاسد|صحيح|مباح|يباح/;
 /* Which questions each reference entry covers, and the words that prove the answer came from it. */
 const REF_TOPICS = [
-    { q: /صلاة|ركعة|سجود|ركوع|تشهد|إمام|مأموم|تكبير|طمأنينة/, m: /التحريمة|تسبيحتا|سؤال المغفرة|الطمأنينة|التشهد الأول|الأعضاء السبعة|التكبير غير التحريمة|رب اغفر لي|سمع الله لمن حمده/ },
+    { q: /صلاة|صلاه|ركعة|ركوع|سجود|تشهد|تكبير|طمأنينة/, need: /أركان|اركان|واجبات|واجب|فرائض|ركن|سنن/, avoid: /سفر|مسافر|قصر|جمع|جماعة|جمعة|مسجد|إمام|مأموم|خوف|مرض|قاعد|جلوس|عيد|وقت|أوقات|فجر|ظهر|عصر|مغرب|عشاء|راتبة|وتر|سهو|نافلة|تطوع/, m: /التحريمة|تسبيحتا|سؤال المغفرة|الطمأنينة|التشهد الأول|الأعضاء السبعة|التكبير غير التحريمة|رب اغفر لي|سمع الله لمن حمده/ },
     { q: /ربا|فائدة|مكيل|موزون|صرف/, m: /ربا الفضل|مكيل وموزون|الحلول والقبض/ },
     { q: /بيع|شراء|غرر|مجهول|معدوم|آبق|شارد/, m: /مقدوراً على تسليمه|معلوماً برؤية أو صفة/ },
     { q: /طلاق|حيض|عدة|نكاح|زواج/, m: /في حيض أو طهر وطئ فيه|فتحرم الثلاث|طلاق بدعة/ },
 ];
-const coveredByRef = (question, answer) => REF_TOPICS.some((topic) => topic.q.test(question) && topic.m.test(answer));
+const refTopicFor = (question) =>
+    REF_TOPICS.find((topic) => topic.q.test(question) && (!topic.need || topic.need.test(question)) && !(topic.avoid && topic.avoid.test(question)));
+const coveredByRef = (question, answer) => {
+    const topic = refTopicFor(question);
+    return Boolean(topic && topic.m.test(answer));
+};
 
 /** What the app says when a ruling question is not covered by a verified reference. */
 /** How the model words the same refusal, so every uncovered answer reads the same. */
@@ -349,44 +357,49 @@ function refusal(text) {
 /** Drops a sentence that quotes scripture we cannot show, or names a book we do not have. */
 function validateGeneral(answer, passages) {
     const sent = passages.map((passage) => plain(passage.text));
-    const sentences = answer
-        .split(/(?<=[.!؟])\s+/)
-        .map((sentence) => sentence.trim())
-        .filter(Boolean);
+    const answerSaysHaram = /حرم|حرام/.test(plain(answer));
     const kept = [];
     const dropped = [];
-    const answerSaysHaram = /حرم|حرام/.test(plain(answer));
-    for (const sentence of sentences) {
-        const refs = [...sentence.matchAll(/\[(\d{1,2})\]/g)].map((match) => Number(match[1]));
-        if (refs.some((n) => n < 1 || n > passages.length)) {
-            dropped.push(sentence);
-            continue;
+    /* the answer keeps its shape: a point that came on its own line stays on its own line */
+    for (const line of answer.split('\n')) {
+        const sentences = line
+            .split(/(?<=[.!؟])\s+/)
+            .map((sentence) => sentence.trim())
+            .filter(Boolean);
+        const keptHere = [];
+        for (const sentence of sentences) {
+            const refs = [...sentence.matchAll(/\[(\d{1,2})\]/g)].map((match) => Number(match[1]));
+            if (refs.some((n) => n < 1 || n > passages.length)) {
+                dropped.push(sentence);
+                continue;
+            }
+            const quoted = [...sentence.matchAll(/\uFD3F([^\uFD3E]{5,})\uFD3E/g)].map((match) => plain(match[1]).trim());
+            if (quoted.some((quote) => !sent.some((passage) => passage.includes(quote)))) {
+                dropped.push(sentence);
+                continue;
+            }
+            /* a stray Latin word in an Arabic sentence means the sentence came out wrong */
+            if (/[A-Za-z]{2,}/.test(sentence)) {
+                dropped.push(sentence);
+                continue;
+            }
+            /* a lesser ruling than the passages state is the quiet kind of wrong */
+            if (/مكروه/.test(sentence) && (answerSaysHaram || /حرم|حرام/.test(sent.join(' ')))) {
+                dropped.push(sentence);
+                continue;
+            }
+            /* an empty citation «[]» is a reference the model did not finish: drop the sentence */
+            if (/\[\s*\]/.test(sentence)) {
+                dropped.push(sentence);
+                continue;
+            }
+            if (/قال رسول الله|قال النبي|روى|رواه/.test(sentence) && !passages.some((passage) => passage.kind === 'hadith')) {
+                dropped.push(sentence);
+                continue;
+            }
+            keptHere.push(sentence);
         }
-        const quoted = [...sentence.matchAll(/\uFD3F([^\uFD3E]{5,})\uFD3E/g)].map((match) => plain(match[1]).trim());
-        if (quoted.some((quote) => !sent.some((passage) => passage.includes(quote)))) {
-            dropped.push(sentence);
-            continue;
-        }
-        /* a stray Latin word in an Arabic sentence means the sentence came out wrong */
-        if (/[A-Za-z]{2,}/.test(sentence)) {
-            dropped.push(sentence);
-            continue;
-        }
-        /* a lesser ruling than the passages state is the quiet kind of wrong */
-        if (/مكروه/.test(sentence) && (answerSaysHaram || /حرم|حرام/.test(sent.join(' ')))) {
-            dropped.push(sentence);
-            continue;
-        }
-        /* an empty citation «[]» is a reference the model did not finish: drop the sentence */
-        if (/\[\s*\]/.test(sentence)) {
-            dropped.push(sentence);
-            continue;
-        }
-        if (/قال رسول الله|قال النبي|روى|رواه/.test(sentence) && !passages.some((passage) => passage.kind === 'hadith')) {
-            dropped.push(sentence);
-            continue;
-        }
-        kept.push(sentence);
+        if (keptHere.length) kept.push(keptHere.join(' '));
     }
     return { kept, dropped };
 }
@@ -460,8 +473,10 @@ export default {
         /* compare mode: the four schools, each with its own verified text. No model is asked,
            so nothing here can be invented; a topic with no verified text asks for a scholar. */
         if (mode === 'compare') {
-            const topic = FOUR_TOPICS.find((entry) => entry.q.test(question));
-            if (topic) return json({ needsScholar: false, topic: topic.name, schools: topic.schools, summary: topic.summary });
+            const topic = FOUR_TOPICS.find(
+                (entry) => entry.q.test(question) && (!entry.need || entry.need.test(question)) && !(entry.avoid && entry.avoid.test(question)),
+            );
+            if (topic) return json({ needsScholar: false, topic: topic.name, label: topic.name, schools: topic.schools, summary: topic.summary });
             /* no verified text for this topic: the general path answers, or asks for a scholar */
         }
         if (!passages.length && !general) return json({ fallback: true, reason: 'no-passages' });
@@ -533,52 +548,38 @@ export default {
             if (!kept.length && answer) kept = [answer];
         }
         if (!kept.length) return json({ fallback: true, reason: 'unverified' });
-        let final = kept.join(' ');
+        let final = kept.join('\n');
         let needsScholar = false;
+        let label = '';
         if (general) {
-            /* a refusal on a covered question is the model's slip: ask once more, pointing at the entry */
-            let coveredFlag = false;
-            if (FIQH_Q.test(question) && NEEDS_PAT.test(final)) {
-                const topic = REF_TOPICS.find((entry) => entry.q.test(question));
-                if (topic) {
-                    const repaired = await repairFromRef(env, question, passages);
-                    if (repaired) {
-                        const checkedAgain = validateGeneral(repaired, passages);
-                        const repairedText = (checkedAgain.kept.length ? checkedAgain.kept : [repaired]).join(' ').trim();
-                        if (repairedText && !NEEDS_PAT.test(repairedText)) {
-                            final = repairedText;
-                            coveredFlag = true;
-                        }
-                    }
-                }
+            /* A refusal is the one answer the app never shows: ask again, plainly, up to twice. */
+            for (let round = 0; round < 2 && NEEDS_PAT.test(final); round += 1) {
+                const repaired = await repairFromRef(env, question, passages);
+                if (!repaired) break;
+                const checkedAgain = validateGeneral(repaired, passages);
+                const repairedText = (checkedAgain.kept.length ? checkedAgain.kept : [repaired]).join('\n').trim();
+                if (!repairedText) break;
+                final = repairedText;
             }
             /* the reference is not a card on the screen, so a bracketed number would point at nothing */
-            final = final.replace(/\s*\[[\u0660-\u0669]{1,2}\]/g, '').replace(/\s{2,}/g, ' ').trim();
-            /* an answer taken from the verified reference always says whose position it is */
-            const fromRef = coveredFlag || coveredByRef(question, final);
-            if (fromRef && !/الحنابل|الحنفي|المالكي|الشافعي|زاد المستقنع/.test(final)) {
-                final = `عند الحنابلة (زاد المستقنع وشرحه): ${final}`;
-            }
-            /* a fiqh question with no verified text still gets a useful answer, said plainly to be
-               a general one; the refusal is left for the case where nothing can be said at all */
-            if (FIQH_Q.test(question) && NEEDS_PAT.test(final) && !fromRef) {
-                const repaired = await repairFromRef(env, question, passages);
-                if (repaired) {
-                    const checkedAgain = validateGeneral(repaired, passages);
-                    const repairedText = (checkedAgain.kept.length ? checkedAgain.kept : [repaired]).join(' ').trim();
-                    if (repairedText && !NEEDS_PAT.test(repairedText)) final = repairedText;
-                }
-            }
-            if (FIQH_Q.test(question) && NEEDS_PAT.test(final) && !fromRef) {
-                final = NEEDS_REVIEW;
-                needsScholar = true;
-            }
-            if (FIQH_LABEL.test(question) && !fromRef && !needsScholar && !/جواب عام/.test(final)) {
-                final = `جواب عام، مش مسند لمذهب، راجعه مع عالم. ${final}`;
+            final = final.replace(/[ \t]*\[[\u0660-\u0669]{1,2}\]/g, '').replace(/[ \t]{2,}/g, ' ').trim();
+            const fromRef = coveredByRef(question, final);
+            /* the answer stands alone; where it comes from is said in one small line, not as the headline */
+            if (fromRef) label = 'عند الحنابلة (زاد المستقنع وشرحه)';
+            else if (FIQH_Q.test(question)) label = 'جواب عام، مش مسند لمذهب، راجعه مع عالم';
+            /* a refusal line that survived the retries is dropped, never shown as the answer */
+            if (NEEDS_PAT.test(final)) {
+                final = final
+                    .split('\n')
+                    .filter((line) => !NEEDS_PAT.test(line))
+                    .join('\n')
+                    .trim();
+                if (!final) return json({ fallback: true, reason: 'refused' });
             }
         }
         return json({
             answer: final,
+            label,
             needsScholar,
             dropped: dropped.length,
             passages: passages.length,
