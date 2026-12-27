@@ -191,10 +191,17 @@ export default function Listen() {
         }
         setTimes(null);
         void measureSurah(reciter.folder, spot.surah, surah.count)
-            .then((measured) => {
+            .then(async (measured) => {
                 if (!alive) return;
-                setTimes(measured);
-                writeSurahTimes(reciter.folder, spot.surah, measured);
+                /* طلب واحد فشل مش معناه إن السورة اتقاست: بنجرب تاني مرة قبل ما نصدّق الناقص */
+                let final = measured;
+                if (final.some((value) => value <= 0)) {
+                    const again = await measureSurah(reciter.folder, spot.surah, surah.count);
+                    if (!alive) return;
+                    if (again.filter((value) => value > 0).length > final.filter((value) => value > 0).length) final = again;
+                }
+                setTimes(final);
+                writeSurahTimes(reciter.folder, spot.surah, final);
             })
             .catch(() => {
                 if (alive) setTimes(null);

@@ -91,13 +91,19 @@ export function readSurahTimes(folder: string, surah: number, count: number): nu
         if (!raw) return null;
         const parsed = JSON.parse(raw) as number[];
         if (!Array.isArray(parsed) || parsed.length !== count) return null;
-        return parsed.map((value) => (Number.isFinite(value) && value > 0 ? value : 0));
+        const clean = parsed.map((value) => (Number.isFinite(value) && value > 0 ? value : 0));
+        /* نص السورة لازم يكون كامل: مصفوفة فيها صفر معناها إن القياس اتم مرة والنت فاصل،
+           ولو رجعناها كده الشريط بيفضل على طول بطول آية واحدة ومش بيقيس تاني. */
+        if (clean.some((value) => value <= 0)) return null;
+        return clean;
     } catch {
         return null;
     }
 }
 
 export function writeSurahTimes(folder: string, surah: number, times: number[]) {
+    /* بنكتب بس لما كل الآيات اتقاست: نص ناقص بيتحفظ كأنه نص كامل ويفضل مسمّر */
+    if (!times.length || times.some((value) => !Number.isFinite(value) || value <= 0)) return;
     try {
         localStorage.setItem(timesKey(folder, surah), JSON.stringify(times));
     } catch {
