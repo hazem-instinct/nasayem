@@ -1924,7 +1924,7 @@
       "format": "esm"
     },
     "src/lib/ask.ts": {
-      "bytes": 11079,
+      "bytes": 11198,
       "imports": [
         {
           "path": "src/data/index.ts",
@@ -3293,7 +3293,7 @@
       },
       "bytes": 11153
     },
-    "chunk-NHTAKKDC.js": {
+    "chunk-PUVYJULP.js": {
       "imports": [
         {
           "path": "chunk-KMWEJ3RC.js",
@@ -3345,7 +3345,7 @@
           "bytesInOutput": 11537
         },
         "src/lib/ask.ts": {
-          "bytesInOutput": 5010
+          "bytesInOutput": 5011
         },
         "src/lib/hadithSearch.ts": {
           "bytesInOutput": 2846
@@ -3360,7 +3360,7 @@
           "bytesInOutput": 1511
         }
       },
-      "bytes": 23095
+      "bytes": 23096
     },
     "chunk-OAOCBGQQ.js": {
       "imports": [
@@ -4175,7 +4175,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-NHTAKKDC.js",
+          "path": "chunk-PUVYJULP.js",
           "kind": "dynamic-import"
         },
         {

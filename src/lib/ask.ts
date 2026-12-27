@@ -133,9 +133,10 @@ export function speaksToQuestion(text: string, question: string): boolean {
     const words = queryWords(question);
     if (!words.length) return false;
     const tokens = new Set(normalizeArabic(text).split(' ').filter(Boolean).map(bare));
-    /* at least one of the question's own words, in the verse's own words. A verse that shares
-       nothing with the question is a look-alike from the search engine, not evidence. */
-    return words.some((word) => tokens.has(word));
+    /* every word the question is about, in the verse's own words. One shared word is not enough:
+       «صلاة الوتر» would bring the verse about shortening prayer in travel, which shares only
+       «الصلاة». A verse that does not carry the subject is a look-alike, not evidence. */
+    return words.every((word) => tokens.has(word));
 }
 
 /** Words the Quran uses for the same subject the question asks about.
