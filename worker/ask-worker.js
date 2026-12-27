@@ -877,10 +877,48 @@ async function transcribe(env, body) {
     }
 }
 
+/* إذاعة القرآن الكريم: راديو جاي من السيرفر بتاعه على http بس، والتطبيق على https،
+   فالموبايل بيرفض يشغّله. هنا بنمرّر الصوت زي ما هو على https من غير ما نخزّنه ولا نلمسه:
+   بنرجّع body البثّ نفسه، فالصوت بيبتدي يجري على طول ويفضل شغال قد ما المستخدم سامع. */
+const RADIO_STREAMS = {
+    '1': 'http://n0e.radiojar.com/8s5u5tpdtwzuv',
+    '2': 'http://n0a.radiojar.com/0tpy1h0kxtzuv',
+};
+
+async function radioRelay(request, which) {
+    const upstream = RADIO_STREAMS[which] ?? RADIO_STREAMS['1'];
+    let response;
+    try {
+        response = await fetch(upstream, {
+            headers: { 'User-Agent': 'nasayem-radio/1.0', Accept: 'audio/mpeg,*/*', 'Icy-MetaData': '0' },
+            redirect: 'follow',
+            cf: { cacheTtl: 0, cacheEverything: false },
+        });
+    } catch {
+        return new Response('radio upstream unreachable', { status: 502, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+    }
+    if (!response.ok || !response.body) {
+        return new Response('radio upstream refused', { status: 502, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+    }
+    return new Response(response.body, {
+        status: 200,
+        headers: {
+            'content-type': response.headers.get('content-type') || 'audio/mpeg',
+            'cache-control': 'no-store, no-transform',
+            'access-control-allow-origin': '*',
+            'x-radio-source': which,
+        },
+    });
+}
+
 export default {
     async fetch(request, env) {
         cors = corsFor(request);
         if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
+        const radioWhich = new URL(request.url).searchParams.get('mode') === 'radio'
+            ? (new URL(request.url).searchParams.get('s') || '1')
+            : null;
+        if (radioWhich) return radioRelay(request, radioWhich);
         if (request.method !== 'POST') return json({ error: 'method' }, 405);
         /* ?mode=general is the answer-from-knowledge mode; anything else keeps the strict one the
            app ships today, so an app that sends no mode behaves exactly as before. */

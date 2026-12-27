@@ -990,7 +990,7 @@
       "format": "esm"
     },
     "src/lib/radio.ts": {
-      "bytes": 3394,
+      "bytes": 3722,
       "imports": [
         {
           "path": "src/lib/nativeAudio.ts",
@@ -4104,7 +4104,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-BEEIN4XZ.js",
+          "path": "chunk-I26TCGEY.js",
           "kind": "dynamic-import"
         },
         {
@@ -4929,7 +4929,7 @@
       },
       "bytes": 4437
     },
-    "chunk-BEEIN4XZ.js": {
+    "chunk-I26TCGEY.js": {
       "imports": [
         {
           "path": "chunk-RU7XT4VW.js",
@@ -4956,10 +4956,10 @@
           "bytesInOutput": 471
         },
         "src/lib/radio.ts": {
-          "bytesInOutput": 1098
+          "bytesInOutput": 1141
         }
       },
-      "bytes": 4158
+      "bytes": 4201
     },
     "chunk-RU7XT4VW.js": {
       "imports": [

@@ -4,7 +4,12 @@
    الوصلتين اتجربوا: بيرجعوا audio/mpeg وبيطلع منهم صوت فعلاً. */
 import { hasNativeAudio, listenNativeState, nativePlay, nativeState, nativeStop } from './nativeAudio';
 
-const STREAMS = ['https://stream.radiojar.com/8s5u5tpdtwzuv', 'https://n0a.radiojar.com/0tpy1h0kxtzuv'];
+/* الوصلة بقت من عندنا على https: السيرفر الأصلي بيبعت على http، والموبايل بيرفض
+   يشغّل http جوه صفحة https، فالصوت ما كانش بيوصل خالص. الـworker بيمرّره زي ما هو. */
+const STREAMS = [
+    'https://nasayem-ask.hazem-nasayem.workers.dev/?mode=radio&s=1',
+    'https://nasayem-ask.hazem-nasayem.workers.dev/?mode=radio&s=2',
+];
 const RADIO_TITLE = 'إذاعة القرآن الكريم من القاهرة';
 const RADIO_SUBTITLE = 'بث مباشر';
 let streamIndex = 0;
