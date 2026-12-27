@@ -695,6 +695,45 @@ function stripPreamble(answer) {
     return text.trim();
 }
 
+/** A hadith the model cites has to be a hadith we sent. A collection and a number that is not in
+ *  the passages is an invented reference; it is cut before the reader sees it, and counted. */
+const COLLECTION_NAMES = /صحيح البخاري|صحيح مسلم|سنن أبي داود|سنن الترمذي|سنن النسائي|سنن ابن ماجه|موطأ مالك/;
+const toAsciiDigits = (text) => String(text).replace(/[\u0660-\u0669]/g, (digit) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)));
+function citedRecord(inner) {
+    const name = COLLECTION_NAMES.exec(inner);
+    if (!name) return null;
+    const number = toAsciiDigits(inner).match(/\d{1,5}/);
+    return number ? { name: name[0], number: number[0] } : null;
+}
+function citationGuard(answer, passages) {
+    const sent = passages.map((passage) => citedRecord(passage.ref)).filter(Boolean);
+    let dropped = 0;
+    const lines = String(answer || '')
+        .split('\n')
+        .map((line) => {
+            if (!COLLECTION_NAMES.test(line)) return line;
+            const replaced = line.replace(/\(([^)]{0,140})\)/g, (whole, inner) => {
+                const cited = citedRecord(inner);
+                if (!cited) return whole;
+                const found = sent.some((own) => own.name === cited.name && own.number === cited.number);
+                if (found) return whole;
+                dropped += 1;
+                return '';
+            });
+            /* a conjunction left dangling where the citation was cut is tidied away */
+            return replaced.replace(/[ \t]{2,}/g, ' ').replace(/[\s،,]*و\s*$/, '').trim();
+        });
+    /* a «الدليل:» line that lost its only citation is noise, not evidence */
+    const kept = lines.filter((line) => {
+        const bare = line
+            .replace(/^[•\-]\s*/, '')
+            .replace(/^الدليل\s*[:：]?\s*/, '')
+            .trim();
+        return bare.length > 3;
+    });
+    return { text: kept.join('\n').trim(), dropped };
+}
+
 /** One question, the evidence we hold, and the judgement we ask for: does this evidence answer
  * this question, or does the question need an answer of its own? */
 function promptJudge(question, passages, candidates) {
@@ -745,6 +784,7 @@ function promptJudge(question, passages, candidates) {
         '- اكتب بعربية فصحى واضحة، ممنوع أي حرف لاتيني في الجواب، وممنوع كلام مش واضح أو ملهوش معنى.',
         '- الطول من ٦ لـ ١٢ سطر. الجواب سطرين غلط، والجواب الطويل المكرر غلط كمان.',
         '- راجع كل كلمة وكل رقم قبل ما تكتبه: لا أخطاء إملائية ولا كلمات مبتورة ولا حساب غلط.',
+        '- استخدم كلمات عربية بسيطة وشائعة يفهمها أي قارئ، وابعد عن الكلمات الغريبة أو المهجورة.',
         '- في أسئلة الزكاة: النصاب ليه قيمتين، ٨٥ جرام من الذهب أو ٥٩٥ جرام من الفضة، والفرق بينهم كبير. اذكر القيمتين، وبيّن إن المبلغ اللي في السؤال ممكن يكون فوق نصاب الفضة وتحت نصاب الذهب، وعلّق الحكم على ده. ومتكتبش سعر ذهب أو فضة من عندك، لأن سعره بيتغير كل يوم.',
         '- في أي سؤال فيه مبلغ أو رقم، الحكم يتقال على المبلغ ده بعينه بعد ما تحسبه، ومتقلبش الحكم لحكم عام.',
         '',
@@ -855,6 +895,9 @@ export default {
             }
             const answer = stripWrittenScripture(stripPreamble(String(parsed?.answer ?? '')));
             if (!answer) return json({ fallback: true, reason: 'no-answer' });
+            /* every cited hadith is checked against the passages that were sent */
+            const guarded = citationGuard(answer, passages);
+            const finalAnswer = guarded.text || answer;
             const usedName = String(parsed?.usedTopic ?? '').trim();
             const used = candidates.find((entry) => entry.name === usedName) ?? null;
             return json({
@@ -862,9 +905,11 @@ export default {
                 verified: Boolean(used),
                 topic: used ? used.name : '',
                 label: used ? used.name : 'جواب عام، مش مسند لمذهب، راجعه مع عالم',
-                answer,
+                answer: finalAnswer,
                 /* older shells read `text`; a shell that stays cached for days still has to render */
-                text: answer,
+                text: finalAnswer,
+                /* how many citations named a hadith that was never sent: 0 is the number to want */
+                citationDropped: guarded.dropped,
                 schools: [],
                 summary: '',
             });
