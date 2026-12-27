@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 
+import { APP_VERSION } from './version';
+
 /** The build this bundle came from; the footer shows it so we can tell what is running. */
-export { APP_VERSION } from './version';
+export { APP_VERSION };
 
 export type AppUpdate = { ready: boolean; reload: () => void };
 
@@ -68,6 +70,31 @@ export function useAppUpdate(): AppUpdate {
         document.addEventListener('visibilitychange', onVisibility);
         window.addEventListener('focus', check);
         const timer = window.setInterval(check, 15 * 60 * 1000);
+
+        /* حارس النسخة: أحيانًا الـservice worker بيفضل ماسك نسخة قديمة من القشرة (خصوصًا في
+           WebView التطبيق)، فالواجهة تفضل على نسخة قديمة مهما عمل المستخدم. بنقارن رقم النسخة
+           اللي شغالة فعلًا بالرقم اللي على السيرفر، ولو مختلفين بنطلب تحديث وبنعمل إعادة تحميل
+           واحدة بس — مرة واحدة في الجلسة، فمفيش أي خطر لفة لا نهائية. */
+        const guard = async () => {
+            try {
+                if (window.sessionStorage.getItem('deen.shell-guard') === '1') return;
+                const res = await fetch('./version.json?t=' + Date.now(), { cache: 'no-store' });
+                if (!res.ok) return;
+                const data = (await res.json()) as { v?: string };
+                const server = String(data?.v ?? '');
+                if (!server || server === APP_VERSION) return;
+                window.sessionStorage.setItem('deen.shell-guard', '1');
+                try {
+                    await registration?.update();
+                } catch {
+                    /* the reload below is the way out even if the update call fails */
+                }
+                window.location.reload();
+            } catch {
+                /* offline or the file is missing: the app keeps working as it is */
+            }
+        };
+        void guard();
 
         return () => {
             disposed = true;

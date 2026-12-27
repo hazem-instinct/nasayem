@@ -1,4 +1,4 @@
-const VERSION = 'v314';
+const VERSION = 'v315';
 const CACHE = `nasayem-${VERSION}`;
 // Kept across updates: what he has already listened to and read stays on the device.
 /* Every cache whose name starts with `deen-` holds content he downloaded (the hadith, the two
@@ -20,7 +20,7 @@ const SHELL = ['./', './index.html', `./main.js?v=${VERSION}`, `./main.css?v=${V
     './assets/adhan/remind-asr.mp3', './assets/adhan/remind-maghrib.mp3',
     './assets/adhan/remind-isha.mp3'];
 // The app itself: always ask the network first so a new build lands without a manual reopen.
-const FRESH = ['main.js', 'main.css'];
+const FRESH = ['main.js', 'main.css', 'version.json'];
 
 self.addEventListener('install', (event) => {
     event.waitUntil(

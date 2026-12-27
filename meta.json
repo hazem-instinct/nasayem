@@ -233,7 +233,7 @@
       "format": "esm"
     },
     "src/lib/updates.ts": {
-      "bytes": 2929,
+      "bytes": 4479,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -2922,10 +2922,10 @@
       },
       "bytes": 9185
     },
-    "chunk-NFXNBHLR.js": {
+    "chunk-LKYJC2NY.js": {
       "imports": [
         {
-          "path": "chunk-IXD6CV6Y.js",
+          "path": "chunk-RCIFUCQ3.js",
           "kind": "import-statement"
         },
         {
@@ -4011,7 +4011,7 @@
     "main.js": {
       "imports": [
         {
-          "path": "chunk-IXD6CV6Y.js",
+          "path": "chunk-RCIFUCQ3.js",
           "kind": "import-statement"
         },
         {
@@ -4223,7 +4223,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-NFXNBHLR.js",
+          "path": "chunk-LKYJC2NY.js",
           "kind": "dynamic-import"
         },
         {
@@ -4287,7 +4287,7 @@
       },
       "bytes": 57796
     },
-    "chunk-IXD6CV6Y.js": {
+    "chunk-RCIFUCQ3.js": {
       "imports": [
         {
           "path": "chunk-E7ON7U3H.js",
@@ -4304,13 +4304,13 @@
           "bytesInOutput": 13
         },
         "src/lib/updates.ts": {
-          "bytesInOutput": 1148
+          "bytesInOutput": 1540
         },
         "src/data/donate.ts": {
           "bytesInOutput": 755
         }
       },
-      "bytes": 1993
+      "bytes": 2380
     },
     "chunk-R2T75MB3.js": {
       "imports": [],
