@@ -33,3 +33,7 @@ main.css     built styles
 sw.js        offline cache
 docs/        build and source notes
 ```
+
+## Signing the Android app
+
+Before building or shipping an APK, read [SIGNING.md](SIGNING.md): the published app is signed with a self-signed key we do not hold, so a new build with a different key will not install over it.
