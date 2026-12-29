@@ -5070,6 +5070,14 @@ html[data-theme='dark'] {
     min-height: 0 !important;
 }
 
+/* ست صفحات بتبدأ سورة في النص المكتوب بس الرموز بتقول إن آخر السورة اللي قبلها لسه عليها:
+   دي بتاخد شريط آخر الصفحة من غير كلاس is-surah-start، فالسطور كانت بتتمدد وتنزل آخر سطر
+   على الشريط. طول ما فيه شريط، السطور بتاخد قدّ محتواها بالظبط. */
+.deen-leaf.is-printed.has-foot .deen-plines {
+    flex: 0 1 auto !important;
+    min-height: 0 !important;
+}
+
 /* the page that opens a surah carries the big cartouche: the name and its number, no medallions */
 .deen-surah-head.is-large {
     height: 9.6%;

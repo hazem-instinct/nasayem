@@ -1991,7 +1991,7 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
             </div>
 
             <div
-                className={`deen-leaf${flip ? ' is-flipping' : ''}${hifz ? ' is-hifz-mode' : ''}${hifz && hifz.phase === 'hidden' ? ' is-hifz' : ''}${!hifz && showPageHead ? ' is-surah-start' : ''}${!hifz ? ' is-printed' : ''}`}
+                className={`deen-leaf${flip ? ' is-flipping' : ''}${hifz ? ' is-hifz-mode' : ''}${hifz && hifz.phase === 'hidden' ? ' is-hifz' : ''}${!hifz && showPageHead ? ' is-surah-start' : ''}${!hifz && startsSurah ? ' has-foot' : ''}${!hifz ? ' is-printed' : ''}`}
                 ref={frame}
                 onPointerDown={onPointerDown}
                 onPointerMove={onPointerMove}
