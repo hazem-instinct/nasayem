@@ -7702,3 +7702,22 @@ html[data-theme='light'] .deen-drow { border-color: rgba(0, 0, 0, 0.12); backgro
         var(--deen-paper, #fff);
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
 }
+
+/* سطر القارئ تحت أزرار الضغط المطول: بيوسّع لاختيار قارئ تاني من غير ما يزحم الصف */
+.deen-ayah-menu-listen-box { display: block; }
+.deen-ayah-menu-reciter {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    padding: 3px 6px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #6f5219;
+    font: inherit;
+    font-size: 11.5px;
+    text-align: start;
+    cursor: pointer;
+}
+.deen-ayah-menu-reciter:active { background: #e6dcc0; }
+.deen-ayah-menu-listen:disabled { opacity: 0.72; }

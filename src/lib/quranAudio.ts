@@ -60,6 +60,16 @@ export async function loadAyah(folder: string, surah: number, ayah: number) {
     return objectUrl;
 }
 
+/** الآية لو موجودة على الجهاز خلاص: رابط محلي جاهز من غير نت. */
+export function cachedAyahUrl(folder: string, surah: number, ayah: number) {
+    return cache.get(`${folder}:${surah}:${ayah}`);
+}
+
+/** بننزّل الآية في الخلفية بعد ما التشغيل بدأ، عشان تشتغل من غير نت بعد كده. */
+export function warmAyah(folder: string, surah: number, ayah: number) {
+    void loadAyah(folder, surah, ayah).catch(() => {});
+}
+
 const BITRATE_KEY = 'deen.audioBitrate.v1';
 const timesKey = (folder: string, surah: number) => `deen.surahTimes.v1:${folder}:${surah}`;
 

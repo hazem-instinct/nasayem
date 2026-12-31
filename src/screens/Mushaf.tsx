@@ -4,7 +4,7 @@ import { Card, CardTitle, Note, RouteTabs, QURAN_TABS } from '../components/ui';
 import { ar, countText } from '../lib/format';
 import { SURAHS, surahByNumber, surahLabel } from '../data';
 import { RECITERS, reciterById } from '../data/reciters';
-import { loadAyah } from '../lib/quranAudio';
+import { audioUrl, cachedAyahUrl, loadAyah, warmAyah } from '../lib/quranAudio';
 import { loadTafsir } from '../lib/tafsir';
 import { TOTAL_PAGES, useKhatma, useMushaf } from '../lib/store';
 import pageStarts from '../data/quranPages.json';
@@ -607,7 +607,7 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
     // the same store the Home card reads, so the two can never disagree
     const khatmaRead = Math.min(TOTAL_PAGES, Math.max(0, khatma.value.pages));
     const khatmaLeft = Math.max(0, TOTAL_PAGES - khatmaRead);
-    const [menu, setMenu] = useState<null | { s: number; a: number; x: number; y: number; w: number; h: number; step: 'listen' | 'reciters' }>(null);
+    const [menu, setMenu] = useState<null | { s: number; a: number; x: number; y: number; w: number; h: number; step: 'listen' | 'reciters'; busy?: boolean }>(null);
     const [tafsir, setTafsir] = useState<null | { s: number; a: number; status: 'loading' | 'ready' | 'error'; text?: string; span?: string }>(null);
     /* التسميع بقى تسجيل مش مستمع الجهاز: SpeechRecognizer بيقفل جلسته مع أول نفس.
        لو التسجيل نفسه مش متاح على الجهاز، بنرجع لمسار الجسر القديم بدل ما التسميع يبوظ. */
@@ -1156,22 +1156,29 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
         [reciter],
     );
 
+    /* تشغيل آية واحدة: بنشغّل من الرابط على طول (ستريمنج) بدل ما نستنى الملف كله ينزل
+       الأول — ده اللي كان بيخلي «اسمع» تقعد ثواني من غير أي صوت. الملف بيتخزّن في الخلفية
+       بعد كده، فالمرة الجاية بتشتغل من الجهاز ومن غير نت. */
     const playOne = async (s: number, a: number, reciterId: string = reciter.id) => {
         setError(null);
         playingRef.current = false;
         audio.current?.pause();
         setSpot({ s, a });
+        const folder = reciterById(reciterId).folder;
         try {
-            const url = await loadAyah(reciterById(reciterId).folder, s, a);
             if (!audio.current) audio.current = new Audio();
             const element = audio.current;
-            element.src = url;
+            const ready = cachedAyahUrl(folder, s, a);
             element.onended = () => setPlaying(false);
+            element.src = ready ?? audioUrl(folder, s, a);
             await element.play();
             setPlaying(true);
+            if (!ready) warmAyah(folder, s, a);
+            return true;
         } catch {
             setPlaying(false);
             setError(t('تعذر تشغيل التلاوة. تأكد من الاتصال بالإنترنت ثم حاول مرة أخرى.'));
+            return false;
         }
     };
 
@@ -1240,7 +1247,8 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
         const target = event.target as HTMLElement | null;
         /* the printed page is drawn word by word from the page font, so the word carries the
            ayah link; the plain leaf carries it on the whole ayah span */
-        const holder = target?.closest?.('.deen-leaf-ayah, .qcf-word') as HTMLElement | null;
+        /* أي عنصر شايل data-verse: الكلمة في الصفحة المطبوعة، الآية، والبسملة كمان */
+        const holder = target?.closest?.('[data-verse]') as HTMLElement | null;
         const parts = holder?.dataset.verse?.split(':');
         const verse = parts && parts.length === 2 ? { s: Number(parts[0]), a: Number(parts[1]) } : null;
         const x = event.clientX;
@@ -2054,8 +2062,8 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
                                 top: `${Math.max(
                                     6,
                                     Math.min(
-                                        menu.step === 'listen' ? (menu.y - 46 < 6 ? menu.y + 24 : menu.y - 46) : menu.y + 18,
-                                        Math.max(6, menu.h - (menu.step === 'listen' ? 38 : 214) - 6),
+                                        menu.step === 'listen' ? (menu.y - 74 < 6 ? menu.y + 24 : menu.y - 74) : menu.y + 18,
+                                        Math.max(6, menu.h - (menu.step === 'listen' ? 66 : 214) - 6),
                                     ),
                                 )}px`,
                             }}
@@ -2064,9 +2072,20 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
                             onPointerUp={(event) => event.stopPropagation()}
                         >
                             {menu.step === 'listen' ? (
+                                <div className="deen-ayah-menu-listen-box">
                                 <div className="deen-ayah-menu-row">
-                                    <button type="button" className="deen-ayah-menu-listen" onClick={() => setMenu({ ...menu, step: 'reciters' })}>
-                                        {t('اسمع')}
+                                    <button
+                                        type="button"
+                                        className="deen-ayah-menu-listen"
+                                        disabled={menu.busy}
+                                        onClick={() => {
+                                            setMenu({ ...menu, busy: true });
+                                            void playOne(menu.s, menu.a).then((ok) => {
+                                                setMenu((current) => (current && current.step === 'listen' ? (ok ? null : { ...current, busy: false }) : current));
+                                            });
+                                        }}
+                                    >
+                                        {menu.busy ? t('بيتشغّل…') : t('اسمع')}
                                     </button>
                                     <button type="button" className="deen-ayah-menu-tafsir" onClick={() => openTafsir(menu.s, menu.a)}>
                                         {t('التفسير')}
@@ -2085,6 +2104,14 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
                                     >
                                         {t('سمّع من هنا')}
                                     </button>
+                                </div>
+                                <button
+                                    type="button"
+                                    className="deen-ayah-menu-reciter"
+                                    onClick={() => setMenu({ ...menu, step: 'reciters', busy: false })}
+                                >
+                                    {`${t('القارئ')}: ${reciter.name} ›`}
+                                </button>
                                 </div>
                             ) : (
                                 <>
