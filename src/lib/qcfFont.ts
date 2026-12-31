@@ -16,8 +16,18 @@ const WEB_DIR = './fonts';
    ومانحتاجش نت خالص. ملف index.json هو اللي بيقول لنا إنها موجودة. */
 const LOCAL_DIR = './assets/mushaf-fonts';
 let localKnown: boolean | null = null;
+/* الملف ده موجود جوه الـAPK بس. في المتصفح العادي كل طلب ليه بيرجع 404 في الكونسول
+   من غير أي فايدة، فمابنطلبهوش غير لما نكون جوه تطبيق أندرويد فعلاً. */
+function insideAndroidApp(): boolean {
+    const scope = window as unknown as { NasayemAndroid?: unknown; NasayemNative?: unknown; AndroidBridge?: unknown };
+    return Boolean(scope.NasayemAndroid || scope.NasayemNative || scope.AndroidBridge);
+}
 async function localFontsAvailable(): Promise<boolean> {
     if (localKnown !== null) return localKnown;
+    if (!insideAndroidApp()) {
+        localKnown = false;
+        return false;
+    }
     try {
         const res = await fetch(`${LOCAL_DIR}/index.json`, { cache: 'force-cache' });
         localKnown = res.ok;
