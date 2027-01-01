@@ -23,14 +23,8 @@ export function reciterPhoto(id: string): string | undefined {
     return RECITER_PHOTOS[id];
 }
 
-/** الحرف اللي في الدايرة: أول حرف من الاسم، ولو الاسم «عبد ...» بناخد أول حرف من اللي بعده
- *  عشان نص القراء مش يبقوا كلهم «ع». */
+/** الحرف اللي في الدايرة: أول حرف من اسم القارئ زي ما هو مكتوب. */
 export function reciterInitial(name: string): string {
-    const words = name.replace(/[()«»]/g, ' ').split(/\s+/).filter(Boolean);
-    if (!words.length) return '؟';
-    if (words[0] === 'عبد' && words[1]) {
-        const next = words[1].replace(/^ال/, '');
-        return (next.charAt(0) || words[0].charAt(0));
-    }
-    return words[0].charAt(0);
+    const clean = (name || '').replace(/[()«»\[\]{}]/g, ' ').trim();
+    return clean ? Array.from(clean)[0] : '•';
 }

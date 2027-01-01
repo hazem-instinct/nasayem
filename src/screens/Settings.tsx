@@ -224,6 +224,7 @@ export default function Settings() {
                 </p>
                 <p className="deen-hadith-meta">{t('المواعيد تُحسب على جهازك من إحداثيات موقعك، فطابقها مع مسجدك.')}</p>
                 <p className="deen-hadith-meta">{t('صاحب التطبيق')}: {DONATE.creator}</p>
+                <p className="deen-hadith-meta">{t('صور القراء من ويكيميديا كومنز')}</p>
                 {app.ready ? (
                     <button type="button" className="deen-button" onClick={app.reload}>
                         {t('في تحديث جديد — حدّث')}

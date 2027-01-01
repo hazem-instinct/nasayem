@@ -7734,7 +7734,7 @@ html[data-theme='light'] .deen-drow { border-color: rgba(0, 0, 0, 0.12); backgro
     border-radius: 50%;
     background: var(--deen-accent-soft, #edf4f1);
     color: var(--deen-accent, #2f6b5e);
-    font-weight: 700;
+    font-weight: 800;
     line-height: 1;
     box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
 }

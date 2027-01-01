@@ -11,7 +11,7 @@ export default function ReciterAvatar({ id, name, size = 40 }: { id: string; nam
     return (
         <span
             className="deen-avatar"
-            style={{ width: size, height: size, fontSize: Math.max(11, Math.round(size * 0.42)) }}
+            style={{ width: size, height: size, fontSize: Math.max(13, Math.round(size * 0.55)) }}
             aria-hidden="true"
         >
             {show ? (
