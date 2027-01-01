@@ -7721,3 +7721,36 @@ html[data-theme='light'] .deen-drow { border-color: rgba(0, 0, 0, 0.12); backgro
 }
 .deen-ayah-menu-reciter:active { background: #e6dcc0; }
 .deen-ayah-menu-listen:disabled { opacity: 0.72; }
+
+/* ==========================================================================
+   دايرة صورة القارئ: صورة لو موجودة، وإلا حرف من الاسم في دايرة بلون التطبيق.
+   ========================================================================== */
+.deen-avatar {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--deen-accent-soft, #edf4f1);
+    color: var(--deen-accent, #2f6b5e);
+    font-weight: 700;
+    line-height: 1;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+.deen-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* الاسم في بطاقة التشغيل: أكبر من السطر اللي تحته */
+.deen-listen-who { display: flex; align-items: center; gap: 10px; margin: 2px 0 10px; }
+.deen-listen-who-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; align-items: flex-start; }
+.deen-listen-sheikh { font-size: 17px; font-weight: 700; color: var(--ds-ink); }
+.deen-listen-who .deen-listen-meta { margin: 0; }
+
+/* ليستة القراء: الدايرة على الشمال والاسم جنبها، والاسم أكبر شوية */
+.deen-listen-item { gap: 10px; min-height: 50px; font-size: 15.5px; }
+.deen-listen-item-name { flex: 1 1 auto; min-width: 0; text-align: start; }
+
+/* ليستة القارئ في منيو الضغط المطول جوه المصحف */
+.deen-ayah-menu-item { display: flex; align-items: center; gap: 8px; text-align: start; }
+.deen-ayah-menu-item > span:first-child { flex: 1 1 auto; min-width: 0; }
+.deen-ayah-menu-item .deen-avatar { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08); }

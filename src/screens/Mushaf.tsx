@@ -4,6 +4,7 @@ import { Card, CardTitle, Note, RouteTabs, QURAN_TABS } from '../components/ui';
 import { ar, countText } from '../lib/format';
 import { SURAHS, surahByNumber, surahLabel } from '../data';
 import { RECITERS, reciterById } from '../data/reciters';
+import ReciterAvatar from '../components/ReciterAvatar';
 import { audioUrl, cachedAyahUrl, loadAyah, warmAyah } from '../lib/quranAudio';
 import { loadTafsir } from '../lib/tafsir';
 import { TOTAL_PAGES, useKhatma, useMushaf } from '../lib/store';
@@ -2128,7 +2129,8 @@ export function MushafRead({ mode = 'mushaf' }: { mode?: 'mushaf' | 'khatma' }) 
                                                     void playOne(menu.s, menu.a, item.id);
                                                 }}
                                             >
-                                                {item.name}
+                                                <span>{item.name}</span>
+                                                <ReciterAvatar id={item.id} name={item.name} size={26} />
                                             </button>
                                         ))}
                                     </div>

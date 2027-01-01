@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Card, CardTitle, Note, RouteTabs, QURAN_TABS } from '../components/ui';
 import { SURAHS, surahByNumber, surahLabel } from '../data';
 import { RECITERS, reciterById } from '../data/reciters';
+import ReciterAvatar from '../components/ReciterAvatar';
 import { audioUrl, folderBitrate, loadAyah, readSurahTimes, rememberBitrate, writeSurahTimes } from '../lib/quranAudio';
 import {
     cancelReciterDownload,
@@ -362,7 +363,13 @@ export default function Listen() {
 
             <Card className="deen-listen-player">
                 <p className="deen-listen-now">{`${t('سورة')} ${surahLabel(surah.name)}`}</p>
-                <p className="deen-listen-meta">{`${reciter.name} ${t('· الآية')} ${ar(spot.ayah)} ${t('من')} ${ar(surah.count)}`}</p>
+                <div className="deen-listen-who">
+                    <div className="deen-listen-who-text">
+                        <span className="deen-listen-sheikh">{reciter.name}</span>
+                        <span className="deen-listen-meta">{`${t('الآية')} ${ar(spot.ayah)} ${t('من')} ${ar(surah.count)}`}</span>
+                    </div>
+                    <ReciterAvatar id={reciter.id} name={reciter.name} size={46} />
+                </div>
                 <input
                     className="deen-listen-seek"
                     style={{ '--p': `${total ? Math.min(100, (elapsed / total) * 100) : 0}%` } as React.CSSProperties}
@@ -510,7 +517,8 @@ export default function Listen() {
                             aria-pressed={item.id === reciter.id}
                             onClick={() => updateMushaf({ reciter: item.id })}
                         >
-                            {item.name}
+                            <span className="deen-listen-item-name">{item.name}</span>
+                            <ReciterAvatar id={item.id} name={item.name} size={36} />
                         </button>
                     ))}
                 </div>
