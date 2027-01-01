@@ -1343,7 +1343,7 @@
       "format": "esm"
     },
     "src/data/reciterPhotos.ts": {
-      "bytes": 1729,
+      "bytes": 2914,
       "imports": [],
       "format": "esm"
     },
@@ -2324,7 +2324,7 @@
       "format": "esm"
     },
     "src/screens/Settings.tsx": {
-      "bytes": 12105,
+      "bytes": 12136,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -2958,10 +2958,10 @@
       },
       "bytes": 9185
     },
-    "chunk-5YQ7TAMR.js": {
+    "chunk-FWQJBC7N.js": {
       "imports": [
         {
-          "path": "chunk-QD6U4KKG.js",
+          "path": "chunk-GS4RMR45.js",
           "kind": "import-statement"
         },
         {
@@ -2999,13 +2999,13 @@
       "entryPoint": "src/screens/Settings.tsx",
       "inputs": {
         "src/screens/Settings.tsx": {
-          "bytesInOutput": 11970
+          "bytesInOutput": 12057
         },
         "src/lib/backup.ts": {
           "bytesInOutput": 1607
         }
       },
-      "bytes": 13963
+      "bytes": 14050
     },
     "chunk-SDUOAXVF.js": {
       "imports": [],
@@ -3018,14 +3018,14 @@
       },
       "bytes": 7974
     },
-    "chunk-NNF6QXHN.js": {
+    "chunk-AJ6UGH2V.js": {
       "imports": [
         {
           "path": "chunk-MENUHCQN.js",
           "kind": "import-statement"
         },
         {
-          "path": "chunk-KY2X4DK5.js",
+          "path": "chunk-GFSW7BPR.js",
           "kind": "import-statement"
         },
         {
@@ -3759,10 +3759,10 @@
       },
       "bytes": 4105
     },
-    "chunk-UWT56KFP.js": {
+    "chunk-PTQWRRGW.js": {
       "imports": [
         {
-          "path": "chunk-KY2X4DK5.js",
+          "path": "chunk-GFSW7BPR.js",
           "kind": "import-statement"
         },
         {
@@ -3855,7 +3855,7 @@
       },
       "bytes": 6131024
     },
-    "chunk-KY2X4DK5.js": {
+    "chunk-GFSW7BPR.js": {
       "imports": [
         {
           "path": "chunk-E7ON7U3H.js",
@@ -3870,10 +3870,10 @@
           "bytesInOutput": 387
         },
         "src/data/reciterPhotos.ts": {
-          "bytesInOutput": 551
+          "bytesInOutput": 1374
         }
       },
-      "bytes": 1001
+      "bytes": 1824
     },
     "chunk-KMWEJ3RC.js": {
       "imports": [],
@@ -4077,7 +4077,7 @@
     "main.js": {
       "imports": [
         {
-          "path": "chunk-QD6U4KKG.js",
+          "path": "chunk-GS4RMR45.js",
           "kind": "import-statement"
         },
         {
@@ -4197,7 +4197,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-UWT56KFP.js",
+          "path": "chunk-PTQWRRGW.js",
           "kind": "dynamic-import"
         },
         {
@@ -4209,15 +4209,15 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-UWT56KFP.js",
+          "path": "chunk-PTQWRRGW.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-UWT56KFP.js",
+          "path": "chunk-PTQWRRGW.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-NNF6QXHN.js",
+          "path": "chunk-AJ6UGH2V.js",
           "kind": "dynamic-import"
         },
         {
@@ -4289,7 +4289,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "chunk-5YQ7TAMR.js",
+          "path": "chunk-FWQJBC7N.js",
           "kind": "dynamic-import"
         },
         {
@@ -4353,7 +4353,7 @@
       },
       "bytes": 57796
     },
-    "chunk-QD6U4KKG.js": {
+    "chunk-GS4RMR45.js": {
       "imports": [
         {
           "path": "chunk-E7ON7U3H.js",
