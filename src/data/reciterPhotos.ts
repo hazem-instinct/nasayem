@@ -23,8 +23,9 @@ export function reciterPhoto(id: string): string | undefined {
     return RECITER_PHOTOS[id];
 }
 
-/** الحرف اللي في الدايرة: أول حرف من اسم القارئ زي ما هو مكتوب. */
+/** الحرفان اللي في الدايرة: أول حرفين من اسم القارئ زي ما هو مكتوب.
+    حرف واحد (زي «م») كان بيتقرا زي علامة استفهام، فبقوا اتنين. */
 export function reciterInitial(name: string): string {
-    const clean = (name || '').replace(/[()«»\[\]{}]/g, ' ').trim();
-    return clean ? Array.from(clean)[0] : '•';
+    const clean = (name || '').replace(/[()«»\[\]{}]/g, ' ').replace(/\s+/g, ' ').trim();
+    return clean ? Array.from(clean).slice(0, 2).join('') : '•';
 }
